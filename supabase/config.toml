@@ -17,7 +17,8 @@ major_version = 17
 [auth]
 enabled = true
 site_url = "https://lameyer.net"
-# EXACT list of return addresses. Every email link and Google/Microsoft return lands on /cuenta/. No wildcards.
+# EXACT list of return addresses. Every email link and the Google return lands on /cuenta/. No wildcards.
+# Sign-in methods: ONLY Google and email + password (every other provider stays off).
 additional_redirect_urls = ["https://lameyer.net/cuenta/"]
 jwt_expiry = 900                                # 15 min
 enable_refresh_token_rotation = true
@@ -45,9 +46,15 @@ enable_signup = true
 enable_confirmations = true                     # verified email before the first session
 double_confirm_changes = true                   # email change: confirm on old AND new address
 secure_password_change = true                   # changing the password needs a recent sign-in
+# Dashboard → Authentication → Providers → Email → "Require current password when updating": ON. The site sends
+# current_password with every password change (js/cuenta.jsx PasswordCard), except in a recovery session.
 max_frequency = "60s"
 otp_length = 6
-otp_expiry = 600
+otp_expiry = 3600                               # email links valid 1 h (was 600 = 10 min: reset links expired before being opened)
+
+[auth.email.template.recovery]                  # link → /cuenta/?token_hash=…&type=recovery (scanner-proof, any device)
+subject = "Restablece tu contraseña de Lameyer"
+content_path = "./supabase/templates/recuperar.html"
 
 # PENDING: own SMTP (no-responder@lameyer.net) with SPF, DKIM, DMARC. Until then Supabase's test SMTP sends ~2 emails/hour.
 # [auth.email.smtp]
@@ -73,19 +80,14 @@ verify_enabled = true
 enroll_enabled = false
 verify_enabled = false
 
-# Social providers. The site shows a button ONLY for providers enabled in the project (reads /auth/v1/settings).
-# Callback to register at Google and Microsoft: https://kcxjeinzwcpgfuolxadt.supabase.co/auth/v1/callback
+# Social login: Google only. The site shows the button only when it is enabled in the project (reads /auth/v1/settings).
+# Google Cloud → OAuth client (Web) → Authorized redirect URI: https://kcxjeinzwcpgfuolxadt.supabase.co/auth/v1/callback
+# Authorized JavaScript origin: https://lameyer.net
 [auth.external.google]
-enabled = false
+enabled = true
 client_id = "env(GOOGLE_CLIENT_ID)"
 secret = "env(GOOGLE_CLIENT_SECRET)"
 skip_nonce_check = false
-
-[auth.external.azure]                           # Microsoft Entra ID; add optional claims email + xms_edov
-enabled = false
-client_id = "env(AZURE_CLIENT_ID)"
-secret = "env(AZURE_CLIENT_SECRET)"
-url = "https://login.microsoftonline.com/common"
 
 [functions.eliminar-cuenta]
 verify_jwt = true                               # auth: 'user' (JWT) in the function too

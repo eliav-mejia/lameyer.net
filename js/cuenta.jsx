@@ -1,7 +1,7 @@
 // /cuenta/ · account settings (Supabase Auth). Loaded after /js/layout.jsx, which provides auth, AuthModal, SUPABASE_URL…
-// Every email link (confirm, recover, change email) and every Google/Microsoft return lands here: supabase-js exchanges
-// ?code= for a session (PKCE) when the client loads. What a user may read or change is enforced by RLS on
-// public.profiles (supabase/migrations/); deleting the account goes through the Edge Function «eliminar-cuenta».
+// Every email link (confirm, recover, change email) and every Google return lands here: supabase-js exchanges ?code= for a
+// session (PKCE) when the client loads; ?token_hash=…&type=recovery (supabase/templates/recuperar.html) is verified below.
+// What a user may read or change is enforced by RLS on public.profiles (supabase/migrations/); deleting the account goes through the Edge Function «eliminar-cuenta».
 
 const CUENTA = {
     title: 'Mi cuenta', intro: 'Datos de acceso y ajustes de tu cuenta de Lameyer.',
@@ -9,13 +9,15 @@ const CUENTA = {
     outTitle: 'Inicia sesión', outText: 'Entra o crea tu cuenta para ver y cambiar tus ajustes.',
     confirmedText: 'Tu email está confirmado. Inicia sesión para continuar.',
     linkError: 'El enlace no es válido o ya caducó. Pide uno nuevo.',
+    expiredText: 'El enlace de recuperación caducó o ya se usó (cada enlace sirve una sola vez y solo el último que pediste es válido). Pide uno nuevo.',
+    newLink: 'Pedir un enlace nuevo',
     recoveryTitle: 'Elige una contraseña nueva', recoveryText: 'Entraste con un enlace de recuperación. Cambia tu contraseña ahora.',
     back: 'Volver a donde estabas',
     profile: 'Perfil', name: 'Nombre', save: 'Guardar', saved: 'Guardado.',
     email: 'Email', newEmail: 'Nuevo email', changeEmail: 'Cambiar email',
     emailSent: 'Te enviamos un enlace a tu email actual y otro al nuevo. El cambio se aplica al confirmar en ambos.',
-    password: 'Contraseña', newPassword: 'Nueva contraseña', repeat: 'Repite la contraseña', changePassword: 'Cambiar contraseña',
-    passwordHint: 'Mínimo 12 caracteres, con mayúsculas, minúsculas y números. Si entras con Google o Microsoft, así añades también acceso por email.',
+    password: 'Contraseña', currentPassword: 'Contraseña actual', newPassword: 'Nueva contraseña', repeat: 'Repite la contraseña', changePassword: 'Cambiar contraseña',
+    passwordHint: 'Mínimo 12 caracteres, con mayúsculas, minúsculas y números. Si entras con Google, así añades también acceso por email.',
     passwordSaved: 'Contraseña actualizada.', mismatch: 'Las contraseñas no coinciden.',
     methods: 'Métodos de acceso', methodsHint: 'Una cuenta puede entrar con varios métodos si usan el mismo email verificado.',
     since: 'desde',
@@ -26,7 +28,8 @@ const CUENTA = {
     tools: 'Herramientas', canvasTitle: 'Business Model Canvas', canvasText: 'Los 9 bloques del modelo de negocio, con preguntas guía y tus notas.', open: 'Abrir',
     working: 'Procesando…', error: 'No se pudo guardar. Inténtalo de nuevo.',
 };
-const PROVIDER_LABEL = { email: 'Email y contraseña', google: 'Google', azure: 'Microsoft', linkedin_oidc: 'LinkedIn', apple: 'Apple', github: 'GitHub' };
+const PROVIDER_LABEL = { email: 'Email y contraseña', google: 'Google' };
+const LINK_TYPES = ['recovery', 'email', 'signup', 'email_change'];   // ?type= values accepted with ?token_hash=
 const RECOVERY_MAX_MS = 60 * 60 * 1000;   // a reset link requested in this browser in the last hour
 
 const readReturn = () => {
@@ -117,7 +120,10 @@ const EmailCard = ({ sb, user }) => {
     );
 };
 
-const PasswordCard = ({ sb, recovery, onDone }) => {
+// The project requires the current password to change it (Authentication → "Require current password when updating").
+// Not asked: in a recovery session (the user forgot it) and for Google-only accounts (no password yet: this adds one).
+const PasswordCard = ({ sb, recovery, hasPassword, onDone }) => {
+    const askCurrent = !recovery && hasPassword;
     const a = useAction();
     const ref = useRef(null);
     useEffect(() => { if (recovery && ref.current) { ref.current.scrollIntoView({ block: 'center' }); ref.current.focus(); } }, [recovery]);
@@ -127,7 +133,8 @@ const PasswordCard = ({ sb, recovery, onDone }) => {
         const password = f.get('password');
         a.go(async () => {
             if (password !== f.get('repeat')) throw new Error(CUENTA.mismatch);
-            const { error } = await sb.auth.updateUser({ password });
+            const attrs = askCurrent ? { password, current_password: f.get('current') } : { password };
+            const { error } = await sb.auth.updateUser(attrs);
             if (error) throw authError(error);
             e.target.reset();
             onDone();
@@ -138,9 +145,15 @@ const PasswordCard = ({ sb, recovery, onDone }) => {
         <Card title={recovery ? CUENTA.recoveryTitle : CUENTA.password} tone={recovery ? 'border-blue-500 ring-2 ring-blue-500/20' : ''}>
             {recovery && <p className="text-sm text-gray-600 font-medium mb-4">{CUENTA.recoveryText}</p>}
             <form onSubmit={submit} className="grid sm:grid-cols-2 gap-3">
+                {askCurrent && (
+                    <div className="sm:col-span-2">
+                        <label htmlFor="c-pass0" className="block text-sm font-bold text-gray-700 mb-2">{CUENTA.currentPassword}</label>
+                        <input id="c-pass0" name="current" type="password" required autoComplete="current-password" className={inputCls} />
+                    </div>
+                )}
                 <div>
                     <label htmlFor="c-pass" className="block text-sm font-bold text-gray-700 mb-2">{CUENTA.newPassword}</label>
-                    <input ref={ref} id="c-pass" name="password" type="password" required minLength={12} autoComplete="new-password" className={inputCls} />
+                    <input ref={recovery ? ref : null} id="c-pass" name="password" type="password" required minLength={12} autoComplete="new-password" className={inputCls} />
                 </div>
                 <div>
                     <label htmlFor="c-pass2" className="block text-sm font-bold text-gray-700 mb-2">{CUENTA.repeat}</label>
@@ -238,20 +251,31 @@ const CuentaPage = () => {
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const fromLink = params.has('code') || params.has('token_hash');
-        const linkError = params.get('error_description');
+        const linkError = params.get('error_description') || params.get('error_code');
+        const expired = params.get('error_code') === 'otp_expired';
+        const tokenHash = params.get('token_hash');
+        const linkType = LINK_TYPES.includes(params.get('type')) ? params.get('type') : null;
         let alive = true;
         (async () => {
             let sb;
             try { sb = await auth.client(); } catch (err) { if (alive) setState({ loading: false, error: err.message }); return; }
+            // ?token_hash= link: only this JS call spends the one-time token (a mail scanner fetching the page does not).
+            let hashFailed = false, viaRecovery = false;
+            if (tokenHash && linkType) {
+                const { error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type: linkType });
+                if (error) { authError(error); hashFailed = true; } else viaRecovery = linkType === 'recovery';
+            }
             const { data } = await sb.auth.getUser();                       // after the client finished reading ?code=
             if (window.location.search) history.replaceState(null, '', ACCOUNT_PATH);   // no code left in history or analytics
             const user = data && data.user;
             if (!alive) return;
             if (!user) {
-                setState({ loading: false, sb, notice: linkError ? CUENTA.linkError : fromLink ? CUENTA.confirmedText : null });
+                const failed = linkError || hashFailed;
+                setState({ loading: false, sb, linkFailed: !!failed,
+                    notice: failed ? ((expired || linkType === 'recovery') ? CUENTA.expiredText : CUENTA.linkError) : fromLink ? CUENTA.confirmedText : null });
                 return;
             }
-            const isRecovery = recoveryPending();
+            const isRecovery = viaRecovery || recoveryPending();
             const back = readReturn();
             if (fromLink && back && !isRecovery) { try { sessionStorage.removeItem(RETURN_KEY); } catch (e) {} window.location.replace(back); return; }
             const [{ data: profile }, { data: ids }] = await Promise.all([
@@ -272,8 +296,9 @@ const CuentaPage = () => {
         <section className="max-w-xl mx-auto py-24 text-center">
             <h1 className="text-4xl font-black text-gray-900 tracking-tight mb-4">{CUENTA.outTitle}</h1>
             <p className="text-gray-600 font-medium mb-8">{state.error || state.notice || CUENTA.outText}</p>
-            <div className="flex justify-center gap-3">
-                <button type="button" onClick={() => setAuthMode('login')} className={btnCls}>{TXT.login}</button>
+            <div className="flex flex-wrap justify-center gap-3">
+                {state.linkFailed && <button type="button" onClick={() => setAuthMode('reset')} className={btnCls}>{CUENTA.newLink}</button>}
+                <button type="button" onClick={() => setAuthMode('login')} className={state.linkFailed ? ghostCls : btnCls}>{TXT.login}</button>
                 <button type="button" onClick={() => setAuthMode('signup')} className={ghostCls}>{TXT.signup}</button>
             </div>
             {authMode && <AuthModal mode={authMode} setMode={setAuthMode} user={null} onUser={() => window.location.reload()} onClose={() => setAuthMode(null)} />}
@@ -281,6 +306,7 @@ const CuentaPage = () => {
     );
 
     const { sb, user, identities, back } = state;
+    const hasPassword = identities.some(i => i.provider === 'email');
     return (
         <div className="max-w-3xl mx-auto pb-24">
             <header className="mb-10">
@@ -289,11 +315,11 @@ const CuentaPage = () => {
                 {back && <a href={back} className="inline-block mt-4 text-sm font-bold text-blue-600 hover:underline">← {CUENTA.back}</a>}
             </header>
             <div className="space-y-6">
-                {recovery && <PasswordCard sb={sb} recovery onDone={() => { clearRecovery(); setRecovery(false); }} />}
+                {recovery && <PasswordCard sb={sb} recovery hasPassword={hasPassword} onDone={() => { clearRecovery(); setRecovery(false); }} />}
                 <ProfileCard sb={sb} user={user} nombre={nombre} setNombre={setNombre} />
                 <ToolsCard />
                 <EmailCard sb={sb} user={user} />
-                {!recovery && <PasswordCard sb={sb} recovery={false} onDone={clearRecovery} />}
+                {!recovery && <PasswordCard sb={sb} recovery={false} hasPassword={hasPassword} onDone={clearRecovery} />}
                 <MethodsCard identities={identities} />
                 <SessionsCard />
                 <DeleteCard sb={sb} />

@@ -146,7 +146,7 @@ const LanguageSwitcher = ({ withLabels = false }) => {
 const TXT = {
     login: 'Iniciar sesión', signup: 'Crear cuenta', account: 'Mi cuenta', logout: 'Cerrar sesión', close: 'Cerrar',
     name: 'Nombre', email: 'Email', password: 'Contraseña', passwordHint: 'Mínimo 12 caracteres, con mayúsculas, minúsculas y números',
-    withGoogle: 'Continuar con Google', withMicrosoft: 'Continuar con Microsoft', withLinkedIn: 'Continuar con LinkedIn', orEmail: 'o con tu email',
+    withGoogle: 'Continuar con Google', orEmail: 'o con tu email',
     forgot: '¿Olvidaste tu contraseña?', resetTitle: 'Recuperar acceso', resetIntro: 'Te enviaremos un enlace para elegir una contraseña nueva.',
     resetSend: 'Enviar enlace', resetSent: 'Si existe una cuenta con ese email, recibirás un enlace en unos minutos.', back: 'Volver',
     checkEmailTitle: 'Revisa tu correo', checkEmail: 'Te enviamos un enlace de confirmación a', checkEmailHint: 'Ábrelo en este mismo navegador para entrar directamente.',
@@ -163,7 +163,7 @@ const TXT = {
 // Project kcxjeinzwcpgfuolxadt. The URL and the PUBLISHABLE key are public by design: what a visitor can read or write
 // is decided by Row Level Security in the database (supabase/migrations/). The secret key never comes near this file.
 // supabase-js is loaded on demand (pinned + SRI) only when it is needed: a stored session, a ?code= return from
-// Google/Microsoft/email, an access-gated page or the pop-up being opened. Pages without accounts stay light.
+// Google/email, an access-gated page or the pop-up being opened. Pages without accounts stay light.
 // Full notes: _interno/deployed/src/v1.1.0.html · Academy L4 «Social Login & RLS».
 const SUPABASE_URL = 'https://kcxjeinzwcpgfuolxadt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_UcZO-7XNSe8XnfG7WNyOBw_lPjTx9A7';   // rotated 2026-11-07: if this key is deleted in Supabase, every login fails
@@ -175,6 +175,18 @@ const SESSION_KEY = 'sb-kcxjeinzwcpgfuolxadt-auth-token';   // where supabase-js
 const ACCOUNT_PATH = '/cuenta/';                             // every email link and OAuth return lands here (exact URL in Supabase)
 const RETURN_KEY = 'lm-volver';                              // sessionStorage: page to go back to after /cuenta/
 const RECOVERY_KEY = 'lm-recuperar';                         // localStorage: time a reset link was requested here
+
+// A failed email link (expired, already used, opened by a mail scanner) comes back from Supabase /verify to the Site URL
+// with the error in the #hash (https://lameyer.net/#error=access_denied&error_code=otp_expired…). Hand it to /cuenta/,
+// which explains it and offers a new link, instead of leaving the visitor on the home page with nothing said.
+try {
+    const h = new URLSearchParams(window.location.hash.slice(1));
+    if (h.get('error_code') || h.get('error')) {
+        const q = new URLSearchParams();
+        ['error', 'error_code', 'error_description'].forEach(k => h.get(k) && q.set(k, h.get(k)));
+        window.location.replace(`${ACCOUNT_PATH}?${q}`);
+    }
+} catch (e) {}
 
 // The old staging accounts (password hashes in this browser) are retired: remove them once.
 try { localStorage.removeItem('lm-users'); localStorage.removeItem('lm-session'); } catch (e) {}
@@ -194,6 +206,8 @@ const AUTH_ERRORS = [
     [/pwned|leaked|compromised/i, 'Esa contraseña apareció en una filtración conocida. Elige otra.'],
     [/rate limit|too many|security purposes/i, 'Demasiados intentos. Espera un minuto y vuelve a probar.'],
     [/captcha/i, 'No se pudo verificar que eres una persona. Recarga la página.'],
+    [/current.?password.*(required|missing)|(required|missing).*current.?password/i, 'Escribe tu contraseña actual.'],
+    [/current.?password/i, 'La contraseña actual no es correcta.'],
     [/reauthenticat|recent login|nonce/i, 'Por seguridad, cierra sesión y vuelve a entrar antes de cambiar la contraseña.'],
     [/same password|different from the old/i, 'La nueva contraseña debe ser distinta de la actual.'],
     [/provider is not enabled|unsupported provider/i, 'Ese método de acceso no está disponible todavía.'],
@@ -237,8 +251,8 @@ const toUser = (u) => u ? {
 let providersPromise = null;
 const loadProviders = () => providersPromise || (providersPromise = fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } })
     .then(r => r.ok ? r.json() : { external: {} })
-    .then(s => ({ google: !!s.external.google, azure: !!s.external.azure, linkedin: !!s.external.linkedin_oidc, email: !!s.external.email, signup: !s.disable_signup }))
-    .catch(() => ({ google: false, azure: false, linkedin: false, email: true, signup: true })));
+    .then(s => ({ google: !!s.external.google, email: !!s.external.email, signup: !s.disable_signup }))
+    .catch(() => ({ google: false, email: true, signup: true })));
 
 const rememberReturn = () => {
     const here = window.location.pathname + window.location.search + window.location.hash;
@@ -289,21 +303,19 @@ const auth = {
         if (error) throw authError(error);
         return { user: toUser(data.user) };
     },
-    // Google → 'google', Microsoft → 'azure', LinkedIn → 'linkedin_oidc'. The browser leaves the site and comes back to /cuenta/?code=…
-    // Scopes: Google and LinkedIn send openid email profile by default; Microsoft needs 'email' asked for explicitly.
-    oauth: async (provider) => {
+    // Only Google (+ email/password). The browser leaves the site and comes back to /cuenta/?code=… (exact Redirect URL).
+    // Google sends openid email profile by default.
+    oauth: async (provider = 'google') => {
         const sb = await loadSupabase();
         rememberReturn();
-        const options = provider === 'azure' ? { redirectTo: accountUrl(), scopes: 'email' }
-            : provider === 'google' ? { redirectTo: accountUrl(), queryParams: { prompt: 'select_account' } }
-            : { redirectTo: accountUrl() };
-        const { error } = await sb.auth.signInWithOAuth({ provider, options });
+        const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: accountUrl(), queryParams: { prompt: 'select_account' } } });
         if (error) throw authError(error);
     },
     resetPassword: async (email) => {
         const sb = await loadSupabase();
-        // Same exact /cuenta/ URL as every other link (no query: Redirect URLs are matched exactly). /cuenta/ sees
-        // RECOVERY_KEY and asks for the new password first. PKCE: the link only signs in from this same browser.
+        // The email (supabase/templates/recuperar.html) links straight to /cuenta/?token_hash=…&type=recovery and /cuenta/
+        // verifies it with JS, so a mail scanner that opens the link cannot use it up, and it works on any device.
+        // redirectTo + RECOVERY_KEY remain the fallback for the default template (?code=, same browser only).
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: accountUrl() });
         if (error) throw authError(error);
         try { localStorage.setItem(RECOVERY_KEY, String(Date.now())); } catch (e) {}
@@ -322,25 +334,12 @@ const GoogleIcon = () => (
         <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
     </svg>
 );
-const MicrosoftIcon = () => (
-    <svg className="w-5 h-5" viewBox="0 0 23 23" aria-hidden="true">
-        <path fill="#f25022" d="M1 1h10v10H1z" /><path fill="#7fba00" d="M12 1h10v10H12z" /><path fill="#00a4ef" d="M1 12h10v10H1z" /><path fill="#ffb900" d="M12 12h10v10H12z" />
-    </svg>
-);
-
-const LinkedInIcon = () => (
-    <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
-        <rect width="24" height="24" rx="4" fill="#0A66C2" />
-        <path fill="#fff" d="M7.1 9.6h2.3V17H7.1zM8.25 5.9a1.34 1.34 0 1 1 0 2.68 1.34 1.34 0 0 1 0-2.68zM10.85 9.6h2.2v1h.03c.31-.58 1.06-1.2 2.18-1.2 2.33 0 2.76 1.53 2.76 3.53V17h-2.3v-3.6c0-.86-.02-1.97-1.2-1.97-1.2 0-1.38.94-1.38 1.9V17h-2.3z" />
-    </svg>
-);
-
-// "Continuar con Google / Microsoft / LinkedIn". Only the providers enabled in Supabase are shown; none enabled = nothing rendered.
+// "Continuar con Google". Shown only when Google is enabled in Supabase; otherwise nothing is rendered.
 const SocialButtons = ({ onError }) => {
     const [providers, setProviders] = useState(null);
     const [busy, setBusy] = useState('');
     useEffect(() => { let alive = true; loadProviders().then(p => alive && setProviders(p)); return () => { alive = false; }; }, []);
-    if (!providers || (!providers.google && !providers.azure && !providers.linkedin)) return null;
+    if (!providers || !providers.google) return null;
     const go = async (provider) => {
         setBusy(provider);
         try { await auth.oauth(provider); } catch (err) { onError(err.message); setBusy(''); }
@@ -349,8 +348,6 @@ const SocialButtons = ({ onError }) => {
     return (
         <div className="space-y-3 mb-6">
             {providers.google && <button type="button" disabled={!!busy} onClick={() => go('google')} className={btn}><GoogleIcon />{busy === 'google' ? TXT.working : TXT.withGoogle}</button>}
-            {providers.azure && <button type="button" disabled={!!busy} onClick={() => go('azure')} className={btn}><MicrosoftIcon />{busy === 'azure' ? TXT.working : TXT.withMicrosoft}</button>}
-            {providers.linkedin && <button type="button" disabled={!!busy} onClick={() => go('linkedin_oidc')} className={btn}><LinkedInIcon />{busy === 'linkedin_oidc' ? TXT.working : TXT.withLinkedIn}</button>}
             <div className="flex items-center gap-3 text-[11px] font-black uppercase tracking-widest text-gray-400"><span className="flex-1 h-px bg-gray-200" />{TXT.orEmail}<span className="flex-1 h-px bg-gray-200" /></div>
         </div>
     );

@@ -1,0 +1,8 @@
+<!-- Supabase · Authentication → Emails → Templates → Reset password. Subject: "Restablece tu contraseña de Lameyer"
+     The link goes straight to /cuenta/ with a token_hash (not to Supabase /verify): the page spends the token with JS,
+     so Gmail/Outlook link scanners that open the URL cannot use it up, and it works on any device or browser. -->
+<h2>Restablece tu contraseña</h2>
+<p>Recibimos una solicitud para cambiar la contraseña de tu cuenta de Lameyer ({{ .Email }}).</p>
+<p><a href="{{ .SiteURL }}/cuenta/?token_hash={{ .TokenHash }}&type=recovery">Elegir una contraseña nueva</a></p>
+<p>El enlace caduca en 1 hora y sirve una sola vez. Si pides otro, este deja de funcionar.</p>
+<p>Si no fuiste tú, ignora este correo: tu contraseña no cambia.</p>
