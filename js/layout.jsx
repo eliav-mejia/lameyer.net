@@ -554,7 +554,7 @@ const CookieConsent = () => {
             <h2 id="cookies-title" className="text-lg font-black text-gray-900 tracking-tight mb-2">{TXT.cookiesTitle}</h2>
             <p id="cookies-text" className="text-sm text-gray-500 font-medium leading-relaxed mb-5">
                 {TXT.cookiesText}{' '}
-                <a href="/pages/terminos/" className="font-bold text-blue-600 hover:underline">{TXT.cookiesMore}</a>
+                <a href="/politica-de-cookies.html" className="font-bold text-blue-600 hover:underline">{TXT.cookiesMore}</a>
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
                 <button type="button" onClick={() => choose('necessary')} className="flex-1 py-3 rounded-full border border-gray-200 text-gray-700 hover:text-blue-600 hover:border-blue-500 font-black uppercase tracking-widest text-[11px] transition-colors">
@@ -726,6 +726,7 @@ const Layout = ({ children }) => {
             <footer className="py-12 border-t border-gray-200 text-center text-gray-400 text-sm font-semibold tracking-widest bg-white relative z-20">
                 &copy; 2026 LAMEYER® EU. TODOS LOS DERECHOS RESERVADOS.
                 <a href="/pages/terminos/" className="block mt-3 text-xs hover:text-blue-600 transition-colors">TÉRMINOS Y CONDICIONES</a>
+                <a href="/politica-de-cookies.html" className="block mt-2 text-xs hover:text-blue-600 transition-colors">POLÍTICA DE COOKIES</a>
             </footer>
 
             {authMode && <AuthModal mode={authMode} setMode={setAuthMode} user={user} onUser={setUser} onClose={() => setAuthMode(null)} />}
