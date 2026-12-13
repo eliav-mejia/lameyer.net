@@ -825,6 +825,9 @@ const CapasOverview = ({ q, setQ, onSelect }) => {
                 </p>
             </section>
 
+            {/* Academia: los niveles de Ciberseguridad (js/blog.jsx, si la página lo carga) */}
+            {typeof CiberNivelesResumen !== 'undefined' ? <CiberNivelesResumen /> : null}
+
             {/* All capas first */}
             <section className="max-w-5xl mx-auto mb-16 relative z-10" aria-labelledby="capas-title">
                 <h2 id="capas-title" className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 mb-6">Todas las capas · de fuera hacia dentro</h2>

@@ -1,16 +1,17 @@
 // Blog Lameyer: portada (/blog/), categoría Desarrollo (/blog/desarrollo/) y plantilla de sus artículos.
 // Carga: /js/layout.jsx → /js/acceso.jsx → /js/desarrollo-datos.js (datos, JS plano) → [/js/academia.jsx solo en /blog/] → /js/blog.jsx
-// La categoría Ciberseguridad (/blog/ciberseguridad/) vive en /js/academia.jsx (las capas).
+// Ciberseguridad: las capas (/blog/ciberseguridad/) viven en /js/academia.jsx; sus niveles de la Academia
+// (/blog/ciberseguridad/niveles/ y /blog/ciberseguridad/nivel-N/<slug>/) usan las mismas plantillas que Desarrollo.
 
 // Orden: Desarrollo primero (izquierda en escritorio), después Ciberseguridad.
 const BLOG_CATEGORIAS = [
     {
         id: 'desarrollo', href: '/blog/desarrollo/', nombre: 'Desarrollo', orden: 'por niveles',
-        texto: 'La ruta de la Academia Lameyer en seis niveles: un artículo por módulo para saber qué aprenderás y por qué importa.',
+        texto: 'La ruta de la Academia Lameyer para construir, en ocho niveles: un artículo por módulo para saber qué aprenderás y por qué importa.',
     },
     {
-        id: 'ciberseguridad', href: '/blog/ciberseguridad/', nombre: 'Ciberseguridad', orden: 'por capas',
-        texto: 'Defensa en capas, del perímetro al núcleo: APIs, edge serverless, integraciones, núcleo modular y lo que el sistema expone.',
+        id: 'ciberseguridad', href: '/blog/ciberseguridad/', nombre: 'Ciberseguridad', orden: 'por niveles y capas',
+        texto: 'La ruta de la Academia para proteger, en tres niveles (infraestructura, identidad, secretos y agentes), y la defensa en capas del perímetro al núcleo.',
     },
 ];
 
@@ -22,7 +23,21 @@ const ESTADOS = {
 
 const blogDate = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' });
 const nivelLabel = (n) => n === 0 ? 'Introducción' : `Nivel ${n}`;
-const postsDeNivel = (n) => DESARROLLO_POSTS.filter(p => p.nivel === n);
+const postsDeNivel = (n, cat = 'desarrollo') => ACADEMIA_CATS[cat].posts.filter(p => p.nivel === n);
+const catDe = (p) => ACADEMIA_CATS[p.cat || 'desarrollo'];
+const nivelUrl = (x) => `${ACADEMIA_CATS[x.cat].indice}?nivel=${x.n}`;
+
+// Textos de la página de niveles de cada categoría.
+const CAT_TEXTOS = {
+    desarrollo: {
+        kicker: 'Blog · Desarrollo · Por niveles', h1: 'Ocho niveles,', acento: 'un módulo a la vez', buscar: 'Buscar: Stripe, Odoo, DNS…',
+        intro: 'La ruta de la Academia Lameyer para construir, de publicar tu primer sitio a trabajar en equipo con CI/CD y crear en Unreal Engine. Un artículo por módulo: qué es, por qué importa y qué sabrás hacer. Los instructivos paso a paso se quedan dentro de la Academia.',
+    },
+    ciberseguridad: {
+        kicker: 'Blog · Ciberseguridad · Por niveles', h1: 'Tres niveles', acento: 'para proteger', buscar: 'Buscar: secretos, RLS, red…',
+        intro: 'La ruta de la Academia Lameyer para proteger lo que construyes: la red y las copias, la identidad y el acceso, y los secretos y agentes de IA. Un artículo por módulo con el instructivo en PDF que resume. La defensa por capas sigue en la portada de Ciberseguridad.',
+    },
+};
 
 const Crumbs = ({ items }) => (
     <nav aria-label="Ruta" className="pt-10 relative z-10">
@@ -62,7 +77,7 @@ const NivelSelect = ({ label, value, onChange, options }) => (
 
 // The modules of a level as a dropdown menu: closed it names the current module, open it lists the level in order.
 const ModulosMenu = ({ nivel, actual }) => {
-    const list = postsDeNivel(nivel.n);
+    const list = postsDeNivel(nivel.n, nivel.cat);
     const i = list.indexOf(actual);
     return (
         <details className="group rounded-[1.5rem] border border-gray-100 bg-white/95 shadow-lg shadow-gray-200/40 open:shadow-xl">
@@ -96,7 +111,7 @@ const ModuloCard = ({ post }) => (
     <a href={post.path}
         className="group flex flex-col p-6 md:p-7 rounded-[1.5rem] md:rounded-[2rem] border border-gray-100 bg-white/90 backdrop-blur-md shadow-xl shadow-gray-200/40 hover:border-blue-500 hover:-translate-y-1 transition-all duration-300 animate-fade-in">
         <div className="flex items-center justify-between gap-3 mb-4">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-500">{nivelLabel(post.nivel)} · Módulo</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-500">{nivelLabel(post.nivel)} · {post.pdfs && post.pdfs.length ? `${post.pdfs.length} PDF` : 'Módulo'}</span>
             <EstadoBadge estado={post.estado} />
         </div>
         <h3 className="text-lg font-black text-gray-900 leading-tight mb-3 group-hover:text-blue-600 transition-colors">{post.title}</h3>
@@ -124,13 +139,13 @@ const IntroCard = () => (
 // --- /blog/ ---
 const BlogHome = () => {
     const ciber = typeof ACADEMIA_POSTS !== 'undefined' ? ACADEMIA_POSTS.length : 0;
-    const counts = { ciberseguridad: `${ciber} artículos · 5 capas`, desarrollo: `${DESARROLLO_POSTS.length + 1} artículos · ${NIVELES.length} niveles` };
+    const counts = { ciberseguridad: `${CIBER_POSTS.length + ciber} artículos · ${CIBER_NIVELES.length} niveles · 5 capas`, desarrollo: `${DESARROLLO_POSTS.length + 1} artículos · ${NIVELES.length} niveles` };
     return (
         <>
             <section className="pt-12 md:pt-24 pb-10 md:pb-14 text-center relative z-10 animate-fade-in">
                 <div className="inline-block mb-6 md:mb-8 px-4 md:px-5 py-1.5 border border-blue-200 text-blue-600 text-[10px] font-bold rounded-full tracking-[0.25em] md:tracking-[0.5em] uppercase bg-blue-50/50">Blog · Academia Lameyer</div>
                 <h1 className="text-4xl md:text-8xl font-black text-gray-900 tracking-tighter mb-6 md:mb-8 leading-[0.95]">Aprende a construir<br/><span className="text-blue-600">y a proteger</span></h1>
-                <p className="text-base md:text-xl text-gray-500 max-w-3xl mx-auto font-medium">Dos categorías: Desarrollo, ordenado por los niveles de la Academia, y Ciberseguridad, ordenada por capas.</p>
+                <p className="text-base md:text-xl text-gray-500 max-w-3xl mx-auto font-medium">La Academia Lameyer en dos categorías, cada una con sus niveles y sus módulos: Desarrollo para construir y Ciberseguridad para proteger.</p>
             </section>
             <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 pb-16 relative z-10" aria-label="Categorías">
                 {BLOG_CATEGORIAS.map(c => (
@@ -151,13 +166,18 @@ const BlogHome = () => {
 };
 
 // --- /blog/desarrollo/ ---
-const readNivel = () => {
+const readNivel = (niveles) => {
     const n = parseInt(new URLSearchParams(window.location.search).get('nivel'), 10);
-    return NIVELES.some(x => x.n === n) ? n : 'all';
+    return niveles.some(x => x.n === n) ? n : 'all';
 };
 
-const DesarrolloIndex = () => {
-    const [nivel, setNivel] = useState(readNivel);
+const NivelesIndex = ({ cat }) => {
+    const C = ACADEMIA_CATS[cat];
+    const T = CAT_TEXTOS[cat];
+    const NIV = C.niveles;
+    const POSTS = C.posts;
+    const delNivel = (n) => postsDeNivel(n, cat);
+    const [nivel, setNivel] = useState(() => readNivel(NIV));
     const [q, setQ] = useState('');
     useEffect(() => {
         const qs = nivel === 'all' ? '' : `?nivel=${nivel}`;
@@ -166,30 +186,29 @@ const DesarrolloIndex = () => {
 
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const match = (p) => !words.length || words.every(w => [p.title, p.summary, p.modulo, ...p.tags].join(' ').toLowerCase().includes(w));
-    const visibles = NIVELES.filter(x => nivel === 'all' || x.n === nivel);
-    const total = visibles.reduce((sum, x) => sum + postsDeNivel(x.n).filter(match).length, 0);
+    const visibles = NIV.filter(x => nivel === 'all' || x.n === nivel);
+    const total = visibles.reduce((sum, x) => sum + delNivel(x.n).filter(match).length, 0);
 
     return (
         <>
-            <div className="max-w-7xl mx-auto"><Crumbs items={[['Blog', '/blog/'], ['Desarrollo', null]]} /></div>
+            <div className="max-w-7xl mx-auto"><Crumbs items={cat === 'desarrollo' ? [['Blog', '/blog/'], ['Desarrollo', null]] : [['Blog', '/blog/'], ['Ciberseguridad', '/blog/ciberseguridad/'], ['Niveles', null]]} /></div>
 
             <section className="pt-8 md:pt-10 pb-8 md:pb-10 text-center relative z-10 animate-fade-in">
-                <div className="inline-block mb-6 md:mb-8 px-4 md:px-5 py-1.5 border border-blue-200 text-blue-600 text-[10px] font-bold rounded-full tracking-[0.25em] md:tracking-[0.5em] uppercase bg-blue-50/50">Blog · Desarrollo · Por niveles</div>
-                <h1 className="text-4xl md:text-8xl font-black text-gray-900 tracking-tighter mb-6 md:mb-8 leading-[0.95]">Seis niveles,<br/><span className="text-blue-600">un módulo a la vez</span></h1>
+                <div className="inline-block mb-6 md:mb-8 px-4 md:px-5 py-1.5 border border-blue-200 text-blue-600 text-[10px] font-bold rounded-full tracking-[0.25em] md:tracking-[0.5em] uppercase bg-blue-50/50">{T.kicker}</div>
+                <h1 className="text-4xl md:text-8xl font-black text-gray-900 tracking-tighter mb-6 md:mb-8 leading-[0.95]">{T.h1}<br/><span className="text-blue-600">{T.acento}</span></h1>
                 <p className="text-base md:text-xl text-gray-500 max-w-3xl mx-auto font-medium">
-                    La ruta de la Academia Lameyer, de publicar tu primer sitio a operar un negocio con agentes de IA. Un artículo por módulo:
-                    qué es, por qué importa y qué sabrás hacer. Los instructivos paso a paso se quedan dentro de la Academia.
+                    {T.intro}
                 </p>
             </section>
 
             <div className="md:hidden mb-8 relative z-10">
                 <NivelSelect label="Nivel" value={String(nivel)} onChange={(v) => setNivel(v === 'all' ? 'all' : Number(v))}
-                    options={[['all', `Todos los niveles (${DESARROLLO_POSTS.length})`], ...NIVELES.map(x => [String(x.n), `Nivel ${x.n} · ${x.nombre} (${postsDeNivel(x.n).length})`])]} />
+                    options={[['all', `Todos los niveles (${POSTS.length})`], ...NIV.map(x => [String(x.n), `Nivel ${x.n} · ${x.nombre} (${delNivel(x.n).length})`])]} />
             </div>
             <nav className="hidden md:flex flex-wrap justify-center gap-2 mb-12 relative z-10" aria-label="Niveles">
-                <Pill active={nivel === 'all'} onClick={() => setNivel('all')} count={DESARROLLO_POSTS.length}>Todos los niveles</Pill>
-                {NIVELES.map(x => (
-                    <Pill key={x.n} active={nivel === x.n} onClick={() => setNivel(x.n)} count={postsDeNivel(x.n).length}>{x.n} · {x.nombre}</Pill>
+                <Pill active={nivel === 'all'} onClick={() => setNivel('all')} count={POSTS.length}>Todos los niveles</Pill>
+                {NIV.map(x => (
+                    <Pill key={x.n} active={nivel === x.n} onClick={() => setNivel(x.n)} count={delNivel(x.n).length}>{x.n} · {x.nombre}</Pill>
                 ))}
             </nav>
 
@@ -198,7 +217,7 @@ const DesarrolloIndex = () => {
                 <section className="max-w-7xl mx-auto mb-16 relative z-10" aria-labelledby="niveles-title">
                     <h2 id="niveles-title" className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 mb-6">Todos los niveles · en orden</h2>
                     <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {NIVELES.map(x => (
+                        {NIV.map(x => (
                             <li key={x.n}>
                                 <button onClick={() => setNivel(x.n)} className="group w-full h-full text-left p-5 md:p-7 rounded-[1.5rem] md:rounded-[2rem] border border-gray-100 bg-white/90 shadow-xl shadow-gray-200/40 hover:border-blue-500 transition-all">
                                     <div className="flex items-center gap-4 mb-4">
@@ -210,9 +229,9 @@ const DesarrolloIndex = () => {
                                     </div>
                                     <p className="text-sm text-gray-500 font-medium leading-relaxed mb-4">{x.objetivo}</p>
                                     <ul className="hidden md:flex flex-wrap gap-1.5 mb-4">
-                                        {postsDeNivel(x.n).map(p => <li key={p.slug} className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold">{p.modulo}</li>)}
+                                        {delNivel(x.n).map(p => <li key={p.slug} className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold">{p.modulo}</li>)}
                                     </ul>
-                                    <p className="text-xs font-bold text-gray-400">{postsDeNivel(x.n).length} módulos <span className="text-blue-600">→</span></p>
+                                    <p className="text-xs font-bold text-gray-400">{delNivel(x.n).length} módulos <span className="text-blue-600">→</span></p>
                                 </button>
                             </li>
                         ))}
@@ -220,21 +239,21 @@ const DesarrolloIndex = () => {
                 </section>
             ) : null}
 
-            <section className="max-w-7xl mx-auto mb-16 relative z-10"><IntroCard /></section>
+            {cat === 'desarrollo' ? <section className="max-w-7xl mx-auto mb-16 relative z-10"><IntroCard /></section> : null}
 
             {/* Then one article per module, grouped by level */}
             <section className="max-w-7xl mx-auto pb-24 relative z-20" aria-labelledby="modulos-title">
                 <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
                     <h2 id="modulos-title" className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">{nivel === 'all' ? 'Todos los módulos por nivel' : `Módulos del Nivel ${nivel}`}</h2>
                     <div className="w-full md:w-80">
-                        <label htmlFor="dev-search" className="sr-only">Buscar en desarrollo</label>
-                        <input id="dev-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar: Stripe, Odoo, DNS…"
+                        <label htmlFor="dev-search" className="sr-only">Buscar en {C.nombre.toLowerCase()}</label>
+                        <input id="dev-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={T.buscar}
                             className="w-full px-5 py-3 rounded-2xl border border-gray-200 bg-white text-gray-900 font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
                         <p className="mt-2 text-xs font-bold text-gray-400" aria-live="polite">{total} {total === 1 ? 'artículo' : 'artículos'}</p>
                     </div>
                 </div>
                 {visibles.map(x => {
-                    const list = postsDeNivel(x.n).filter(match);
+                    const list = delNivel(x.n).filter(match);
                     if (!list.length) return null;
                     return (
                         <div key={x.n} className="mb-16">
@@ -255,12 +274,15 @@ const DesarrolloIndex = () => {
         </>
     );
 };
+const DesarrolloIndex = () => <NivelesIndex cat="desarrollo" />;
+const CiberNivelesIndex = () => <NivelesIndex cat="ciberseguridad" />;
 
 // --- /blog/desarrollo/<nivel>/<slug>/ ---
 const DesarrolloArticle = ({ post }) => {
     const intro = post.nivel === 0;
-    const n = intro ? null : nivelById(post.nivel);
-    const lista = [DESARROLLO_INTRO, ...DESARROLLO_POSTS];
+    const C = catDe(post);
+    const n = intro ? null : nivelById(post.nivel, C.id);
+    const lista = C.id === 'desarrollo' ? [DESARROLLO_INTRO, ...DESARROLLO_POSTS] : C.posts;
     const i = lista.indexOf(post);
     const prev = lista[i - 1];
     const next = lista[i + 1];
@@ -293,7 +315,7 @@ const DesarrolloArticle = ({ post }) => {
     return (
         <>
             <header className="max-w-4xl mx-auto pb-10 relative z-10 animate-fade-in">
-                <Crumbs items={[['Blog', '/blog/'], ['Desarrollo', '/blog/desarrollo/'], [intro ? 'Introducción' : `Nivel ${n.n} · ${n.nombre}`, intro ? null : `/blog/desarrollo/?nivel=${n.n}`]].filter(Boolean)} />
+                <Crumbs items={[['Blog', '/blog/'], [C.nombre, C.base], [intro ? 'Introducción' : `Nivel ${n.n} · ${n.nombre}`, intro ? null : nivelUrl(n)]].filter(Boolean)} />
                 <div className="flex flex-wrap items-center gap-3 mt-10 mb-6">
                     <span className="px-4 py-1.5 border border-blue-200 text-blue-600 text-[10px] font-bold rounded-full tracking-[0.3em] uppercase bg-blue-50/50">{intro ? 'Introducción' : `Nivel ${n.n} · Módulo`}</span>
                     <span className="px-3 py-1 rounded-full bg-blue-600 text-white text-[10px] font-bold uppercase tracking-widest">{post.modulo}</span>
@@ -319,6 +341,22 @@ const DesarrolloArticle = ({ post }) => {
                             <Sec h="Por qué importa"><Para>{post.porque}</Para></Sec>
                             <Sec h="Qué sabrás hacer al terminar"><List items={post.aprendes} /></Sec>
                             <Sec h="Dónde encaja en la ruta"><Para>{post.encaja}</Para></Sec>
+                            {post.pdfs && post.pdfs.length ? (
+                                <Sec h={post.pdfs.length === 1 ? 'El instructivo que resume este artículo' : `Los ${post.pdfs.length} instructivos que resume este artículo`}>
+                                    <ul className="space-y-3 mb-6">
+                                        {post.pdfs.map(f => (
+                                            <li key={f.archivo} className="flex items-center justify-between gap-4 p-4 rounded-2xl border border-gray-100 bg-gray-50">
+                                                <span className="min-w-0">
+                                                    <span className="block font-black text-gray-900">{f.titulo}</span>
+                                                    <span className="block text-xs font-mono text-gray-400 truncate">{f.archivo}</span>
+                                                </span>
+                                                <span className="flex-shrink-0 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold">PDF · {f.paginas} págs.</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <Para>Los instructivos completos, con pasos, ejercicios y lista de comprobación, se comparten dentro de la Academia Lameyer.</Para>
+                                </Sec>
+                            ) : null}
                         </>
                     )}
                     <div className="mt-10 flex gap-4 p-6 rounded-2xl bg-blue-50 border border-blue-100">
@@ -333,9 +371,9 @@ const DesarrolloArticle = ({ post }) => {
                 <aside className="lg:sticky lg:top-40 self-start space-y-6">
                     {intro ? null : (
                         <div className="p-6 rounded-[2rem] bg-slate-900 text-white">
-                            <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-400 mb-2">Nivel {n.n} · {n.nombre}</h3>
+                            <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-400 mb-2">{C.nombre} · Nivel {n.n} · {n.nombre}</h3>
                             <p className="text-sm text-slate-300 font-medium leading-relaxed mb-4">{n.objetivo}</p>
-                            <a href={`/blog/desarrollo/?nivel=${n.n}`} className="text-sm font-bold text-blue-400 hover:text-blue-300">Ver los {postsDeNivel(n.n).length} módulos del nivel →</a>
+                            <a href={nivelUrl(n)} className="text-sm font-bold text-blue-400 hover:text-blue-300">Ver los {postsDeNivel(n.n, n.cat).length} módulos del nivel →</a>
                         </div>
                     )}
                     <div className="p-6 rounded-[2rem] bg-white/95 border border-gray-100 shadow-lg shadow-gray-200/40">
@@ -364,11 +402,40 @@ const DesarrolloArticle = ({ post }) => {
 // Cada artículo llama a renderDesarrolloPost(); el artículo se encuentra por la URL de la página.
 const renderDesarrolloPost = () => {
     const path = window.location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
-    const post = [DESARROLLO_INTRO, ...DESARROLLO_POSTS].find(p => p.path === path);
+    const post = [DESARROLLO_INTRO, ...DESARROLLO_POSTS, ...CIBER_POSTS].find(p => p.path === path);
     renderPage(post ? () => <DesarrolloArticle post={post} /> : () => (
         <section className="max-w-3xl mx-auto py-32 text-center relative z-10">
-            <h1 className="text-3xl font-black text-gray-900 mb-4">Este artículo no está en DESARROLLO_POSTS</h1>
+            <h1 className="text-3xl font-black text-gray-900 mb-4">Este artículo no está en DESARROLLO_POSTS ni en CIBER_POSTS</h1>
             <p className="text-gray-500 font-medium">Añádelo en /js/desarrollo-datos.js y ejecuta node tools/generar-blog.mjs.</p>
         </section>
     ));
 };
+
+// Resumen de los niveles de Ciberseguridad para la portada por capas (/blog/ciberseguridad/, CapasOverview en academia.jsx).
+const CiberNivelesResumen = () => (
+    <section className="max-w-7xl mx-auto mb-16 relative z-10" aria-labelledby="ciber-niveles-title">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-500 mb-2">Academia · {CIBER_NIVELES.length} niveles · {CIBER_POSTS.length} módulos</p>
+                <h2 id="ciber-niveles-title" className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">La ruta de Ciberseguridad por niveles</h2>
+            </div>
+            <a href="/blog/ciberseguridad/niveles/" className="text-sm font-bold text-blue-600 hover:underline">Ver todos los módulos →</a>
+        </div>
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {CIBER_NIVELES.map(x => (
+                <li key={x.n}>
+                    <a href={nivelUrl(x)} className="group block h-full p-6 rounded-[2rem] border border-gray-100 bg-white/90 shadow-xl shadow-gray-200/40 hover:border-blue-500 transition-all">
+                        <div className="flex items-center gap-4 mb-3">
+                            <span className="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-lg font-black">{x.n}</span>
+                            <h3 className="text-lg font-black text-gray-900 group-hover:text-blue-600 transition-colors leading-tight">{x.nombre}</h3>
+                        </div>
+                        <p className="text-sm text-gray-500 font-medium leading-relaxed mb-3">{x.objetivo}</p>
+                        <ul className="flex flex-wrap gap-1.5">
+                            {postsDeNivel(x.n, 'ciberseguridad').map(p => <li key={p.slug} className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold">{p.modulo}</li>)}
+                        </ul>
+                    </a>
+                </li>
+            ))}
+        </ol>
+    </section>
+);

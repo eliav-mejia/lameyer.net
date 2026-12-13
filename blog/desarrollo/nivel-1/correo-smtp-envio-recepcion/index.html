@@ -40,18 +40,24 @@
             <h1>Correo profesional sin buzón de pago: recibir y enviar desde el dominio del cliente</h1>
             <p>Recibir y enviar son dos sistemas distintos. Cómo una pequeña empresa puede tener una dirección con su dominio y qué comprobaciones protegen su entrega.</p>
             <h2>Qué es</h2>
-            <p>Cómo dar a un cliente una dirección de correo con su propio dominio usando reenvío para recibir y un servidor SMTP para responder desde la misma dirección, sin contratar un buzón.</p>
+            <p>Cómo dar a un cliente una dirección de correo con su propio dominio usando reenvío para recibir y un servidor SMTP para responder desde la misma dirección, sin contratar un buzón. Dos rutas: el reenvío del registrador del dominio, o Cloudflare Email Routing cuando los DNS ya están en Cloudflare, con un archivo de cada mensaje en almacenamiento propio y un backend que envía y lee correo con la biblioteca estándar.</p>
             <h2>Por qué importa</h2>
             <p>Un correo con dominio propio genera confianza, y uno mal configurado acaba en spam o, peor, corta el buzón que el cliente ya tenía. Entender las dos direcciones del correo evita ambos problemas.</p>
             <h2>Qué sabrás hacer al terminar</h2>
             <ul>
                 <li>Distinguir la recepción (DNS) del envío (SMTP).</li>
+                <li>Elegir la ruta según dónde estén los DNS del dominio.</li>
                 <li>Saber cuándo esta solución no es adecuada para un cliente.</li>
-                <li>Entender qué aportan SPF y DMARC a la entregabilidad.</li>
+                <li>Entender qué aportan SPF, DKIM y DMARC, y qué no pueden prometer.</li>
                 <li>Probar que el correo funciona en ambas direcciones.</li>
             </ul>
             <h2>Dónde encaja en la ruta</h2>
             <p>Se apoya en Registros DNS del dominio raíz y completa la identidad digital del Nivel 1.</p>
+            <h2>Instructivos en PDF que resume este artículo</h2>
+            <ul>
+                <li>SMTP Sending Receiving (Lameyer-Academy-L1-SMTP-Sending-Receiving.pdf, 7 págs.)</li>
+                <li>SMTP Cloudflare Gmail (Lameyer-Academy-L1-SMTP-Cloudflare-Gmail.pdf, 8 págs.)</li>
+            </ul>
             <p><strong>La regla:</strong> Un cambio en la zona y luego una prueba; nunca varios cambios a ciegas.</p>
         </noscript>
     </div>
@@ -63,18 +69,24 @@
             <h1>Correo profesional sin buzón de pago: recibir y enviar desde el dominio del cliente</h1>
             <p>Recibir y enviar son dos sistemas distintos. Cómo una pequeña empresa puede tener una dirección con su dominio y qué comprobaciones protegen su entrega.</p>
             <h2>Qué es</h2>
-            <p>Cómo dar a un cliente una dirección de correo con su propio dominio usando reenvío para recibir y un servidor SMTP para responder desde la misma dirección, sin contratar un buzón.</p>
+            <p>Cómo dar a un cliente una dirección de correo con su propio dominio usando reenvío para recibir y un servidor SMTP para responder desde la misma dirección, sin contratar un buzón. Dos rutas: el reenvío del registrador del dominio, o Cloudflare Email Routing cuando los DNS ya están en Cloudflare, con un archivo de cada mensaje en almacenamiento propio y un backend que envía y lee correo con la biblioteca estándar.</p>
             <h2>Por qué importa</h2>
             <p>Un correo con dominio propio genera confianza, y uno mal configurado acaba en spam o, peor, corta el buzón que el cliente ya tenía. Entender las dos direcciones del correo evita ambos problemas.</p>
             <h2>Qué sabrás hacer al terminar</h2>
             <ul>
                 <li>Distinguir la recepción (DNS) del envío (SMTP).</li>
+                <li>Elegir la ruta según dónde estén los DNS del dominio.</li>
                 <li>Saber cuándo esta solución no es adecuada para un cliente.</li>
-                <li>Entender qué aportan SPF y DMARC a la entregabilidad.</li>
+                <li>Entender qué aportan SPF, DKIM y DMARC, y qué no pueden prometer.</li>
                 <li>Probar que el correo funciona en ambas direcciones.</li>
             </ul>
             <h2>Dónde encaja en la ruta</h2>
             <p>Se apoya en Registros DNS del dominio raíz y completa la identidad digital del Nivel 1.</p>
+            <h2>Instructivos en PDF que resume este artículo</h2>
+            <ul>
+                <li>SMTP Sending Receiving (Lameyer-Academy-L1-SMTP-Sending-Receiving.pdf, 7 págs.)</li>
+                <li>SMTP Cloudflare Gmail (Lameyer-Academy-L1-SMTP-Cloudflare-Gmail.pdf, 8 págs.)</li>
+            </ul>
             <p><strong>La regla:</strong> Un cambio en la zona y luego una prueba; nunca varios cambios a ciegas.</p>
     </div>
     <script>
@@ -100,14 +112,13 @@
     </script>
     <!-- respaldo:fin -->
 
-    <script type="text/babel" src="/js/layout.jsx?v=5ef578dd"></script>
+    <script type="text/babel" src="/js/layout.jsx?v=0fea97f1"></script>
     <script type="text/babel" src="/js/acceso.jsx?v=b426e906"></script>
-    <script src="/js/desarrollo-datos.js?v=b725296b"></script>
-    <script type="text/babel" src="/js/blog.jsx?v=974c9179"></script>
+    <script src="/js/desarrollo-datos.js?v=7a7b6c79"></script>
+    <script type="text/babel" src="/js/blog.jsx?v=003164a6"></script>
     <script type="text/babel">
         renderDesarrolloPost();
     </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4f11076854641df9448c6eb6d02a73f"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="../../../../leyenda-legal.js" data-modo="actualizacion" data-contacto="contacto@lameyer.net" defer></script>
 </body>
 </html>

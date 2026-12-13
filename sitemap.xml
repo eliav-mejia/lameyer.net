@@ -29,6 +29,15 @@
   <url><loc>https://lameyer.net/blog/ciberseguridad/edge-serverless/tareas-programadas-cron/</loc><lastmod>2026-10-04</lastmod></url>
   <url><loc>https://lameyer.net/blog/ciberseguridad/edge-serverless/tiempo-real-websockets-durable-objects/</loc><lastmod>2026-10-04</lastmod></url>
   <url><loc>https://lameyer.net/blog/ciberseguridad/</loc></url>
+  <url><loc>https://lameyer.net/blog/ciberseguridad/nivel-1/copias-de-seguridad-y-limpieza/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/ciberseguridad/nivel-1/enlace-caido-diagnostico-por-capas/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/ciberseguridad/nivel-2/autenticacion-paso-a-paso/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/ciberseguridad/nivel-2/correo-de-autenticacion/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/ciberseguridad/nivel-2/inicio-de-sesion-social-y-rls/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/ciberseguridad/nivel-3/barandillas-del-agente/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/ciberseguridad/nivel-3/llaves-y-secretos/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/ciberseguridad/nivel-3/presupuesto-y-limites-del-agente/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/ciberseguridad/niveles/</loc></url>
   <url><loc>https://lameyer.net/blog/ciberseguridad/nucleo-modular/arquitectura-nucleo-modular/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://lameyer.net/blog/ciberseguridad/nucleo-modular/contratos-apis-tipadas/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://lameyer.net/blog/ciberseguridad/nucleo-modular/modulos-dominio-limites/</loc><lastmod>2026-10-03</lastmod></url>
@@ -60,20 +69,33 @@
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-3/odoo-panel-de-aplicaciones/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-3/odoo-punto-de-venta/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-3/terminal-linux/</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-4/api-de-google-analytics/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-4/aws-desde-la-terminal/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-4/azure-cli/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-4/conexion-de-reservas/</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-4/despliegue-desde-la-terminal/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-4/n8n-whatsapp/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-4/scripts-de-shell/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-4/supabase-usuarios-y-archivos/</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-5/calendario-de-contenidos/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-5/facebook-ads-y-portafolio/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-5/google-ads/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-5/meta-business-suite/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-5/metricas-cpc-cpa-cac/</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-5/monetizacion-adsense/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-5/recortes-de-video-con-ia-local/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-5/tiktok-ads/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-6/conectividad-del-agente/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-6/ia-local-sin-conexion/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://lameyer.net/blog/desarrollo/nivel-6/mantenimiento-del-agente/</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-7/estrategias-de-compilacion/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-7/estrategias-de-pruebas/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-7/introduccion-ci-cd/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-7/repositorios-colaborativos/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-7/tickets-de-jira/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-8/animacion-blueprint/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-8/grabacion-de-pruebas-obs/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lameyer.net/blog/desarrollo/nivel-8/interaccion-entre-personajes/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lameyer.net/blog/</loc></url>
   <url><loc>https://lameyer.net/</loc></url>
   <url><loc>https://lameyer.net/pages/community/</loc></url>

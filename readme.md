@@ -13,8 +13,8 @@ En Lameyer.net puedes:
 
 - **Encontrar la mejor oferta en componentes.** La [tienda](https://lameyer.net/pages/components/) reúne componentes del PC, redes,
   equipo básico y herramientas, con precios en euros o pesos mexicanos según tu país, devolución en 30 días y garantía de 3 años.
-- **Aprender a diseñar, programar, desplegar y mantener tu propio software.** La [academia](https://lameyer.net/blog/) recorre paso a
-  paso cinco series: Núcleo Modular, Edge Serverless, automatización de flujos, seguridad de APIs y búsqueda de código y visibilidad.
+- **Aprender a diseñar, programar, desplegar y mantener tu propio software.** La [academia](https://lameyer.net/blog/) se divide en dos
+  categorías: Desarrollo, en ocho niveles, y Ciberseguridad, en tres niveles más cinco capas de defensa. Cada módulo tiene su artículo.
 - **Construir con el respaldo de la infraestructura de Lameyer.** En [Desarrollo](https://lameyer.net/pages/development/) te contamos
   cómo podemos acompañar tu proyecto, y en [Comunidad](https://lameyer.net/pages/community/) encontrarás código abierto, talleres,
   nuestro [Stack](https://lameyer.net/pages/stack/) y los canales de Skool y GitHub.
@@ -38,6 +38,7 @@ Historial de versiones:
 | 1.1.1 | Catálogo agotado; entrega solo a domicilio: todo Madrid (España) o toda la República Mexicana (México) |
 | 1.1.2 | Envío a domicilio a toda España con la bandera de España |
 | 1.1.3 | «Registro» abre la ventana de Crear cuenta; encuesta de WhatsApp de una pregunta a la vez |
+| 1.1.4 | Academia en dos categorías: Desarrollo (8 niveles) y Ciberseguridad (3 niveles + capas); 21 artículos nuevos con los instructivos en PDF que resumen |
 
 Los documentos de cada versión están disponibles bajo petición en contacto@lameyer.net.
 

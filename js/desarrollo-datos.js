@@ -1,6 +1,8 @@
 // Blog · Desarrollo: datos (JavaScript plano, sin JSX). Lo leen el navegador (js/blog.jsx) y tools/generar-blog.mjs.
 //
-// Fuente: Meyer/Academy/Level 1-6/<módulo>/ y la Guía Introductoria (Academy/letters). Un artículo por módulo.
+// Fuente: Meyer/Academy/Level 1-10/<módulo>/ y la Guía Introductoria (Academy/letters). Un artículo por módulo.
+// Dos categorías (13 Dic 2026): Desarrollo (NIVELES · DESARROLLO_POSTS) y Ciberseguridad (CIBER_NIVELES · CIBER_POSTS).
+// Los niveles del blog reagrupan los módulos de Academy por categoría; `pdfs` nombra los instructivos (ACADEMIA_PDFS) que resume cada artículo.
 // Regla editorial: cada artículo explica QUÉ es el módulo, POR QUÉ importa y QUÉ podrás hacer al terminarlo.
 // Nunca revela el tutorial: sin pasos, comandos, valores de configuración, nombres de clientes ni rutas internas.
 //
@@ -33,8 +35,8 @@ var NIVELES = [
         resultado: 'Accedes a máquinas en la nube con seguridad, diseñas una base de usuarios con reglas de acceso y automatizas integraciones.',
     },
     {
-        n: 5, id: 'nivel-5', nombre: 'Publicidad y métricas', corto: 'Atraer',
-        objetivo: 'Atraer tráfico pagado en Meta, Google y TikTok, y saber con números si cada campaña es rentable.',
+        n: 5, id: 'nivel-5', nombre: 'Publicidad y contenidos', corto: 'Atraer',
+        objetivo: 'Atraer tráfico pagado en Meta, Google y TikTok, monetizar las visitas, planificar el contenido y saber con números si cada campaña es rentable.',
         resultado: 'Montas la estructura publicitaria de un negocio y lees CPC, CPA y CAC para decidir dónde invertir.',
     },
     {
@@ -42,7 +44,38 @@ var NIVELES = [
         objetivo: 'Un agente que opera el negocio dentro de reglas claras, con mantenimiento planificado e IA que funciona sin conexión.',
         resultado: 'Conectas un agente a los sistemas del negocio con seguridad, lo mantienes sano y ejecutas modelos de IA en tu propia máquina.',
     },
+    {
+        n: 7, id: 'nivel-7', nombre: 'Equipo y entrega', corto: 'Entregar',
+        objetivo: 'Trabajar con otras personas y agentes en el mismo repositorio, y compilar, probar y publicar con un proceso que no depende de la memoria de nadie.',
+        resultado: 'Entregas cambios pequeños y revisables, escribes tickets que se pueden probar y montas una cadena de integración y despliegue continuo.',
+    },
+    {
+        n: 8, id: 'nivel-8', nombre: 'Medios avanzados', corto: 'Crear',
+        objetivo: 'Construir personajes y escenas en Unreal Engine que combinan muchas animaciones, y probarlos con grabaciones automáticas.',
+        resultado: 'Añades movimientos a un personaje sin romper los demás, diseñas interacciones entre personajes y grabas cada prueba como evidencia.',
+    },
 ];
+NIVELES.forEach(function (x) { x.cat = 'desarrollo'; });
+
+// Ciberseguridad · niveles de la Academia (los módulos con PDF); las capas de /js/academia.jsx siguen aparte.
+var CIBER_NIVELES = [
+    {
+        n: 1, id: 'nivel-1', cat: 'ciberseguridad', nombre: 'Infraestructura y continuidad', corto: 'Resistir',
+        objetivo: 'Diagnosticar una red caída por capas y proteger los datos del equipo con copias que se han probado de verdad.',
+        resultado: 'Encuentras la capa que falló en una incidencia de red y mantienes un equipo con copias 3-2-1 y una limpieza que no rompe nada.',
+    },
+    {
+        n: 2, id: 'nivel-2', cat: 'ciberseguridad', nombre: 'Identidad y acceso', corto: 'Autenticar',
+        objetivo: 'Que cada persona entre solo por los métodos permitidos, que cada enlace por correo sea seguro y que cada fila de datos tenga dueño.',
+        resultado: 'Configuras el inicio de sesión, los correos de confirmación y las reglas de acceso por fila sin abrir puertas traseras.',
+    },
+    {
+        n: 3, id: 'nivel-3', cat: 'ciberseguridad', nombre: 'Secretos y agentes seguros', corto: 'Contener',
+        objetivo: 'Guardar cada llave en un solo lugar seguro y poner frenos a los agentes de IA: presupuesto, límites de tasa y aprobación humana.',
+        resultado: 'Separas lo público de lo secreto, sabes qué hacer ante una filtración y ejecutas agentes que no gastan ni actúan sin control.',
+    },
+];
+
 
 // Artículo de entrada: la parte introductoria del curso (Guía Introductoria de la Academia).
 var DESARROLLO_INTRO = {
@@ -173,9 +206,9 @@ var DESARROLLO_POSTS = [
         title: 'Correo profesional sin buzón de pago: recibir y enviar desde el dominio del cliente',
         summary: 'Recibir y enviar son dos sistemas distintos. Cómo una pequeña empresa puede tener una dirección con su dominio y qué comprobaciones protegen su entrega.',
         tags: ['SMTP', 'MX', 'SPF', 'DMARC', 'Correo'], readTime: 4, estado: 'guia',
-        que: 'Cómo dar a un cliente una dirección de correo con su propio dominio usando reenvío para recibir y un servidor SMTP para responder desde la misma dirección, sin contratar un buzón.',
+        que: 'Cómo dar a un cliente una dirección de correo con su propio dominio usando reenvío para recibir y un servidor SMTP para responder desde la misma dirección, sin contratar un buzón. Dos rutas: el reenvío del registrador del dominio, o Cloudflare Email Routing cuando los DNS ya están en Cloudflare, con un archivo de cada mensaje en almacenamiento propio y un backend que envía y lee correo con la biblioteca estándar.',
         porque: 'Un correo con dominio propio genera confianza, y uno mal configurado acaba en spam o, peor, corta el buzón que el cliente ya tenía. Entender las dos direcciones del correo evita ambos problemas.',
-        aprendes: ['Distinguir la recepción (DNS) del envío (SMTP).', 'Saber cuándo esta solución no es adecuada para un cliente.', 'Entender qué aportan SPF y DMARC a la entregabilidad.', 'Probar que el correo funciona en ambas direcciones.'],
+        aprendes: ['Distinguir la recepción (DNS) del envío (SMTP).', 'Elegir la ruta según dónde estén los DNS del dominio.', 'Saber cuándo esta solución no es adecuada para un cliente.', 'Entender qué aportan SPF, DKIM y DMARC, y qué no pueden prometer.', 'Probar que el correo funciona en ambas direcciones.'],
         regla: 'Un cambio en la zona y luego una prueba; nunca varios cambios a ciegas.',
         encaja: 'Se apoya en Registros DNS del dominio raíz y completa la identidad digital del Nivel 1.',
     },
@@ -370,7 +403,7 @@ var DESARROLLO_POSTS = [
         porque: 'Los datos de los usuarios son responsabilidad del negocio. Un error en las reglas de acceso puede exponer información de unos clientes a otros, y eso no se arregla con una disculpa.',
         aprendes: ['Distinguir autenticación de autorización.', 'Entender las reglas de acceso por fila.', 'Separar el puntero del archivo de los propios bytes.', 'Clasificar los datos por nivel de sensibilidad.'],
         regla: 'El inicio de sesión prueba quién es alguien; las reglas de acceso deciden qué puede tocar.',
-        encaja: 'Prepara el inicio de sesión y las cuentas de las plataformas, y se apoya en Scripts de shell.',
+        encaja: 'Se apoya en Scripts de shell. La autenticación, los correos de confirmación y las reglas de acceso por fila se estudian a fondo en Ciberseguridad · Nivel 2.',
     },
     {
         nivel: 4, slug: 'n8n-whatsapp', modulo: 'n8n WhatsApp Trigger',
@@ -393,6 +426,28 @@ var DESARROLLO_POSTS = [
         aprendes: ['Entender el reparto de trabajo entre sitio y motor de reservas.', 'Comparar las formas de integrar un servicio externo.', 'Pensar el aislamiento de datos entre clientes.', 'Distinguir la reserva del pago.'],
         regla: 'Una reserva no es un pago; cada uno tiene su propio registro.',
         encaja: 'Usa lo aprendido en Supabase y prepara la variante «tienda con reservas».',
+    },
+    {
+        nivel: 4, slug: 'despliegue-desde-la-terminal', modulo: 'Deploy from Terminal', published: '2026-12-13',
+        title: 'Desplegar desde la terminal: publicar, seguir y diagnosticar cada despliegue',
+        summary: 'Subir un cambio es la mitad del trabajo; la otra mitad es saber si llegó al sitio real. Cómo leer el estado de un despliegue y decidir entre repetirlo o lanzar uno nuevo.',
+        tags: ['Git', 'GitHub Pages', 'PowerShell', 'CI', 'Credenciales'], readTime: 4, estado: 'guia',
+        que: 'El camino completo de un cambio desde la terminal hasta el sitio publicado: subir con la credencial que el sistema ya guarda, seguir la ejecución del despliegue, leer su error y comprobar que el sitio responde. Incluye un caso real en el que el fallo estaba en la cadena de despliegue y no en el sitio.',
+        porque: 'Un despliegue que falla en silencio deja al cliente viendo la versión vieja mientras el equipo cree que todo está publicado. Saber leer el estado y la causa en un minuto evita horas de cambios a ciegas, y cuidar la credencial de Git evita que una llave olvidada quede expuesta.',
+        aprendes: ['Subir cambios desde PowerShell, Git Bash o WSL con la misma credencial.', 'Leer el estado y el error de cualquier despliegue con una sola orden.', 'Distinguir cuándo repetir una ejecución y cuándo lanzar una nueva.', 'Saber dónde vive la credencial de Git y cómo rotarla.'],
+        regla: 'Terminado significa que el sitio real responde con la versión nueva, no que el comando terminó.',
+        encaja: 'Continúa Scripts de shell y prepara los Commits acotados y el CI/CD del Nivel 7.',
+    },
+    {
+        nivel: 4, slug: 'api-de-google-analytics', modulo: 'Google Analytics API', published: '2026-12-13',
+        title: 'La API de Google Analytics: informes de cada sitio sin abrir el panel',
+        summary: 'Un único proyecto de nube y una cuenta de servicio de solo lectura bastan para sacar páginas, fuentes, países y compras de cualquier sitio en una tabla, sin compartir contraseñas.',
+        tags: ['GA4', 'API', 'Cuenta de servicio', 'Informes', 'Python'], readTime: 4, estado: 'guia',
+        que: 'Una configuración general para leer los datos de Google Analytics 4 desde un script: un proyecto de nube, una cuenta de servicio con permiso de lectura en cada propiedad y un informe reutilizable de páginas, fuentes, países, grupos de contenido y compras. También cómo ejecutarlo desde una automatización sin guardar ninguna llave.',
+        porque: 'Abrir el panel de cada cliente cada semana no escala. Un informe automático, con permisos mínimos, da los mismos números a todo el equipo y deja constancia de cómo se calcularon.',
+        aprendes: ['Entender qué es una cuenta de servicio y por qué solo debe leer.', 'Conectar un sitio nuevo al informe en pocos minutos.', 'Respetar las cuotas de la API.', 'Ejecutar informes en una automatización sin llaves guardadas.'],
+        regla: 'Una sola identidad de solo lectura por propósito, nunca la contraseña de una persona.',
+        encaja: 'Usa el seguimiento del Nivel 2 y las reglas de Llaves y secretos de Ciberseguridad · Nivel 3.',
     },
 
     // --- NIVEL 5 · PUBLICIDAD Y MÉTRICAS ---
@@ -451,6 +506,39 @@ var DESARROLLO_POSTS = [
         regla: 'La métrica que manda es la que termina en la caja.',
         encaja: 'Cierra el Nivel 5 y reúne lo medido en todos los canales.',
     },
+    {
+        nivel: 5, slug: 'monetizacion-adsense', modulo: 'Google AdSense Monetization', published: '2026-12-13',
+        title: 'Monetizar visitas con AdSense: del sitio aprobado al primer pago',
+        summary: 'Google Ads es pagar para anunciarte; AdSense es cobrar por mostrar anuncios. Qué necesita un sitio para ser aprobado y qué cambia al cobrar desde España, Suiza, Estados Unidos o México.',
+        tags: ['AdSense', 'Monetización', 'Consentimiento', 'ads.txt', 'Impuestos'], readTime: 5, estado: 'guia',
+        que: 'La ruta completa para monetizar un sitio propio con AdSense: requisitos del dominio, indexación previa, alta de la cuenta, verificación del sitio, anuncios automáticos frente a bloques manuales, consentimiento de cookies por región y la configuración fiscal y de pagos por país.',
+        porque: 'Un sitio con tráfico puede pagar su propio mantenimiento. Pero una solicitud rechazada, un aviso de consentimiento incorrecto o un dato fiscal mal puesto retrasan meses el primer pago o lo bloquean.',
+        aprendes: ['Distinguir AdSense de Google Ads.', 'Preparar un sitio para que lo aprueben a la primera.', 'Elegir entre anuncios automáticos y bloques manuales.', 'Cumplir el consentimiento y la fiscalidad de cada país.'],
+        regla: 'Primero un sitio indexado y legalmente en regla; después, los anuncios.',
+        encaja: 'Se apoya en Registros DNS (Nivel 1) y Search Console (Nivel 2).',
+    },
+    {
+        nivel: 5, slug: 'calendario-de-contenidos', modulo: 'Content Calendar Dashboard', published: '2026-12-13',
+        title: 'El calendario de contenidos: planificar publicaciones sin perder cambios',
+        summary: 'Un panel compartido donde el equipo planifica y registra cada publicación. Qué se guarda solo, qué necesita un clic y cómo comprobar que nada se perdió.',
+        tags: ['Contenido', 'Calendario', 'Redes sociales', 'Equipo', 'Copias'], readTime: 3, estado: 'guia',
+        que: 'El uso diario del calendario de contenidos de Lameyer: el plan con su estado y sus multiplicadores, el registro de publicaciones, cómo comprobar lo guardado y cómo se hacen y restauran las copias de seguridad.',
+        porque: 'La publicidad funciona mejor con un ritmo constante de contenido. Si el equipo no confía en que el panel guarda bien, vuelve a las hojas sueltas y el plan se fragmenta.',
+        aprendes: ['Saber qué cambios se guardan solos y cuáles no.', 'Registrar una publicación correctamente.', 'Verificar que un cambio quedó guardado.', 'Restaurar una versión anterior si algo sale mal.'],
+        regla: 'Si no aparece un aviso rojo y el valor sigue tras recargar, está guardado.',
+        encaja: 'Acompaña a las campañas del Nivel 5 y alimenta el recorte de video.',
+    },
+    {
+        nivel: 5, slug: 'recortes-de-video-con-ia-local', modulo: 'Video-clipper', published: '2026-12-13',
+        title: 'Recortes de video con IA local: el motor que corre en tu propio equipo',
+        summary: 'Un recortador de video que usa un modelo de lenguaje local para elegir los mejores momentos. Qué instala el motor, qué cambia en el sistema y cómo comprobar que funciona.',
+        tags: ['Video', 'IA local', 'Ollama', 'WSL', 'Contenido'], readTime: 4, estado: 'guia',
+        que: 'La pieza de IA de la cadena de recorte de video: instalar un motor de modelos locales en Linux dentro de Windows, entender qué toca en el sistema, verificar la instalación con un primer modelo y una llamada a su API, y resolver los fallos habituales.',
+        porque: 'Cortar clips a mano consume horas. Un modelo local los propone gratis y sin enviar el material a la nube, pero solo si se instala sabiendo lo que hace.',
+        aprendes: ['Saber qué cambia en el sistema antes de instalar.', 'Verificar que el motor responde.', 'Llamar a un modelo local desde un programa.', 'Situar la IA dentro de la cadena de recorte.'],
+        regla: 'Lee qué hace un instalador antes de ejecutarlo.',
+        encaja: 'Usa el calendario de contenidos y conecta con IA local del Nivel 6.',
+    },
 
     // --- NIVEL 6 · AGENTES E IA ---
     {
@@ -484,12 +572,534 @@ var DESARROLLO_POSTS = [
         porque: 'La IA en la nube cuesta por uso y envía datos fuera. Un modelo local es privado, predecible y gratuito de ejecutar; no es un modelo de frontera, pero basta para clasificar, extraer, redactar y buscar en tus propios documentos.',
         aprendes: ['Dimensionar una máquina para IA local.', 'Entender qué puede y qué no puede hacer un modelo pequeño.', 'Diseñar un agente con herramientas permitidas y registro de auditoría.', 'Comprender cómo aprende una red neuronal.'],
         regla: 'Lo que toca dinero o clientes sigue pasando por una persona.',
-        encaja: 'Cierra la Academia: une los agentes del Nivel 6 con todo lo construido antes.',
+        encaja: 'Cierra el Nivel 6 y prepara el trabajo en equipo del Nivel 7. Los frenos de seguridad de los agentes están en Ciberseguridad · Nivel 3.',
+    },
+
+    // --- NIVEL 7 · EQUIPO Y ENTREGA ---
+    {
+        nivel: 7, slug: 'repositorios-colaborativos', modulo: 'Collaborative Repositories', published: '2026-12-13',
+        title: 'Repositorios colaborativos: cambios acotados y peticiones claras a los agentes',
+        summary: 'Muchas personas y agentes de IA en el mismo repositorio solo funcionan si cada cambio es pequeño y cada petición dice qué tocar y qué no. Commits acotados y prompts para colaborar.',
+        tags: ['Git', 'Ramas', 'Agentes', 'Prompts', 'Revisión'], readTime: 5, estado: 'guia',
+        que: 'Dos hábitos para trabajar en equipo. Primero, entregar cada petición como un cambio pequeño en su propia rama, con solo los archivos que necesita y una comprobación de alcance antes de guardarlo. Segundo, pedir trabajo a un agente de IA con un prompt de seis partes que produce ese mismo cambio acotado, en lugar de una reescritura.',
+        porque: 'Un cambio que toca de más rompe el trabajo de otros y es imposible de revisar. Con agentes que escriben código en segundos, el riesgo se multiplica: sin límites claros reescriben lo que nadie pidió.',
+        aprendes: ['Convertir una petición en un único cambio legible.', 'Comprobar el alcance antes de guardar.', 'Escribir prompts que producen cambios acotados.', 'Repartir una funcionalidad entre varias personas o agentes en paralelo.'],
+        regla: 'Una tarea, una rama, un cambio que se puede revisar de un vistazo.',
+        encaja: 'Se apoya en Desplegar desde la terminal (Nivel 4) y en las reglas de los agentes (Nivel 6).',
+    },
+    {
+        nivel: 7, slug: 'estrategias-de-compilacion', modulo: 'Compiling Strategies', published: '2026-12-13',
+        title: 'Estrategias de compilación: del código fuente a un programa que se puede entregar',
+        summary: 'Compilado, interpretado, bytecode o transpilado: cada lenguaje da su método. Cómo elegir el tipo de build y hacer que compilar sea repetible y rápido.',
+        tags: ['Compilación', 'Build', 'Optimización', 'Unreal', 'Enlazado'], readTime: 4, estado: 'guia',
+        que: 'Los métodos de compilación y los pasos de cualquier build, con sus errores típicos: tipos de build, optimización, enlazado y recarga en caliente, velocidad de compilación, compilación cruzada y cómo se compila, cocina y empaqueta un proyecto de Unreal.',
+        porque: 'Un build que solo sale bien en el equipo de una persona no es un build. Entender las etapas permite leer un error y saber en qué paso nació, y hacerlo repetible es la base de la entrega continua.',
+        aprendes: ['Reconocer el método de compilación de cada lenguaje.', 'Elegir build de depuración u optimizado según la tarea.', 'Ubicar un error en el paso correcto.', 'Acelerar builds con compilación incremental y caché.'],
+        regla: 'Un build lo ejecuta un script, nunca una persona de memoria.',
+        encaja: 'Primera pieza de la cadena: la usan Estrategias de pruebas y CI/CD.',
+    },
+    {
+        nivel: 7, slug: 'estrategias-de-pruebas', modulo: 'Testing Strategies', published: '2026-12-13',
+        title: 'Estrategias de pruebas: la pirámide que atrapa los errores antes que el cliente',
+        summary: 'Muchas pruebas unitarias rápidas, menos de integración y unas pocas de extremo a extremo. Por qué una prueba debe dar siempre el mismo resultado y señalar una sola causa.',
+        tags: ['Pruebas', 'Pirámide', 'Playwright', 'Lighthouse', 'Unreal'], readTime: 4, estado: 'guia',
+        que: 'La pirámide de pruebas aplicada a sitios web y a proyectos de Unreal: pruebas unitarias, dobles de prueba, pruebas inestables y determinismo, cobertura y otros enfoques, pruebas de navegador y de rendimiento, y un plan de pruebas de una página.',
+        porque: 'Un error encontrado minutos después del cambio cuesta un arreglo rápido; el mismo error encontrado por un cliente cuesta confianza. Las pruebas pagan su coste la primera semana.',
+        aprendes: ['Escribir pruebas con la estructura preparar, actuar, comprobar.', 'Eliminar la inestabilidad de una prueba.', 'Probar un sitio en un navegador real.', 'Redactar un plan de pruebas para un proyecto.'],
+        regla: 'Misma entrada, misma respuesta; cada fallo apunta a una sola causa.',
+        encaja: 'Va entre Compilación y CI/CD, y da criterios a los tickets de Jira.',
+    },
+    {
+        nivel: 7, slug: 'tickets-de-jira', modulo: 'Jira Tickets', published: '2026-12-13',
+        title: 'Tickets de Jira: cada trabajo con un motivo, un dueño y un criterio que se puede probar',
+        summary: 'Un buen ticket se entiende sin preguntar: título claro, razón, criterios de aceptación comprobables y un enlace a los cambios que lo cierran.',
+        tags: ['Jira', 'Scrum', 'Kanban', 'Criterios de aceptación', 'Bugs'], readTime: 4, estado: 'guia',
+        que: 'Cómo organizar el trabajo en Jira: tipos de incidencia y jerarquía, los campos que importan, criterios de aceptación en formato dado, cuando, entonces, reportes de errores con severidad, flujos Scrum y Kanban, estimación, búsquedas y automatizaciones.',
+        porque: 'Sin tickets claros, el trabajo se discute dos veces y se entrega a medias. Un ticket bien escrito es también la mejor instrucción para un agente de IA.',
+        aprendes: ['Escribir criterios de aceptación que se pueden probar.', 'Reportar un error que otra persona puede reproducir.', 'Elegir entre Scrum y Kanban.', 'Enlazar tickets con los cambios de código.'],
+        regla: 'Si no se puede probar, todavía no es un criterio de aceptación.',
+        encaja: 'Organiza el trabajo de todo el Nivel 7 y recibe el resultado del CI/CD.',
+    },
+    {
+        nivel: 7, slug: 'introduccion-ci-cd', modulo: 'CI-CD Introduction', published: '2026-12-13',
+        title: 'Introducción a CI/CD: que cada cambio se compile, pruebe y publique solo',
+        summary: 'Una subida al repositorio dispara una cadena que compila, prueba, empaqueta y despliega, y se detiene en el primer paso rojo. Así el trabajo roto nunca llega a los usuarios.',
+        tags: ['CI/CD', 'GitHub Actions', 'Despliegue', 'DORA', 'Rollback'], readTime: 4, estado: 'guia',
+        que: 'Integración, entrega y despliegue continuos: las etapas de una cadena, un flujo de GitHub Actions que publica un sitio, secretos y entornos, un build de Unreal en un ejecutor propio, estrategias de despliegue y vuelta atrás, y las métricas DORA.',
+        porque: 'Los despliegues manuales desde el portátil de una persona son la causa clásica del «en mi máquina funciona». Una cadena automática hace que publicar sea aburrido, que es exactamente lo que se busca.',
+        aprendes: ['Distinguir integración, entrega y despliegue continuos.', 'Leer y escribir un flujo de trabajo de CI.', 'Guardar secretos de despliegue correctamente.', 'Medir la entrega con las métricas DORA.'],
+        regla: 'El primer paso en rojo detiene la cadena.',
+        encaja: 'Cierra el Nivel 7 reuniendo Compilación, Pruebas y Jira.',
+    },
+
+    // --- NIVEL 8 · MEDIOS AVANZADOS ---
+    {
+        nivel: 8, slug: 'animacion-blueprint', modulo: 'Animation Blueprint', published: '2026-12-13',
+        title: 'Animation Blueprint: añadir movimientos a un personaje sin romper los demás',
+        summary: 'Correr, apuntar, trepar o deslizarse en un mismo personaje. Cómo depurar un blueprint de animación con números y añadir cada movimiento demostrando que nada más cambió.',
+        tags: ['Unreal Engine', 'Animación', 'Blueprints', 'Pruebas', 'Agentes'], readTime: 4, estado: 'guia',
+        que: 'Un caso real de depuración y reconstrucción de un personaje de Unreal que combina varios conjuntos de animación: cada error con su síntoma, causa, arreglo y prueba, capas de animación solo para los brazos, una prueba de movimiento medida y buenas prácticas de guardado.',
+        porque: 'En un personaje complejo, un cambio pequeño en un nodo puede hacer que deslice, se incline o gire sin motivo. Sin medición, los arreglos se convierten en nuevos errores.',
+        aprendes: ['Localizar qué parte del blueprint empuja o gira al personaje.', 'Poner poses de arma solo en los brazos.', 'Medir un movimiento antes y después de un cambio.', 'Trabajar con un agente especializado en animación.'],
+        regla: 'Cada movimiento nuevo se demuestra con números contra una base conocida.',
+        encaja: 'Primer módulo del Nivel 8; se apoya en Estrategias de pruebas (Nivel 7).',
+    },
+    {
+        nivel: 8, slug: 'interaccion-entre-personajes', modulo: 'NPC Interaction', published: '2026-12-13',
+        title: 'Interacción entre personajes: peleas que se ven naturales',
+        summary: 'Por qué unos golpes parecen reales y otros no: animaciones sincronizadas entre dos personajes, la elección de la clase base y una prueba de pelea medida.',
+        tags: ['Unreal Engine', 'NPC', 'Animación sincronizada', 'Combate'], readTime: 4, estado: 'guia',
+        que: 'Cómo funcionan las interacciones sincronizadas entre varios personajes, por qué una versión anterior no se veía bien, cómo se evaluó la clase base, la reconstrucción con una prueba de pelea medida y el plan para añadir más acciones.',
+        porque: 'Un golpe que atraviesa al rival o un placaje a distancia rompen la ilusión del juego. Entender la sincronización evita meses de ajustes manuales.',
+        aprendes: ['Entender las animaciones emparejadas entre personajes.', 'Evaluar una clase base antes de construir encima.', 'Medir distancias y tiempos de una interacción.', 'Planificar nuevas acciones sin romper las existentes.'],
+        regla: 'Elige bien la base: todo lo que construyas encima hereda sus aciertos y sus fallos.',
+        encaja: 'Continúa Animation Blueprint y usa la grabación de pruebas como evidencia.',
+    },
+    {
+        nivel: 8, slug: 'grabacion-de-pruebas-obs', modulo: 'OBS Test Recording', published: '2026-12-13',
+        title: 'Grabar cada prueba con OBS: evidencia en video sin pulsar un botón',
+        summary: 'Cada prueba de juego empieza y termina una grabación automáticamente, en Windows o en Ubuntu, y el video queda archivado junto a sus resultados.',
+        tags: ['OBS', 'WebSocket', 'Pruebas', 'Ubuntu', 'Automatización'], readTime: 3, estado: 'guia',
+        que: 'Cómo conectar OBS con los scripts de prueba a través de su servidor WebSocket para que cada ejecución grabe su propio video, en Windows y en Ubuntu, con los mismos códigos de salida, carpetas y registro.',
+        porque: 'Un número dice que algo falló; un video muestra cómo. Grabar a mano se olvida; automatizarlo da evidencia de cada prueba sin coste extra.',
+        aprendes: ['Activar el control remoto de OBS de forma segura.', 'Entender el protocolo que usan los scripts.', 'Grabar automáticamente al inicio y al final de cada prueba.', 'Mantener el mismo flujo en Windows y en Linux.'],
+        regla: 'Toda prueba deja evidencia, y la evidencia se archiva con la prueba.',
+        encaja: 'Acompaña a los módulos de animación del Nivel 8.',
     },
 ];
 
-DESARROLLO_POSTS.forEach(function (p) { p.published = p.published || '2026-11-15'; });
-var nivelById = function (n) { return NIVELES.find(function (x) { return x.n === n; }); };
-var desarrolloPath = function (p) { return p.nivel === 0 ? '/blog/desarrollo/introduccion/' + p.slug + '/' : '/blog/desarrollo/' + nivelById(p.nivel).id + '/' + p.slug + '/'; };
+
+var CIBER_POSTS = [
+    // --- CIBERSEGURIDAD · NIVEL 1 · INFRAESTRUCTURA Y CONTINUIDAD ---
+    {
+        nivel: 1, slug: 'enlace-caido-diagnostico-por-capas', modulo: 'CCNA Link Down', published: '2026-12-13',
+        title: 'La red está caída: diagnosticar un enlace por capas',
+        summary: '«No hay red» no es un diagnóstico. Cómo encontrar la capa que falló, de la luz del puerto a la puerta de enlace, y qué descarta cada comprobación.',
+        tags: ['Redes', 'CCNA', 'VLAN', 'Incidencias', 'Cisco'], readTime: 4, estado: 'guia',
+        que: 'Un método de tres bloques para una incidencia de enlace caído, alineado con CCNA: luz, cable y puerto; interfaz y VLAN; dirección y respuesta de la puerta de enlace. Con diagramas de dónde muere el paquete, comprobaciones de solo lectura y un registro de incidencias.',
+        porque: 'La disponibilidad es parte de la seguridad. Cambiar cosas al azar durante una caída alarga la incidencia y puede abrir huecos; un orden fijo encuentra la causa y deja constancia.',
+        aprendes: ['Recorrer las capas en orden y saber qué descarta cada prueba.', 'Leer el estado de una interfaz y una VLAN.', 'Diagnosticar sin modificar la configuración.', 'Documentar una incidencia para que no se repita.'],
+        regla: 'Primero se observa y se anota; después, y solo si hace falta, se cambia.',
+        encaja: 'Primer módulo de Ciberseguridad; prepara la continuidad del equipo.',
+    },
+    {
+        nivel: 1, slug: 'copias-de-seguridad-y-limpieza', modulo: 'PC Backup and Clean', published: '2026-12-13',
+        title: 'Copias de seguridad y limpieza del equipo: borrar solo lo que ya está a salvo',
+        summary: 'Una copia que nunca se ha restaurado no es una copia. La regla 3-2-1, qué se puede borrar sin romper un proyecto y una rutina mensual para el equipo de desarrollo.',
+        tags: ['Copias de seguridad', '3-2-1', 'Restauración', 'Almacenamiento', 'Rutina'], readTime: 4, estado: 'guia',
+        que: 'Copias y limpieza profesionales basadas en documentación oficial: la regla 3-2-1 y las pruebas de restauración, qué es seguro borrar (temporales, cachés, descargas), almacenamiento avanzado, memoria de la GPU, proyectos pesados como Unreal y cuidado del hardware.',
+        porque: 'El ransomware, un disco que falla o un borrado equivocado acaban igual: sin datos. Las copias probadas son la última línea de defensa, y una limpieza sin método destruye justo lo que no tenía copia.',
+        aprendes: ['Demostrar que una copia funciona antes de borrar nada.', 'Distinguir una caché de un archivo fuente.', 'Recuperar espacio sin romper un proyecto.', 'Mantener una rutina mensual con registro.'],
+        regla: 'Nada se borra hasta que su copia se ha restaurado con éxito.',
+        encaja: 'Cierra el Nivel 1 de Ciberseguridad y protege todo lo que construyes en Desarrollo.',
+    },
+
+    // --- CIBERSEGURIDAD · NIVEL 2 · IDENTIDAD Y ACCESO ---
+    {
+        nivel: 2, slug: 'inicio-de-sesion-social-y-rls', modulo: 'Social Login & RLS', published: '2026-12-13',
+        title: 'Inicio de sesión social y reglas por fila: cada cliente ve solo lo suyo',
+        summary: 'Google y Microsoft demuestran quién es el usuario; las reglas de acceso por fila deciden qué puede leer. Cómo encajan OAuth, PKCE y RLS en una plataforma.',
+        tags: ['OAuth', 'PKCE', 'RLS', 'Supabase', 'MFA'], readTime: 5, estado: 'guia',
+        que: 'El flujo OAuth/OIDC con PKCE, el registro de aplicaciones en Google y Microsoft, el contrato de autenticación del sitio y los patrones de seguridad a nivel de fila: perfiles, filas con dueño, roles y políticas que exigen un segundo factor. Más los ajustes avanzados: redirecciones, sesiones, MFA y CAPTCHA.',
+        porque: 'Una política de acceso mal escrita puede mostrar los datos de un cliente a otro, y eso es una brecha aunque nadie haya «hackeado» nada. La base de datos debe negar por defecto.',
+        aprendes: ['Explicar el flujo OAuth con PKCE.', 'Escribir políticas por fila con dueño y rol.', 'Exigir un segundo factor donde hace falta.', 'Probar las políticas antes de publicarlas.'],
+        regla: 'Negar por defecto; cada permiso es una política escrita y probada.',
+        encaja: 'Primer módulo del Nivel 2; parte de la base de usuarios de Desarrollo · Nivel 4.',
+    },
+    {
+        nivel: 2, slug: 'autenticacion-paso-a-paso', modulo: 'Supabase Auth step by step', published: '2026-12-13',
+        title: 'Autenticación paso a paso: solo los métodos permitidos y enlaces que no caducan antes de usarse',
+        summary: 'Un caso real: enlaces de restablecimiento que llegaban caducados porque los escáneres de correo los abrían primero. Cómo se diseñó una autenticación cerrada y fiable.',
+        tags: ['Autenticación', 'Restablecer contraseña', 'OTP', 'Redirecciones', 'Supabase'], readTime: 4, estado: 'guia',
+        que: 'La configuración de un proyecto para que solo se pueda entrar con Google o con correo y contraseña: URL de retorno exacta, todo lo demás desactivado, una plantilla de restablecimiento que el sitio verifica por sí mismo, caducidad de los enlaces y cambio de contraseña que pide la actual.',
+        porque: 'Cada método de acceso que queda activo sin usarse es una puerta. Y un enlace de seguridad que falla empuja al usuario a pedir ayuda por canales menos seguros.',
+        aprendes: ['Reducir los métodos de acceso a los necesarios.', 'Fijar redirecciones exactas.', 'Diseñar enlaces que resisten a los escáneres de correo.', 'Pedir la contraseña actual antes de cambiarla.'],
+        regla: 'Lo que no se usa, se apaga.',
+        encaja: 'Continúa Inicio de sesión social y va de la mano de Correo de autenticación.',
+    },
+    {
+        nivel: 2, slug: 'correo-de-autenticacion', modulo: 'SMTP, Passwords & Confirmations', published: '2026-12-13',
+        title: 'Correo de autenticación: confirmaciones y cambios de contraseña seguros',
+        summary: 'El correo es parte del sistema de acceso. Remitente propio con SPF, DKIM y DMARC, registros que no revelan si una cuenta existe y cuatro capas para cambiar una contraseña.',
+        tags: ['SMTP', 'DKIM', 'DMARC', 'Contraseñas', 'Enumeración'], readTime: 4, estado: 'guia',
+        que: 'Sustituir el correo de pruebas de la plataforma de autenticación por un remitente transaccional propio y autenticado, subir los límites de envío, escribir plantillas de confirmación que sobreviven a los escáneres, un registro que no permite adivinar cuentas y las reglas para cambiar contraseña o correo.',
+        porque: 'Si el correo de confirmación acaba en spam, el usuario no entra; si el registro dice «este correo ya existe», un atacante obtiene una lista de clientes. Las dos cosas se resuelven en el diseño.',
+        aprendes: ['Configurar un remitente autenticado para la plataforma.', 'Evitar la enumeración de cuentas en el registro.', 'Aplicar las cuatro capas de un cambio de contraseña.', 'Tratar los casos de recuperación y de cuentas solo con Google.'],
+        regla: 'Ninguna respuesta del sistema revela si una cuenta existe.',
+        encaja: 'Se apoya en Correo SMTP de Desarrollo · Nivel 1 y cierra el Nivel 2.',
+    },
+
+    // --- CIBERSEGURIDAD · NIVEL 3 · SECRETOS Y AGENTES SEGUROS ---
+    {
+        nivel: 3, slug: 'llaves-y-secretos', modulo: 'Keys and Secrets', published: '2026-12-13',
+        title: 'Llaves y secretos: cada secreto en un solo lugar seguro',
+        summary: 'Un secreto es como la llave de una casa: quien tiene una copia puede abrir, y no se distingue del original. Cómo clasificar, guardar, rotar y actuar ante una filtración.',
+        tags: ['Secretos', 'Variables de entorno', 'Rotación', 'Git', 'Filtraciones'], readTime: 5, estado: 'guia',
+        que: 'Un hábito aplicado a todas las plataformas: clasificar cada variable como pública, secreta o de configuración; guardar el secreto en un único almacén fuera de la carpeta sincronizada; entregarlo a los programas solo al ejecutarse; proteger Git contra fugas; y rotar con un procedimiento ante filtraciones. Incluye las reglas para agentes de IA.',
+        porque: 'La mayoría de las brechas en pequeñas empresas empiezan con una llave en un repositorio, un chat o un PDF. Un solo error se copia en cada clon y cada copia de seguridad.',
+        aprendes: ['Clasificar cada variable de un proyecto.', 'Guardar secretos fuera del código y de la nube sincronizada.', 'Bloquear secretos antes de que lleguen a Git.', 'Seguir un procedimiento claro ante una filtración.'],
+        regla: 'El secreto vive en un solo lugar y los programas lo reciben al ejecutarse.',
+        encaja: 'Base de todo el Nivel 3 y requisito de las conexiones del agente en Desarrollo · Nivel 6.',
+    },
+    {
+        nivel: 3, slug: 'presupuesto-y-limites-del-agente', modulo: 'Agent Budget & Rate Limiting', published: '2026-12-13',
+        title: 'Presupuesto y límites de tasa del agente: rechazar antes de gastar',
+        summary: 'Un agente sin límites funciona en la demo y en producción quema la cuota del día en diez minutos. Cinco capas para que respete al servidor y cuente cada unidad.',
+        tags: ['Rate limiting', 'Presupuesto', 'Tokens', 'Backoff', 'Agentes'], readTime: 4, estado: 'guia',
+        que: 'Límites y presupuestos para agentes: la diferencia entre peticiones, unidades de cuota y tokens; cinco capas de protección, desde el cortacircuitos hasta los reintentos con espera aleatoria; cuentas de cuota reales y gestión de tokens de los modelos, con un caso probado sin conexión.',
+        porque: 'Un bucle sin freno es un ataque contra tu propia cuenta: facturas inesperadas, bloqueos del proveedor y servicios caídos. Los límites son seguridad económica.',
+        aprendes: ['Distinguir peticiones, cuotas y tokens.', 'Comprobar el presupuesto antes de cada llamada.', 'Obedecer las cabeceras de límite del servidor.', 'Reintentar sin empeorar la saturación.'],
+        regla: 'Rechaza antes de gastar, obedece al servidor y cuenta todo.',
+        encaja: 'Continúa Llaves y secretos y prepara las Barandillas del agente.',
+    },
+    {
+        nivel: 3, slug: 'barandillas-del-agente', modulo: 'Agent Guardrails', published: '2026-12-13',
+        title: 'Barandillas del agente: cinco frenos antes de cada acción',
+        summary: 'Dinero, número de pasos, repeticiones y riesgo se comprueban antes de que el agente actúe. Las escrituras no se repiten y las acciones arriesgadas esperan a una persona.',
+        tags: ['Agentes', 'Guardrails', 'Idempotencia', 'Aprobación humana', 'IA'], readTime: 4, estado: 'guia',
+        que: 'Cinco frenos detrás de una única puerta por la que pasa cada llamada a una herramienta: presupuesto por ejecución, número máximo de pasos con aterrizaje suave, detector de bucles, herramientas idempotentes y una tabla de riesgo con aprobación humana.',
+        porque: 'Un agente que repite un pago, borra datos o entra en un bucle no es un fallo de la IA, es un fallo de diseño. Los frenos convierten un sistema impredecible en uno auditable.',
+        aprendes: ['Poner todas las acciones detrás de un solo control.', 'Detectar bucles y falta de progreso.', 'Hacer que un reintento nunca repita una escritura.', 'Decidir qué acciones necesitan aprobación humana.'],
+        regla: 'Lo que toca dinero, clientes o datos espera un «sí» de una persona.',
+        encaja: 'Cierra Ciberseguridad · Nivel 3 y protege a los agentes de Desarrollo · Nivel 6.',
+    },
+];
+CIBER_POSTS.forEach(function (p) { p.cat = 'ciberseguridad'; });
+
+// Instructivos en PDF de Meyer/Academy que resume cada artículo: nombre de archivo → [título, páginas].
+// Se nombran en el artículo; el PDF se comparte dentro de la Academia (nunca se publica en el sitio).
+var ACADEMIA_PDFS = {
+    "Lameyer-Academy-L1-Programming-Languages.pdf": [
+        "Programming Languages",
+        9
+    ],
+    "Lameyer-Academy-L1-HTML-Debugging.pdf": [
+        "HTML Debugging",
+        6
+    ],
+    "Lameyer-Academy-L1-Unstyled-Page.pdf": [
+        "Unstyled Page",
+        8
+    ],
+    "Lameyer-Academy-L1-Deploy-Debugging.pdf": [
+        "Deploy Debugging",
+        6
+    ],
+    "Lameyer-Academy-L1-Apex-DNS-Records.pdf": [
+        "Apex DNS Records",
+        7
+    ],
+    "Lameyer-Academy-L1-Cloudflare-Pages.pdf": [
+        "Cloudflare Pages",
+        7
+    ],
+    "Lameyer-Academy-L1-SMTP-Sending-Receiving.pdf": [
+        "SMTP Sending Receiving",
+        7
+    ],
+    "Lameyer-Academy-L1-SMTP-Cloudflare-Gmail.pdf": [
+        "SMTP Cloudflare Gmail",
+        8
+    ],
+    "Lameyer-Academy-L1-Stripe-Payment-Links.pdf": [
+        "Stripe Payment Links",
+        7
+    ],
+    "Lameyer-Academy-L1-Stripe-Four-Methods.pdf": [
+        "Stripe Four Methods",
+        10
+    ],
+    "Lameyer-Academy-L2-Search-Console-Sitemaps.pdf": [
+        "Search Console Sitemaps",
+        9
+    ],
+    "Lameyer-Academy-L2-Google-Tracking.pdf": [
+        "Google Tracking",
+        10
+    ],
+    "Lameyer-Academy-L2-Web-Traffic-Paid-vs-Organic.pdf": [
+        "Web Traffic Paid vs Organic",
+        9
+    ],
+    "Lameyer-Academy-L3-Odoo-Catalogue-Catalogo-Global.pdf": [
+        "Odoo Catalogue Catalogo Global",
+        7
+    ],
+    "Lameyer-Academy-L3-Odoo-Catalogue-Serializacion-Precios.pdf": [
+        "Odoo Catalogue Serializacion Precios",
+        6
+    ],
+    "Lameyer-Academy-L4-Shell-Scripts.pdf": [
+        "Shell Scripts",
+        9
+    ],
+    "Lameyer-Academy-L4-Supabase-S3-Bucket.pdf": [
+        "Supabase S3 Bucket",
+        11
+    ],
+    "Lameyer-Academy-L4-Supabase-Edge-Signup-R2.pdf": [
+        "Supabase Edge Signup R2",
+        8
+    ],
+    "Lameyer-Academy-L4-n8n-WhatsApp-Trigger-JSON.pdf": [
+        "n8n WhatsApp Trigger JSON",
+        9
+    ],
+    "Lameyer-Academy-L4-Citas-Connection.pdf": [
+        "Citas Connection",
+        9
+    ],
+    "Lameyer-Academy-L4-Deploy-from-Terminal.pdf": [
+        "Deploy from Terminal",
+        10
+    ],
+    "Lameyer-Academy-L4-Google-Analytics-API.pdf": [
+        "Google Analytics API",
+        9
+    ],
+    "Lameyer-Academy-L5-Google-AdSense-Monetization.pdf": [
+        "Google AdSense Monetization",
+        16
+    ],
+    "Lameyer-Academy-L5-Content-Calendar-Dashboard.pdf": [
+        "Content Calendar Dashboard",
+        6
+    ],
+    "Lameyer-Academy-L5-Video-Clipper-Ollama-WSL.pdf": [
+        "Video Clipper Ollama WSL",
+        7
+    ],
+    "Lameyer-Academy-L6-Working-with-AGENT-md.pdf": [
+        "Working with AGENT.md",
+        9
+    ],
+    "Lameyer-Academy-L6-AGENT-Connections-Setup.pdf": [
+        "AGENT Connections Setup",
+        13
+    ],
+    "Lameyer-Academy-L6-AGENT-Maintenance.pdf": [
+        "AGENT Maintenance",
+        9
+    ],
+    "Lameyer-Academy-L6-Local-AI-Offline-Brain.pdf": [
+        "Local AI Offline Brain",
+        13
+    ],
+    "Lameyer-Academy-L7-Scoped-Commits.pdf": [
+        "Scoped Commits",
+        9
+    ],
+    "Lameyer-Academy-L7-Prompting-for-Collaboration.pdf": [
+        "Prompting for Collaboration",
+        9
+    ],
+    "Lameyer-Academy-L10-Compiling-Strategies.pdf": [
+        "Compiling Strategies",
+        5
+    ],
+    "Lameyer-Academy-L10-Testing-Strategies.pdf": [
+        "Testing Strategies",
+        6
+    ],
+    "Lameyer-Academy-L10-Jira-Tickets.pdf": [
+        "Jira Tickets",
+        5
+    ],
+    "Lameyer-Academy-L10-CI-CD-Introduction.pdf": [
+        "CI/CD Introduction",
+        6
+    ],
+    "Lameyer-Academy-L9-Animation-Blueprint.pdf": [
+        "Animation Blueprint",
+        10
+    ],
+    "Lameyer-Academy-L9-NPC-Interaction.pdf": [
+        "NPC Interaction",
+        9
+    ],
+    "Lameyer-Academy-L9-OBS-Test-Recording.pdf": [
+        "OBS Test Recording",
+        5
+    ],
+    "Lameyer-Academy-L9-OBS-Ubuntu-26.04-WebSocket.pdf": [
+        "OBS Ubuntu 26.04 WebSocket",
+        12
+    ],
+    "Lameyer-Academy-L7-CCNA-Link-Down.pdf": [
+        "CCNA Link Down",
+        10
+    ],
+    "Lameyer-Academy-L7-PC-Backup-and-Clean.pdf": [
+        "PC Backup and Clean",
+        12
+    ],
+    "Lameyer-Academy-L4-Supabase-Social-Login-RLS.pdf": [
+        "Supabase Social Login RLS",
+        10
+    ],
+    "Lameyer-Academy-L4-Supabase-Auth-Step-by-Step.pdf": [
+        "Supabase Auth Step by Step",
+        7
+    ],
+    "Lameyer-Academy-L4-SMTP-Passwords-Confirmations.pdf": [
+        "SMTP Passwords Confirmations",
+        6
+    ],
+    "Lameyer-Academy-L6-Keys-and-Secrets.pdf": [
+        "Keys and Secrets",
+        18
+    ],
+    "Lameyer-Academy-L6-Agent-Budget-Rate-Limiting.pdf": [
+        "Agent Budget Rate Limiting",
+        8
+    ],
+    "Lameyer-Academy-L9-Agent-Guardrails.pdf": [
+        "Agent Guardrails",
+        9
+    ]
+};
+var MODULO_PDFS = {
+    "lenguajes-de-programacion": [
+        "Lameyer-Academy-L1-Programming-Languages.pdf"
+    ],
+    "depuracion-html": [
+        "Lameyer-Academy-L1-HTML-Debugging.pdf",
+        "Lameyer-Academy-L1-Unstyled-Page.pdf",
+        "Lameyer-Academy-L1-Deploy-Debugging.pdf"
+    ],
+    "registros-dns-apex": [
+        "Lameyer-Academy-L1-Apex-DNS-Records.pdf"
+    ],
+    "despliegue-cloudflare-pages": [
+        "Lameyer-Academy-L1-Cloudflare-Pages.pdf"
+    ],
+    "correo-smtp-envio-recepcion": [
+        "Lameyer-Academy-L1-SMTP-Sending-Receiving.pdf",
+        "Lameyer-Academy-L1-SMTP-Cloudflare-Gmail.pdf"
+    ],
+    "pagos-stripe": [
+        "Lameyer-Academy-L1-Stripe-Payment-Links.pdf",
+        "Lameyer-Academy-L1-Stripe-Four-Methods.pdf"
+    ],
+    "search-console-sitemaps": [
+        "Lameyer-Academy-L2-Search-Console-Sitemaps.pdf"
+    ],
+    "seguimiento-y-datos": [
+        "Lameyer-Academy-L2-Google-Tracking.pdf"
+    ],
+    "trafico-pagado-vs-organico": [
+        "Lameyer-Academy-L2-Web-Traffic-Paid-vs-Organic.pdf"
+    ],
+    "odoo-catalogo": [
+        "Lameyer-Academy-L3-Odoo-Catalogue-Catalogo-Global.pdf",
+        "Lameyer-Academy-L3-Odoo-Catalogue-Serializacion-Precios.pdf"
+    ],
+    "scripts-de-shell": [
+        "Lameyer-Academy-L4-Shell-Scripts.pdf"
+    ],
+    "supabase-usuarios-y-archivos": [
+        "Lameyer-Academy-L4-Supabase-S3-Bucket.pdf",
+        "Lameyer-Academy-L4-Supabase-Edge-Signup-R2.pdf"
+    ],
+    "n8n-whatsapp": [
+        "Lameyer-Academy-L4-n8n-WhatsApp-Trigger-JSON.pdf"
+    ],
+    "conexion-de-reservas": [
+        "Lameyer-Academy-L4-Citas-Connection.pdf"
+    ],
+    "despliegue-desde-la-terminal": [
+        "Lameyer-Academy-L4-Deploy-from-Terminal.pdf"
+    ],
+    "api-de-google-analytics": [
+        "Lameyer-Academy-L4-Google-Analytics-API.pdf"
+    ],
+    "monetizacion-adsense": [
+        "Lameyer-Academy-L5-Google-AdSense-Monetization.pdf"
+    ],
+    "calendario-de-contenidos": [
+        "Lameyer-Academy-L5-Content-Calendar-Dashboard.pdf"
+    ],
+    "recortes-de-video-con-ia-local": [
+        "Lameyer-Academy-L5-Video-Clipper-Ollama-WSL.pdf"
+    ],
+    "conectividad-del-agente": [
+        "Lameyer-Academy-L6-Working-with-AGENT-md.pdf",
+        "Lameyer-Academy-L6-AGENT-Connections-Setup.pdf"
+    ],
+    "mantenimiento-del-agente": [
+        "Lameyer-Academy-L6-AGENT-Maintenance.pdf"
+    ],
+    "ia-local-sin-conexion": [
+        "Lameyer-Academy-L6-Local-AI-Offline-Brain.pdf"
+    ],
+    "repositorios-colaborativos": [
+        "Lameyer-Academy-L7-Scoped-Commits.pdf",
+        "Lameyer-Academy-L7-Prompting-for-Collaboration.pdf"
+    ],
+    "estrategias-de-compilacion": [
+        "Lameyer-Academy-L10-Compiling-Strategies.pdf"
+    ],
+    "estrategias-de-pruebas": [
+        "Lameyer-Academy-L10-Testing-Strategies.pdf"
+    ],
+    "tickets-de-jira": [
+        "Lameyer-Academy-L10-Jira-Tickets.pdf"
+    ],
+    "introduccion-ci-cd": [
+        "Lameyer-Academy-L10-CI-CD-Introduction.pdf"
+    ],
+    "animacion-blueprint": [
+        "Lameyer-Academy-L9-Animation-Blueprint.pdf"
+    ],
+    "interaccion-entre-personajes": [
+        "Lameyer-Academy-L9-NPC-Interaction.pdf"
+    ],
+    "grabacion-de-pruebas-obs": [
+        "Lameyer-Academy-L9-OBS-Test-Recording.pdf",
+        "Lameyer-Academy-L9-OBS-Ubuntu-26.04-WebSocket.pdf"
+    ],
+    "enlace-caido-diagnostico-por-capas": [
+        "Lameyer-Academy-L7-CCNA-Link-Down.pdf"
+    ],
+    "copias-de-seguridad-y-limpieza": [
+        "Lameyer-Academy-L7-PC-Backup-and-Clean.pdf"
+    ],
+    "inicio-de-sesion-social-y-rls": [
+        "Lameyer-Academy-L4-Supabase-Social-Login-RLS.pdf"
+    ],
+    "autenticacion-paso-a-paso": [
+        "Lameyer-Academy-L4-Supabase-Auth-Step-by-Step.pdf"
+    ],
+    "correo-de-autenticacion": [
+        "Lameyer-Academy-L4-SMTP-Passwords-Confirmations.pdf"
+    ],
+    "llaves-y-secretos": [
+        "Lameyer-Academy-L6-Keys-and-Secrets.pdf"
+    ],
+    "presupuesto-y-limites-del-agente": [
+        "Lameyer-Academy-L6-Agent-Budget-Rate-Limiting.pdf"
+    ],
+    "barandillas-del-agente": [
+        "Lameyer-Academy-L9-Agent-Guardrails.pdf"
+    ]
+};
+
+// Las dos categorías de la Academia en el blog. `indice` es la página que lista sus niveles (?nivel=N filtra uno).
+var ACADEMIA_CATS = {
+    desarrollo: { id: 'desarrollo', nombre: 'Desarrollo', base: '/blog/desarrollo/', indice: '/blog/desarrollo/', niveles: NIVELES, posts: DESARROLLO_POSTS },
+    ciberseguridad: { id: 'ciberseguridad', nombre: 'Ciberseguridad', base: '/blog/ciberseguridad/', indice: '/blog/ciberseguridad/niveles/', niveles: CIBER_NIVELES, posts: CIBER_POSTS },
+};
+DESARROLLO_POSTS.forEach(function (p) { p.cat = 'desarrollo'; });
+DESARROLLO_INTRO.cat = 'desarrollo';
+[DESARROLLO_POSTS, CIBER_POSTS].forEach(function (l) { l.forEach(function (p) {
+    p.published = p.published || '2026-11-15';
+    p.pdfs = (MODULO_PDFS[p.slug] || []).map(function (f) { return { archivo: f, titulo: ACADEMIA_PDFS[f][0], paginas: ACADEMIA_PDFS[f][1] }; });
+}); });
+var nivelById = function (n, cat) { return ACADEMIA_CATS[cat || 'desarrollo'].niveles.find(function (x) { return x.n === n; }); };
+var desarrolloPath = function (p) {
+    if (p.nivel === 0) return '/blog/desarrollo/introduccion/' + p.slug + '/';
+    return ACADEMIA_CATS[p.cat].base + nivelById(p.nivel, p.cat).id + '/' + p.slug + '/';
+};
 DESARROLLO_INTRO.path = desarrolloPath(DESARROLLO_INTRO);
 DESARROLLO_POSTS.forEach(function (p) { p.path = desarrolloPath(p); });
+CIBER_POSTS.forEach(function (p) { p.path = desarrolloPath(p); });

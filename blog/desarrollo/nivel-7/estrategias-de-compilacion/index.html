@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Página generada por tools/generar-blog.mjs: edita js/desarrollo-datos.js o js/blog.jsx, no este archivo. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <title>Estrategias de compilación: del código fuente a un programa que se puede entregar - Blog Lameyer</title>
+    <meta name="description" content="Compilado, interpretado, bytecode o transpilado: cada lenguaje da su método. Cómo elegir el tipo de build y hacer que compilar sea repetible y rápido.">
+    <link rel="canonical" href="https://lameyer.net/blog/desarrollo/nivel-7/estrategias-de-compilacion/">
+    <!-- seo:inicio · generado por tools/generar-blog.mjs; no editar a mano -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Lameyer">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Estrategias de compilación: del código fuente a un programa que se puede entregar">
+    <meta property="og:description" content="Compilado, interpretado, bytecode o transpilado: cada lenguaje da su método. Cómo elegir el tipo de build y hacer que compilar sea repetible y rápido.">
+    <meta property="og:url" content="https://lameyer.net/blog/desarrollo/nivel-7/estrategias-de-compilacion/">
+    <meta property="og:image" content="https://lameyer.net/icon-512.png">
+    <meta name="twitter:card" content="summary">
+    <meta property="article:published_time" content="2026-12-13">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://lameyer.net/blog/desarrollo/nivel-7/estrategias-de-compilacion/#articulo","headline":"Estrategias de compilación: del código fuente a un programa que se puede entregar","description":"Compilado, interpretado, bytecode o transpilado: cada lenguaje da su método. Cómo elegir el tipo de build y hacer que compilar sea repetible y rápido.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"es","url":"https://lameyer.net/blog/desarrollo/nivel-7/estrategias-de-compilacion/","mainEntityOfPage":"https://lameyer.net/blog/desarrollo/nivel-7/estrategias-de-compilacion/","image":"https://lameyer.net/icon-512.png","keywords":"Compilación, Build, Optimización, Unreal, Enlazado","articleSection":"Desarrollo · Nivel 7 · Equipo y entrega","timeRequired":"PT4M","author":{"@type":"Organization","name":"Lameyer","url":"https://lameyer.net/","logo":{"@type":"ImageObject","url":"https://lameyer.net/icon-512.png"}},"publisher":{"@type":"Organization","name":"Lameyer","url":"https://lameyer.net/","logo":{"@type":"ImageObject","url":"https://lameyer.net/icon-512.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://lameyer.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://lameyer.net/blog/"},{"@type":"ListItem","position":3,"name":"Desarrollo","item":"https://lameyer.net/blog/desarrollo/"},{"@type":"ListItem","position":4,"name":"Nivel 7 · Equipo y entrega","item":"https://lameyer.net/blog/desarrollo/?nivel=7"},{"@type":"ListItem","position":5,"name":"Estrategias de compilación: del código fuente a un programa que se puede entregar","item":"https://lameyer.net/blog/desarrollo/nivel-7/estrategias-de-compilacion/"}]}]}</script>
+    <!-- seo:fin -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/site.css">
+
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+</head>
+<body>
+
+    <div id="root">
+        <noscript>
+            <p><a href="/blog/">Blog</a> / <a href="/blog/desarrollo/">Desarrollo</a> / Nivel 7 · Equipo y entrega</p>
+            <h1>Estrategias de compilación: del código fuente a un programa que se puede entregar</h1>
+            <p>Compilado, interpretado, bytecode o transpilado: cada lenguaje da su método. Cómo elegir el tipo de build y hacer que compilar sea repetible y rápido.</p>
+            <h2>Qué es</h2>
+            <p>Los métodos de compilación y los pasos de cualquier build, con sus errores típicos: tipos de build, optimización, enlazado y recarga en caliente, velocidad de compilación, compilación cruzada y cómo se compila, cocina y empaqueta un proyecto de Unreal.</p>
+            <h2>Por qué importa</h2>
+            <p>Un build que solo sale bien en el equipo de una persona no es un build. Entender las etapas permite leer un error y saber en qué paso nació, y hacerlo repetible es la base de la entrega continua.</p>
+            <h2>Qué sabrás hacer al terminar</h2>
+            <ul>
+                <li>Reconocer el método de compilación de cada lenguaje.</li>
+                <li>Elegir build de depuración u optimizado según la tarea.</li>
+                <li>Ubicar un error en el paso correcto.</li>
+                <li>Acelerar builds con compilación incremental y caché.</li>
+            </ul>
+            <h2>Dónde encaja en la ruta</h2>
+            <p>Primera pieza de la cadena: la usan Estrategias de pruebas y CI/CD.</p>
+            <h2>Instructivos en PDF que resume este artículo</h2>
+            <ul>
+                <li>Compiling Strategies (Lameyer-Academy-L10-Compiling-Strategies.pdf, 5 págs.)</li>
+            </ul>
+            <p><strong>La regla:</strong> Un build lo ejecuta un script, nunca una persona de memoria.</p>
+        </noscript>
+    </div>
+    <!-- respaldo:inicio · generado por tools/generar-blog.mjs -->
+    <style>body{margin:0}#respaldo{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1a202c;background:#fff;max-width:760px;margin:0 auto;padding:32px 16px 64px;line-height:1.6}#respaldo h1{font-size:2rem;line-height:1.15;margin:.5em 0}#respaldo h2{font-size:1.3rem;margin:1.6em 0 .4em}#respaldo a{color:#2563eb;font-weight:600}#respaldo .aviso{font-size:.85rem;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 14px;color:#1e3a8a}</style>
+    <div id="respaldo" hidden data-raiz="../../../../">
+        <p class="aviso">Vista simplificada: el diseño completo no pudo cargarse. <a href="https://lameyer.net/blog/desarrollo/nivel-7/estrategias-de-compilacion/">Abrir en lameyer.net</a></p>
+            <p><a href="/blog/">Blog</a> / <a href="/blog/desarrollo/">Desarrollo</a> / Nivel 7 · Equipo y entrega</p>
+            <h1>Estrategias de compilación: del código fuente a un programa que se puede entregar</h1>
+            <p>Compilado, interpretado, bytecode o transpilado: cada lenguaje da su método. Cómo elegir el tipo de build y hacer que compilar sea repetible y rápido.</p>
+            <h2>Qué es</h2>
+            <p>Los métodos de compilación y los pasos de cualquier build, con sus errores típicos: tipos de build, optimización, enlazado y recarga en caliente, velocidad de compilación, compilación cruzada y cómo se compila, cocina y empaqueta un proyecto de Unreal.</p>
+            <h2>Por qué importa</h2>
+            <p>Un build que solo sale bien en el equipo de una persona no es un build. Entender las etapas permite leer un error y saber en qué paso nació, y hacerlo repetible es la base de la entrega continua.</p>
+            <h2>Qué sabrás hacer al terminar</h2>
+            <ul>
+                <li>Reconocer el método de compilación de cada lenguaje.</li>
+                <li>Elegir build de depuración u optimizado según la tarea.</li>
+                <li>Ubicar un error en el paso correcto.</li>
+                <li>Acelerar builds con compilación incremental y caché.</li>
+            </ul>
+            <h2>Dónde encaja en la ruta</h2>
+            <p>Primera pieza de la cadena: la usan Estrategias de pruebas y CI/CD.</p>
+            <h2>Instructivos en PDF que resume este artículo</h2>
+            <ul>
+                <li>Compiling Strategies (Lameyer-Academy-L10-Compiling-Strategies.pdf, 5 págs.)</li>
+            </ul>
+            <p><strong>La regla:</strong> Un build lo ejecuta un script, nunca una persona de memoria.</p>
+    </div>
+    <script>
+        (function () {
+            var root = document.getElementById('root'), f = document.getElementById('respaldo');
+            var montado = function () { for (var c = root.firstElementChild; c; c = c.nextElementSibling) if (c.tagName !== 'NOSCRIPT') return true; return false; };
+            var mostrar = function () {
+                if (montado() || !f.hidden) return;
+                if (location.protocol === 'file:') {
+                    var raiz = f.getAttribute('data-raiz');
+                    Array.prototype.forEach.call(f.querySelectorAll('a[href^="/"]'), function (a) {
+                        var h = a.getAttribute('href'), q = h.search(/[?#]/), ruta = q < 0 ? h : h.slice(0, q);
+                        a.setAttribute('href', raiz + ruta.slice(1) + (ruta.charAt(ruta.length - 1) === '/' ? 'index.html' : '') + (q < 0 ? '' : h.slice(q)));
+                    });
+                }
+                f.hidden = false;
+            };
+            if (window.MutationObserver) new MutationObserver(function () { if (montado()) f.hidden = true; }).observe(root, { childList: true });
+            if (location.protocol === 'file:') return mostrar();
+            window.addEventListener('error', function () { setTimeout(mostrar, 1500); });
+            setTimeout(mostrar, 8000);
+        })();
+    </script>
+    <!-- respaldo:fin -->
+
+    <script type="text/babel" src="/js/layout.jsx?v=0fea97f1"></script>
+    <script type="text/babel" src="/js/acceso.jsx?v=b426e906"></script>
+    <script src="/js/desarrollo-datos.js?v=7a7b6c79"></script>
+    <script type="text/babel" src="/js/blog.jsx?v=003164a6"></script>
+    <script type="text/babel">
+        renderDesarrolloPost();
+    </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4f11076854641df9448c6eb6d02a73f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

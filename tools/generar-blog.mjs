@@ -5,6 +5,7 @@
 // Ciberseguridad · /blog/ciberseguridad/<serie>/<slug>/  (páginas escritas a mano: contenido JSX propio)
 //   - reescribe el bloque <!-- seo:inicio --> … <!-- seo:fin --> (Open Graph + JSON-LD) y el <noscript> del #root.
 //   - el <title>, la descripción y el contenido de cada entrada no se tocan.
+// Ciberseguridad · niveles de la Academia: /blog/ciberseguridad/nivel-N/<slug>/ y /blog/ciberseguridad/niveles/ (generados, como Desarrollo)
 // Desarrollo · /blog/desarrollo/<nivel-N>/<slug>/ y /blog/desarrollo/introduccion/<slug>/
 //   - páginas GENERADAS por completo (no editar a mano): head, SEO, texto completo en <noscript> y renderDesarrolloPost().
 // Índices: /blog/ y /blog/desarrollo/ se generan por completo; /blog/ciberseguridad/ solo recibe SEO y <noscript>.
@@ -28,9 +29,10 @@ vm.runInContext(
     ctx,
 );
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'desarrollo-datos.js'), 'utf8') +
-    '\nglobalThis.dev = { NIVELES, DESARROLLO_INTRO, DESARROLLO_POSTS, nivelById };', ctx);
+    '\nglobalThis.dev = { NIVELES, DESARROLLO_INTRO, DESARROLLO_POSTS, nivelById, CIBER_NIVELES, CIBER_POSTS, ACADEMIA_CATS };', ctx);
 const { SERIES, ACADEMIA_POSTS, seriesOf } = ctx.ciber;
-const { NIVELES, DESARROLLO_INTRO, DESARROLLO_POSTS, nivelById } = ctx.dev;
+const { NIVELES, DESARROLLO_INTRO, DESARROLLO_POSTS, nivelById, CIBER_NIVELES, CIBER_POSTS, ACADEMIA_CATS } = ctx.dev;
+const nivelUrl = (x) => `${ACADEMIA_CATS[x.cat].indice}?nivel=${x.n}`;
 const SORTED = [...SERIES].sort((a, b) => a.capa - b.capa);
 
 // --- versión de los scripts ---
@@ -217,6 +219,10 @@ for (const post of ACADEMIA_POSTS) {
         [
             '            <h1>Ciberseguridad por capas, del perímetro al núcleo</h1>',
             `            <p>${esc(description)}</p>`,
+            '            <h2>Academia: niveles de Ciberseguridad</h2>',
+            '            <ol>',
+            ...CIBER_NIVELES.map(x => `                <li><a href="${nivelUrl(x)}">Nivel ${x.n} · ${esc(x.nombre)}</a>: ${esc(x.objetivo)}</li>`),
+            '            </ol>',
             '            <h2>Todas las capas</h2>',
             '            <ol>',
             ...SORTED.map(s => `                <li><a href="/blog/ciberseguridad/?series=${s.id}">Capa ${s.capa} · ${esc(s.label)}</a>: ${esc(s.capaRole)}</li>`),
@@ -230,20 +236,21 @@ for (const post of ACADEMIA_POSTS) {
         ].join('\n'));
 }
 
-// --- 3. Desarrollo: artículos (generados) ---
+// --- 3. Desarrollo y niveles de Ciberseguridad: artículos (generados) ---
 const devPosts = [DESARROLLO_INTRO, ...DESARROLLO_POSTS];
-for (const post of devPosts) {
+for (const post of [...devPosts, ...CIBER_POSTS]) {
     const url = `${SITE}${post.path}`;
     const intro = post.nivel === 0;
-    const n = intro ? null : nivelById(post.nivel);
+    const C = ACADEMIA_CATS[post.cat || 'desarrollo'];
+    const n = intro ? null : nivelById(post.nivel, C.id);
     const section = intro ? 'Introducción' : `Nivel ${n.n} · ${n.nombre}`;
-    const crumbs = [['Inicio', `${SITE}/`], ['Blog', `${SITE}/blog/`], ['Desarrollo', `${SITE}/blog/desarrollo/`],
-        ...(intro ? [] : [[section, `${SITE}/blog/desarrollo/?nivel=${n.n}`]]), [post.title, url]];
+    const crumbs = [['Inicio', `${SITE}/`], ['Blog', `${SITE}/blog/`], [C.nombre, `${SITE}${C.base}`],
+        ...(intro ? [] : [[section, `${SITE}${nivelUrl(n)}`]]), [post.title, url]];
     const graph = [
         {
             '@type': 'Article', '@id': `${url}#articulo`, headline: post.title, description: post.summary,
             datePublished: post.published, dateModified: post.updated || post.published, inLanguage: 'es', url, mainEntityOfPage: url, image: IMAGE,
-            keywords: post.tags.join(', '), articleSection: `Desarrollo · ${section}`, timeRequired: `PT${post.readTime}M`, author: publisher, publisher,
+            keywords: post.tags.join(', '), articleSection: `${C.nombre} · ${section}`, timeRequired: `PT${post.readTime}M`, author: publisher, publisher,
         },
         breadcrumb(crumbs),
     ];
@@ -258,12 +265,16 @@ for (const post of devPosts) {
             '            <h2>Por qué importa</h2>', `            <p>${esc(post.porque)}</p>`,
             '            <h2>Qué sabrás hacer al terminar</h2>', '            <ul>', ...post.aprendes.map(t => `                <li>${esc(t)}</li>`), '            </ul>',
             '            <h2>Dónde encaja en la ruta</h2>', `            <p>${esc(post.encaja)}</p>`,
+            ...(post.pdfs && post.pdfs.length ? [
+                '            <h2>Instructivos en PDF que resume este artículo</h2>', '            <ul>',
+                ...post.pdfs.map(f => `                <li>${esc(f.titulo)} (${esc(f.archivo)}, ${f.paginas} págs.)</li>`), '            </ul>',
+            ] : []),
         ];
     write(post.path, fullPage({
         title: `${post.title} - Blog Lameyer`, description: post.summary, url,
         block: headBlock({ type: 'article', title: post.title, description: post.summary, url, published: post.published, graph }),
         fallback: [
-            `            <p><a href="/blog/">Blog</a> / <a href="/blog/desarrollo/">Desarrollo</a> / ${esc(section)}</p>`,
+            `            <p><a href="/blog/">Blog</a> / <a href="${C.base}">${C.nombre}</a> / ${esc(section)}</p>`,
             `            <h1>${esc(post.title)}</h1>`,
             `            <p>${esc(post.summary)}</p>`,
             ...body,
@@ -274,38 +285,48 @@ for (const post of devPosts) {
     }));
 }
 
-// --- 4. Desarrollo: índice (todos los niveles primero) ---
-{
-    const url = `${SITE}/blog/desarrollo/`;
-    const description = 'La ruta de la Academia Lameyer en seis niveles: lanzamiento, visibilidad, operaciones, nube y datos, publicidad y agentes de IA. Un artículo por módulo.';
-    write('blog/desarrollo', fullPage({
-        title: 'Desarrollo por niveles - Blog Lameyer', description, url,
-        block: headBlock({ type: 'website', title: 'Desarrollo por niveles · Blog Lameyer', description, url,
-            graph: collection(url, 'Desarrollo por niveles', description, devPosts, [['Inicio', `${SITE}/`], ['Blog', `${SITE}/blog/`], ['Desarrollo', url]]) }),
+// --- 4. Índices por niveles: /blog/desarrollo/ y /blog/ciberseguridad/niveles/ (todos los niveles primero) ---
+for (const cfg of [
+    { cat: 'desarrollo', dir: 'blog/desarrollo', boot: 'renderPage(DesarrolloIndex);', nombre: 'Desarrollo por niveles',
+      h1: 'Desarrollo: ocho niveles, un módulo a la vez',
+      description: 'La ruta de la Academia Lameyer para construir, en ocho niveles: lanzamiento, visibilidad, operaciones, nube y datos, publicidad y contenidos, agentes de IA, equipo y entrega, y medios avanzados. Un artículo por módulo.' },
+    { cat: 'ciberseguridad', dir: 'blog/ciberseguridad/niveles', boot: 'renderPage(CiberNivelesIndex);', nombre: 'Ciberseguridad por niveles',
+      h1: 'Ciberseguridad: tres niveles para proteger lo que construyes',
+      description: 'La ruta de Ciberseguridad de la Academia Lameyer en tres niveles: infraestructura y continuidad, identidad y acceso, y secretos y agentes seguros. Un artículo por módulo con los instructivos en PDF que resume.' },
+]) {
+    const C = ACADEMIA_CATS[cfg.cat];
+    const url = `${SITE}/${cfg.dir}/`;
+    const items = cfg.cat === 'desarrollo' ? devPosts : C.posts;
+    const crumbs = cfg.cat === 'desarrollo' ? [['Inicio', `${SITE}/`], ['Blog', `${SITE}/blog/`], ['Desarrollo', url]]
+        : [['Inicio', `${SITE}/`], ['Blog', `${SITE}/blog/`], ['Ciberseguridad', `${SITE}/blog/ciberseguridad/`], ['Niveles', url]];
+    write(cfg.dir, fullPage({
+        title: `${cfg.nombre} - Blog Lameyer`, description: cfg.description, url,
+        block: headBlock({ type: 'website', title: `${cfg.nombre} · Blog Lameyer`, description: cfg.description, url,
+            graph: collection(url, cfg.nombre, cfg.description, items, crumbs) }),
         fallback: [
-            '            <h1>Desarrollo: seis niveles, un módulo a la vez</h1>',
-            `            <p>${esc(description)}</p>`,
+            `            <h1>${esc(cfg.h1)}</h1>`,
+            `            <p>${esc(cfg.description)}</p>`,
             '            <h2>Todos los niveles</h2>',
             '            <ol>',
-            ...NIVELES.map(x => `                <li><a href="/blog/desarrollo/?nivel=${x.n}">Nivel ${x.n} · ${esc(x.nombre)}</a>: ${esc(x.objetivo)}</li>`),
+            ...C.niveles.map(x => `                <li><a href="${nivelUrl(x)}">Nivel ${x.n} · ${esc(x.nombre)}</a>: ${esc(x.objetivo)}</li>`),
             '            </ol>',
-            `            <p><a href="${DESARROLLO_INTRO.path}">${esc(DESARROLLO_INTRO.title)}</a></p>`,
-            ...NIVELES.flatMap(x => [
+            ...(cfg.cat === 'desarrollo' ? [`            <p><a href="${DESARROLLO_INTRO.path}">${esc(DESARROLLO_INTRO.title)}</a></p>`] : [`            <p><a href="/blog/ciberseguridad/">Ciberseguridad por capas</a></p>`]),
+            ...C.niveles.flatMap(x => [
                 `            <h2>Nivel ${x.n} · ${esc(x.nombre)}</h2>`,
                 '            <ul>',
-                ...DESARROLLO_POSTS.filter(p => p.nivel === x.n).map(p => `                <li><a href="${p.path}">${esc(p.title)}</a></li>`),
+                ...C.posts.filter(p => p.nivel === x.n).map(p => `                <li><a href="${p.path}">${esc(p.title)}</a></li>`),
                 '            </ul>',
             ]),
         ].join('\n'),
         scripts: ['/js/blog.jsx'],
-        boot: 'renderPage(DesarrolloIndex);',
+        boot: cfg.boot,
     }));
 }
 
 // --- 5. Portada del blog ---
 {
     const url = `${SITE}/blog/`;
-    const description = 'Blog de Lameyer y su Academia: Desarrollo ordenado por los seis niveles de la Academia y Ciberseguridad ordenada por capas.';
+    const description = 'Blog de Lameyer y su Academia en dos categorías: Desarrollo, en ocho niveles, y Ciberseguridad, en tres niveles y cinco capas.';
     write('blog', fullPage({
         title: 'Blog Lameyer: ciberseguridad y desarrollo', description, url,
         block: headBlock({ type: 'website', title: 'Blog Lameyer', description, url,
@@ -318,7 +339,7 @@ for (const post of devPosts) {
             `            <p>${esc(description)}</p>`,
             '            <ul>',
             `                <li><a href="/blog/desarrollo/">Desarrollo</a>: ${devPosts.length} artículos en ${NIVELES.length} niveles</li>`,
-            `                <li><a href="/blog/ciberseguridad/">Ciberseguridad</a>: ${ACADEMIA_POSTS.length} artículos en ${SERIES.length} capas</li>`,
+            `                <li><a href="/blog/ciberseguridad/">Ciberseguridad</a>: ${CIBER_POSTS.length} módulos en ${CIBER_NIVELES.length} niveles y ${ACADEMIA_POSTS.length} artículos en ${SERIES.length} capas</li>`,
             '            </ul>',
         ].join('\n'),
         scripts: ['/js/academia.jsx', '/js/blog.jsx'],
@@ -326,4 +347,4 @@ for (const post of devPosts) {
     }));
 }
 
-console.log(`Blog: ${ACADEMIA_POSTS.length} entradas de Ciberseguridad (SEO), ${devPosts.length} artículos de Desarrollo generados, índices /blog/, /blog/ciberseguridad/ y /blog/desarrollo/.`);
+console.log(`Blog: ${ACADEMIA_POSTS.length} entradas de Ciberseguridad por capas (SEO), ${CIBER_POSTS.length} módulos de Ciberseguridad y ${devPosts.length} artículos de Desarrollo generados, índices /blog/, /blog/ciberseguridad/, /blog/ciberseguridad/niveles/ y /blog/desarrollo/.`);
