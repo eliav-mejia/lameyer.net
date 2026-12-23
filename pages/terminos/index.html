@@ -172,7 +172,37 @@
                     <li>Lameyer confirma la disponibilidad, los gastos de envío y el importe total{region === 'MX' ? ', en euros y en pesos mexicanos,' : ''} y facilita los medios de pago.</li>
                     <li>El contrato se perfecciona cuando el cliente acepta la confirmación y realiza el pago. Lameyer envía la confirmación del pedido en un soporte duradero (correo electrónico o mensaje).</li>
                 </ol>
+                {region === 'MX' && <MesesSinIntereses />}
             </Section>
+        );
+
+        // --- México: meses sin intereses (MSI) con Stripe ---
+        const MSI_PLANS = [
+            { months: '3, 6, 9, 12, 18 y 24 meses', issuers: ['American Express', 'BBVA', 'Nubank'] },
+            { months: '3, 6, 9, 12 y 18 meses', issuers: ['Afirme', 'Banamex', 'BanBajío', 'Banca Mifel', 'Banco Azteca', 'Banco Invex', 'Banco Multiva', 'Banjercito', 'Banorte', 'Banregio', 'Caja Morelia Valladolid', 'CrediClub', 'Efevoo Pay', 'Falabella', 'Hey Banco', 'HSBC', 'Inbursa', 'Klar', 'Konfio', 'Liverpool', 'NanoPay', 'RappiCard', 'Santander', 'Scotiabank', 'Suburbia'] },
+            { months: '3, 6, 9 y 12 meses', issuers: ['Banco Plata', 'Bancoppel', 'Didi', 'MercadoPago', 'Revolut', 'Stori', 'Ualá'] },
+        ];
+
+        const MesesSinIntereses = () => (
+            <>
+                <H3>Pago a meses sin intereses (MSI)</H3>
+                <p>En México, el pago con tarjeta de crédito a través de <strong className="text-gray-900">Stripe</strong> puede diferirse a <strong className="text-gray-900">meses sin intereses</strong>. Los pagos a MSI se cobran en <strong className="text-gray-900">pesos mexicanos (MXN)</strong>. Lameyer no cobra intereses ni comisiones por elegir MSI: el importe total del pedido se divide en mensualidades iguales que el banco emisor carga en el estado de cuenta de la tarjeta.</p>
+                <p>Los plazos disponibles dependen del banco emisor de la tarjeta:</p>
+                <div className="space-y-3">
+                    {MSI_PLANS.map(plan => (
+                        <div key={plan.months} className="p-4 rounded-2xl border border-gray-100 bg-white">
+                            <p className="text-sm font-black text-gray-900 mb-1">{plan.months}</p>
+                            <p className="text-sm">{plan.issuers.join(' · ')}</p>
+                        </div>
+                    ))}
+                </div>
+                <ul className="list-disc pl-5 space-y-2">
+                    <li>Los plazos que se ofrecen en el pago son los que el banco emisor autoriza para esa tarjeta y ese importe; el banco puede exigir un importe mínimo por plazo o no ofrecer MSI en algunas tarjetas. Las tarjetas de débito no admiten MSI.</li>
+                    <li>Las condiciones del crédito (aplicación de mensualidades, intereses por pago tardío, comisiones) son las del contrato entre el cliente y su banco; Lameyer no las fija ni las controla.</li>
+                    <li>Si el pedido se cancela o se devuelve, Lameyer reembolsa el importe total a la misma tarjeta. El banco emisor ajusta o cancela las mensualidades pendientes según sus propias políticas.</li>
+                    <li>Los pagos se procesan con Stripe: Lameyer no recibe ni almacena los datos completos de la tarjeta.</li>
+                </ul>
+            </>
         );
 
         // --- España: standard Spanish e-commerce policy for electronics ---
@@ -294,7 +324,7 @@ Por la presente le comunico que desisto de mi contrato de venta del siguiente bi
         const PreciosMX = ({ n }) => (
             <Section id="precios" n={n} title="Precios y divisas">
                 <p>Con la bandera de México, los precios se muestran en <strong className="text-gray-900">pesos mexicanos (MXN)</strong>, calculados con los tipos de cambio de referencia publicados por el Banco Central Europeo, junto al importe en euros (EUR). Antes del pago, la confirmación del pedido indica el <strong className="text-gray-900">precio total en moneda nacional</strong>: productos, envío y, en su caso, los impuestos y gastos de importación conocidos.</p>
-                <p>El cobro se realiza en euros. Si el cliente paga con una tarjeta o cuenta en pesos, su banco puede aplicar un tipo de cambio y comisiones propios; Lameyer no los controla, pero los advierte antes del pago.</p>
+                <p>El cobro se realiza en euros, salvo los pagos a meses sin intereses, que se cobran en pesos mexicanos (ver «Pedidos y pago»). Si el cliente paga con una tarjeta o cuenta en pesos, su banco puede aplicar un tipo de cambio y comisiones propios; Lameyer no los controla, pero los advierte antes del pago.</p>
                 <p>Mientras el cliente no elige una bandera, la web propone la de España o la de México según su ubicación aproximada: la zona horaria del navegador y el país asociado a su dirección IP, consultado al servicio GeoJS. El resultado solo se guarda en el propio navegador y no se usa para ningún otro fin.</p>
                 <p>Si por un error evidente un producto se publica con un precio manifiestamente incorrecto, Lameyer informará al cliente antes del cobro, y este podrá confirmar el pedido con el precio correcto o cancelarlo sin coste.</p>
             </Section>
