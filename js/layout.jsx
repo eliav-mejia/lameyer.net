@@ -724,7 +724,7 @@ const Layout = ({ children }) => {
             </main>
 
             <footer className="py-12 border-t border-gray-200 text-center text-gray-400 text-sm font-semibold tracking-widest bg-white relative z-20">
-                &copy; 2026 LAMEYER® EU. TODOS LOS DERECHOS RESERVADOS.
+                &copy; 2026 LAMEYER.NET. TODOS LOS DERECHOS RESERVADOS.
                 <a href="/pages/terminos/" className="block mt-3 text-xs hover:text-blue-600 transition-colors">TÉRMINOS Y CONDICIONES</a>
                 <a href="/politica-de-cookies.html" className="block mt-2 text-xs hover:text-blue-600 transition-colors">POLÍTICA DE COOKIES</a>
             </footer>
