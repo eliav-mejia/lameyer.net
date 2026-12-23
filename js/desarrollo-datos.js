@@ -1,8 +1,8 @@
 // Blog · Desarrollo: datos (JavaScript plano, sin JSX). Lo leen el navegador (js/blog.jsx) y tools/generar-blog.mjs.
 //
-// Fuente: Meyer/Academy/Level 1-10/<módulo>/ y la Guía Introductoria (Academy/letters). Un artículo por módulo.
+// Fuente: Meyer/Academy/Desarrollo/Nivel 1-8/<módulo>/, Meyer/Academy/Ciberseguridad/Nivel 1-3/<módulo>/ y la Guía Introductoria (Academy/letters). Un artículo por módulo.
 // Dos categorías (13 Dic 2026): Desarrollo (NIVELES · DESARROLLO_POSTS) y Ciberseguridad (CIBER_NIVELES · CIBER_POSTS).
-// Los niveles del blog reagrupan los módulos de Academy por categoría; `pdfs` nombra los instructivos (ACADEMIA_PDFS) que resume cada artículo.
+// Los niveles del blog son las mismas carpetas de Academy; `pdfs` nombra los instructivos (ACADEMIA_PDFS) que resume cada artículo.
 // Regla editorial: cada artículo explica QUÉ es el módulo, POR QUÉ importa y QUÉ podrás hacer al terminarlo.
 // Nunca revela el tutorial: sin pasos, comandos, valores de configuración, nombres de clientes ni rutas internas.
 //

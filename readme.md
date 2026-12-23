@@ -261,7 +261,7 @@ y añade `'/pages/components/<slug-antiguo>/': '/pages/components/'` a la lista 
 ## Blog · Desarrollo: añadir un módulo
 
 1. Añade un objeto a `DESARROLLO_POSTS` en `js/desarrollo-datos.js` (nivel, slug, módulo, qué es, por qué importa, qué sabrás hacer, regla, dónde encaja).
-   Regla editorial: resumir el módulo de `Meyer/Academy/Level N/`, nunca el tutorial (sin pasos, comandos, valores ni clientes).
+   Regla editorial: resumir el módulo de `Meyer/Academy/<Desarrollo|Ciberseguridad>/Nivel N/`, nunca el tutorial (sin pasos, comandos, valores ni clientes).
 2. Ejecuta `node tools/generar-blog.mjs` y `python tools/generar-sitemap.py`. No edites a mano las páginas de `blog/desarrollo/`.
 
 ## Blog · Ciberseguridad: añadir una entrada
