@@ -5,14 +5,13 @@
 // The login form itself is AuthModal (js/layout.jsx, Supabase Auth); this file only decides when it opens and whether it can be closed.
 // It hides content as a courtesy: anything really private must also be protected by RLS in Supabase (supabase/migrations/).
 
-// First matching prefix wins. Pages without a rule (inicio, términos, comunidad...) open freely.
+// First matching prefix wins. Pages without a rule open freely: the store (/pages/components/), the blog and Comunidad
+// are public since 23 Dec 2026 (no pop-up). Rules only apply while accounts are switched on (useCuentasActivas in js/layout.jsx).
 //   required: the page content is not rendered until the visitor logs in; the pop-up cannot be closed.
 //   optional: the page renders normally; the pop-up opens once per browser session and can be dismissed.
 //   text (optional): message in the pop-up for this rule; otherwise ACCESS_TXT.requiredText / optionalText.
 const ACCESS_RULES = [
-    { path: '/pages/components/', mode: 'required' },
     { path: '/pages/development/Workflows/canvas/', mode: 'optional', text: 'Inicia sesión con los datos de tu cuenta para guardar tu Business Model Canvas. También puedes cerrar este aviso y usarlo sin cuenta: las notas no se guardan.' },
-    { path: '/blog/', mode: 'optional' },
 ];
 
 const ACCESS_TXT = {

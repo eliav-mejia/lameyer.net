@@ -135,6 +135,7 @@
 
         const ShopPage = () => {
             const ship = useShipping();   // home-delivery area of the selected flag (js/tienda.jsx)
+            const storeOpen = useStoreOpen();   // Spain flag: catalog not available (js/tienda.jsx)
             const catalog = useCatalog();
             const money = useCurrency();
             const cartState = useCart(catalog);
@@ -185,9 +186,10 @@
                         eyebrow="COMPONENTES · MADRID"
                         title="Repuestos y"
                         accent="Componentes"
-                        intro="Componentes del PC, redes y equipo básico: memoria, almacenamiento, monitores, teclados, auriculares y más. Envío a domicilio a toda España y a toda la República Mexicana."
+                        intro="Componentes del PC, redes y equipo básico: memoria, almacenamiento, monitores, teclados, auriculares y más. Envío a domicilio a toda la República Mexicana."
                     />
 
+                    {!storeOpen ? <StoreUnavailable /> : <>
                     {/* Trust strip */}
                     <section className="relative z-20 mb-12">
                         <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
@@ -332,6 +334,7 @@
 
                     <CartButton cartState={cartState} />
                     <CartDrawer cartState={cartState} catalog={catalog} money={money} />
+                    </>}
                 </>
             );
         };
@@ -339,6 +342,5 @@
         renderPage(ShopPage);
     </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4f11076854641df9448c6eb6d02a73f"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="../../leyenda-legal.js" data-modo="actualizacion" data-contacto="contacto@lameyer.net" defer></script>
 </body>
 </html>

@@ -2,14 +2,18 @@
 // Load it after layout.jsx:  <script type="text/babel" src="/js/tienda.jsx"></script>
 
 // --- SELLER & ADDRESSES (shown on the terms page) ---
-// Replace every [ ... ] before publishing.
+// Nombre comercial (not a razón social): the store is run from Mexico City.
 const SELLER = {
-    name: '[Razón social]',
-    nif: '[NIF / CIF]',
-    address: '[Domicilio fiscal completo]',
+    name: 'Lameyer',
+    nameLabel: 'Nombre comercial',
+    nif: 'MECA960726NF0',
+    nifLabel: 'RFC',
+    address: 'Prosperidad, Escandón II, Ciudad de México, C.P. 11800',
     email: CONTACT_EMAIL,
-    whatsapp: '34602557685',      // digits only, international format
-    whatsappLabel: '+34 602 55 76 85',
+    whatsapp: '525519290531',     // WhatsApp México: digits only, international format (orders, questions)
+    whatsappLabel: '+52 55 1929 0531',
+    whatsappES: '34602557685',    // España: still shown in the Spanish tab of the terms
+    whatsappESLabel: '+34 602 55 76 85',
 };
 
 // Returns go to either address; the customer picks the one that suits them.
@@ -29,6 +33,27 @@ const RETURN_ADDRESSES = [
 const RETURN_DAYS = 30;
 const TERMS_URL = '/pages/terminos/';
 const TERMS_UPDATED = '23 de diciembre de 2026';
+
+// --- WHERE THE STORE SELLS ---
+// Components are sold only with the Mexico flag. With the Spain flag the catalog is replaced by <StoreUnavailable>.
+const STORE_COUNTRIES = ['MX'];
+const useStoreOpen = () => STORE_COUNTRIES.includes(useLocale().country);
+
+const StoreUnavailable = () => {
+    const mx = LOCALES.find(l => l.country === 'MX');
+    return (
+        <section className="max-w-3xl mx-auto py-20 text-center relative z-20">
+            <div className="rounded-[2.5rem] border border-dashed border-gray-200 bg-white/80 p-10 md:p-14">
+                <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-500 mb-4">España</p>
+                <h2 className="text-3xl md:text-5xl font-black text-gray-900 tracking-tighter mb-4">Componentes no disponibles</h2>
+                <p className="text-gray-500 font-medium mb-8">Por ahora la tienda de componentes solo vende y envía a la República Mexicana. Si estás en México, elige la bandera de México.</p>
+                <button type="button" onClick={() => chooseLocale(mx)} className="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black uppercase tracking-widest rounded-full shadow-md transition-colors">
+                    Ver tienda en México
+                </button>
+            </div>
+        </section>
+    );
+};
 
 // --- CURRENCIES ---
 // Prices are stored and charged in EUR. The currency follows the flag picked in the header (useLocale in layout.jsx):
@@ -540,6 +565,7 @@ const ProductPage = () => {
     const money = useCurrency();
     const cartState = useCart(catalog);
     const ship = useShipping();   // with the other hooks: never after an early return
+    const storeOpen = useStoreOpen();
     const [qty, setQty] = useState(1);
     const slug = slugFromUrl();
     const product = catalog.status === 'ready' ? catalog.bySlug(slug) : null;
@@ -565,6 +591,8 @@ const ProductPage = () => {
         document.head.appendChild(ld);
         return () => ld.remove();
     }, [product && product.id]);
+
+    if (!storeOpen) return <StoreUnavailable />;
 
     if (catalog.status !== 'ready') {
         return <section className="max-w-6xl mx-auto py-24 relative z-20"><CatalogStatus status={catalog.status} /></section>;

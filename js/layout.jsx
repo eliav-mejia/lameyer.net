@@ -587,6 +587,25 @@ const Particles = () => (
 );
 
 // --- LAYOUT: top banner, header, mobile menu, footer ---
+// --- ACCOUNTS (Supabase Auth): local development only ---
+// Login / REGISTRO buttons and the access pop-ups (js/acceso.jsx) are off on lameyer.net. They switch on only on this
+// machine: on localhost the page loads /js/cuentas.local.js, which is git-ignored (never committed, never deployed)
+// and sets window.LM_CUENTAS = true. lameyer.net never requests the file. /cuenta/ still serves logins that already exist.
+const CUENTAS_LOCAL_URL = '/js/cuentas.local.js';
+const cuentasListo = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ? new Promise(resolve => {
+        const el = document.createElement('script');
+        el.src = CUENTAS_LOCAL_URL;
+        el.onload = el.onerror = () => resolve(window.LM_CUENTAS === true);
+        document.head.appendChild(el);
+    })
+    : Promise.resolve(false);
+const useCuentasActivas = () => {
+    const [on, setOn] = useState(window.LM_CUENTAS === true);
+    useEffect(() => { let alive = true; cuentasListo.then(v => alive && setOn(v)); return () => { alive = false; }; }, []);
+    return on;
+};
+
 const Layout = ({ children }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [user, setUser] = useState(auth.current);
@@ -600,7 +619,8 @@ const Layout = ({ children }) => {
     }, []);
     const [authMode, setAuthMode] = useState(null);   // null (closed), 'login' or 'signup'
     // Access pop-up for this page (js/acceso.jsx); pages that do not load acceso.jsx have none.
-    const access = typeof accessRuleFor === 'function' ? accessRuleFor(window.location.pathname) : null;
+    const cuentas = useCuentasActivas();   // false on lameyer.net: no login, no REGISTRO, no access pop-ups
+    const access = cuentas && typeof accessRuleFor === 'function' ? accessRuleFor(window.location.pathname) : null;
 
     const openAuth = (mode = 'login') => {
         setAuthMode(mode);
@@ -657,6 +677,7 @@ const Layout = ({ children }) => {
 
                 <div className="flex items-center space-x-3 md:space-x-4">
                     <LanguageSwitcher />
+                    {cuentas && <>
                     <button
                         onClick={() => openAuth()}
                         aria-label={user ? `${TXT.account}: ${user.name}` : TXT.login}
@@ -671,6 +692,7 @@ const Layout = ({ children }) => {
                     >
                         REGISTRO
                     </button>
+                    </>}
 
                     {/* Mobile Hamburger Button: its three lines morph into an X while the menu is open */}
                     <button
@@ -702,6 +724,7 @@ const Layout = ({ children }) => {
                         </li>
                     ))}
                 </ul>
+                {cuentas && <>
                 <button
                     onClick={handleRegisterClick}
                     className="bg-blue-600 text-white px-10 py-4 rounded-full text-lg font-bold shadow-xl mt-4"
@@ -715,6 +738,7 @@ const Layout = ({ children }) => {
                     <UserIcon className="w-5 h-5" />
                     {user ? user.name.split(' ')[0] : `${TXT.login} / ${TXT.signup}`}
                 </button>
+                </>}
                 <LanguageSwitcher withLabels />
             </div>
             </header>

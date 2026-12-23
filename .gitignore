@@ -1,6 +1,10 @@
 # Documentación interna: detalle de seguridad. Solo en el equipo local; nunca en el repositorio ni en el sitio.
 _interno/
 
+# Cuentas (login y registro con Supabase) solo en este equipo: el archivo las activa en localhost y nunca se despliega.
+# Ver _interno/deployed/v1.1.5-cuentas-locales.md.
+js/cuentas.local.js
+
 # Configuración local del editor / agente (skills instaladas con `npx skills add`: se restauran desde skills-lock.json)
 .claude/
 

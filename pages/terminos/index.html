@@ -109,7 +109,7 @@
         );
 
         const Mail = () => <a href={`mailto:${SELLER.email}`} className="text-blue-600 font-bold hover:underline">{SELLER.email}</a>;
-        const WhatsApp = ({ children = 'WhatsApp' }) => <a href={`https://wa.me/${SELLER.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 font-bold hover:underline">{children}</a>;
+        const WhatsApp = ({ children = 'WhatsApp', number = SELLER.whatsapp }) => <a href={`https://wa.me/${number}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 font-bold hover:underline">{children}</a>;
         const H3 = ({ children }) => <h3 className="text-lg font-black text-gray-900 pt-2">{children}</h3>;
 
         // España / México tabs. Picking a tab is the same as picking that flag in the header (currency included).
@@ -134,13 +134,15 @@
             <Section id="vendedor" n={n} title="Datos del vendedor">
                 <p>{region === 'ES'
                     ? 'En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que esta tienda es operada por:'
-                    : 'En cumplimiento del artículo 76 bis de la Ley Federal de Protección al Consumidor (LFPC), se informa al consumidor del nombre, domicilio físico y medios de contacto del proveedor, que opera desde España:'}</p>
+                    : 'En cumplimiento del artículo 76 bis de la Ley Federal de Protección al Consumidor (LFPC), se informa al consumidor del nombre, domicilio físico y medios de contacto del proveedor:'}</p>
                 <ul className="grid sm:grid-cols-2 gap-3 text-sm">
-                    <li className="p-4 rounded-2xl bg-gray-50"><span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">Titular</span><span className="text-gray-900 font-bold"><Fill>{SELLER.name}</Fill></span></li>
-                    <li className="p-4 rounded-2xl bg-gray-50"><span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">NIF / CIF</span><span className="text-gray-900 font-bold"><Fill>{SELLER.nif}</Fill></span></li>
+                    <li className="p-4 rounded-2xl bg-gray-50"><span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">{SELLER.nameLabel}</span><span className="text-gray-900 font-bold"><Fill>{SELLER.name}</Fill></span></li>
+                    <li className="p-4 rounded-2xl bg-gray-50"><span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">{SELLER.nifLabel}</span><span className="text-gray-900 font-bold"><Fill>{SELLER.nif}</Fill></span></li>
                     <li className="p-4 rounded-2xl bg-gray-50 sm:col-span-2"><span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">Domicilio</span><span className="text-gray-900 font-bold"><Fill>{SELLER.address}</Fill></span></li>
                     <li className="p-4 rounded-2xl bg-gray-50"><span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">Correo</span><Mail /></li>
-                    <li className="p-4 rounded-2xl bg-gray-50"><span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">WhatsApp</span><WhatsApp>{SELLER.whatsappLabel}</WhatsApp></li>
+                    <li className="p-4 rounded-2xl bg-gray-50"><span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">WhatsApp {region}</span>{region === 'ES'
+                        ? <WhatsApp number={SELLER.whatsappES}>{SELLER.whatsappESLabel}</WhatsApp>
+                        : <WhatsApp>{SELLER.whatsappLabel}</WhatsApp>}</li>
                 </ul>
             </Section>
         );
@@ -373,7 +375,7 @@ Por la presente le comunico que desisto de mi contrato de venta del siguiente bi
 
         const DatosMX = ({ n }) => (
             <Section id="datos" n={n} title="Protección de datos">
-                <p><strong className="text-gray-900">Aviso de privacidad.</strong> <Fill>{SELLER.name}</Fill>, con domicilio en <Fill>{SELLER.address}</Fill>, es responsable del tratamiento de los datos facilitados al hacer un pedido (nombre, teléfono, dirección, código postal), que se usan para gestionar la compra, el envío, las devoluciones y las garantías. Al tratarse de un responsable establecido en España, se aplican el Reglamento (UE) 2016/679 (RGPD) y, cuando corresponda, la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+                <p><strong className="text-gray-900">Aviso de privacidad.</strong> <Fill>{SELLER.name}</Fill>, con domicilio en <Fill>{SELLER.address}</Fill>, es responsable del tratamiento de los datos facilitados al hacer un pedido (nombre, teléfono, dirección, código postal), que se usan para gestionar la compra, el envío, las devoluciones y las garantías. Al tratarse de un responsable establecido en México, se aplica la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
                 <p>Los datos de envío se comunican a la empresa de mensajería y, en su caso, a las autoridades aduaneras. Los pedidos se gestionan por WhatsApp, servicio sujeto a su propia política de privacidad. Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO), así como revocar tu consentimiento, escribiendo a <Mail />.</p>
             </Section>
         );

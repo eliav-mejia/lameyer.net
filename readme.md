@@ -39,6 +39,7 @@ Historial de versiones:
 | 1.1.2 | Envío a domicilio a toda España con la bandera de España |
 | 1.1.3 | «Registro» abre la ventana de Crear cuenta; encuesta de WhatsApp de una pregunta a la vez |
 | 1.1.4 | Academia en dos categorías: Desarrollo (8 niveles) y Ciberseguridad (3 niveles + capas); 21 artículos nuevos con los instructivos en PDF que resumen |
+| 1.1.5 | Blog, tienda y Comunidad públicos y sin pop-ups; sin botones de Registro ni de acceso; Componentes solo en México; datos del vendedor (nombre comercial, RFC, domicilio y WhatsApp de México) |
 
 Los documentos de cada versión están disponibles bajo petición en contacto@lameyer.net.
 
@@ -210,11 +211,13 @@ No vuelvas a declarar en otro archivo nada de `layout.jsx`: la copia posterior l
   y se actualiza al momento, sin recargar la página.
 - **Widget de WhatsApp**: `NUMBER` y `STRINGS` en `index.html` (y `whatsapp-chat-snippet.html`). Solo España
   (+34 602 55 76 85), atención en español e inglés; sin selector de región.
-- **Pop-up de acceso / registro**: `AuthModal` y `auth` en `js/layout.jsx`, se abre desde la cabecera (y el menú móvil).
-  STAGING: cuentas de prueba; sustituye las funciones de `auth` por un servicio de cuentas real antes del lanzamiento. Textos del pop-up: `TXT`.
-- **Pop-ups de acceso por sección**: `ACCESS_RULES` en `js/acceso.jsx`, una regla por prefijo de ruta.
-  `required` (Componentes): la página no se muestra hasta iniciar sesión y el pop-up no se puede cerrar.
-  `optional` (Academia): se puede cerrar o seguir sin cuenta; no vuelve a salir en la misma sesión del navegador.
+- **Pop-up de acceso / registro**: `AuthModal` y `auth` en `js/layout.jsx`. Desde 1.1.5 los botones de acceso y «Registro»
+  de la cabecera (y del menú móvil) no se muestran en lameyer.net: solo aparecen en el equipo de desarrollo, mientras se
+  prepara el nuevo inicio de sesión y registro con Supabase (`useCuentasActivas` en `js/layout.jsx`). Textos del pop-up: `TXT`.
+- **Pop-ups de acceso por sección**: `ACCESS_RULES` en `js/acceso.jsx`, una regla por prefijo de ruta; solo se aplican cuando las
+  cuentas están activas. `required`: la página no se muestra hasta iniciar sesión y el pop-up no se puede cerrar.
+  `optional`: se puede cerrar o seguir sin cuenta; no vuelve a salir en la misma sesión del navegador.
+  El blog, la tienda (`/pages/components/`) y Comunidad son públicos: no tienen regla.
   Textos: `ACCESS_TXT`. No añadas nunca una regla a `/pages/terminos/`: los términos deben estar siempre accesibles.
 - **Orden de los pop-ups**: aviso de cookies por encima de todo, después acceso / login; nunca dos pop-ups de acceso a la vez.
 - **Pop-up de cookies**: `CookieConsent` en `js/layout.jsx`. Elección en `lm-cookies` / `window.LM_COOKIES`
@@ -307,6 +310,18 @@ Solo rellena claves vacías o ausentes, protege `{{var}}`, `{var}` y los nombres
 `locales/es/` (empezar por `common` y `terminos`), guardar `DEEPL_API_KEY` como secreto de CI y, solo en B, las redirecciones a `/es/`.
 
 ## Versiones
+
+### 1.1.5 — 2026-12-23 · Blog y tienda públicos, Componentes solo en México
+- **Blog y tienda públicos y visibles:** se retira el pop-up de acceso del blog (`/blog/`) y de la tienda de componentes
+  (`/pages/components/` y todas las fichas). Cualquier visitante ve el catálogo y los artículos sin cuenta.
+- **Sin pop-ups en Componentes y Comunidad:** también se retira el aviso legal «Próximamente» de esas páginas.
+- **Sin botón «Registro» ni de acceso** en la cabecera ni en el menú móvil. El inicio de sesión y el registro se están
+  rehaciendo con Supabase y volverán cuando estén listos.
+- **Componentes solo en México:** con la bandera de España, la tienda y las fichas muestran «Componentes no disponibles»
+  y un botón para cambiar a México. Con la bandera de México todo sigue igual (precios en MXN, envío a toda la República).
+- **Términos y condiciones:** el vendedor figura con **nombre comercial** Lameyer (en lugar de razón social), RFC
+  MECA960726NF0, domicilio en Prosperidad, Escandón II, Ciudad de México, C.P. 11800, y WhatsApp de México
+  +52 55 1929 0531 (también para los pedidos del carrito). La pestaña de España conserva el WhatsApp de España.
 
 ### 1.1.3 — 2026-11-08 · Registro y encuesta de WhatsApp
 Detalle en `_interno/deployed/Lameyer-v1.1.3.pdf` (local).
