@@ -11,14 +11,25 @@
   const me = document.currentScript;
   const modo = (me && me.dataset.modo) || 'preliminar';
   const correo = (me && me.dataset.contacto) || '';
-  const KEY = 'lm-leyenda-legal-v1';
-  try { if (localStorage.getItem(KEY) === '1') return; } catch (e) { /* storage blocked: show it */ }
+  // Country = the header flag (js/layout.jsx): clicked flag ('lm-locale'), else IP guess ('lm-geo'), else time zone.
+  // México (actualizacion): policies updated on ACTUALIZADO_MX, present tense. España: still «Próximamente».
+  const ACTUALIZADO_MX = '23/12/2026';
+  const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const pais = () => {
+    const id = [leer('lm-locale'), leer('lm-geo')].find(v => v === 'es-ES' || v === 'es-MX');
+    if (id) return id.slice(3);
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return /^(America|Pacific)\//.test(tz) ? 'MX' : 'ES';
+  };
+  // One dismissal per version of the text: closing «Próximamente» does not hide the México update.
+  const clave = (mx) => (mx ? 'lm-leyenda-legal-mx-20261223' : 'lm-leyenda-legal-v1');
 
   const en = (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const contacto = correo
     ? `<a href="mailto:${correo}">${correo}</a>`
     : (en ? 'the contact channels on this site' : 'los canales de contacto de este sitio');
-  const T = en ? {
+  const textos = (mx) => en ? {
     titulo: modo === 'preliminar' ? 'Preview version · Coming soon' : 'Legal notices being updated · Coming soon',
     texto: (modo === 'preliminar'
       ? 'This site is under development. Texts, prices, images and availability are illustrative, may change without notice and are not a binding offer until confirmed in writing. '
@@ -33,6 +44,13 @@
       + `Próximamente publicaremos el aviso de privacidad y los términos completos. Para ejercer tus derechos ARCO (acceso, rectificación, cancelación u oposición) o cualquier aclaración, escribe a ${contacto}.`,
     cerrar: 'Entendido',
   };
+  const textosMX = {
+    titulo: `Avisos legales actualizados · ${ACTUALIZADO_MX}`,
+    texto: `Hemos actualizado nuestras políticas el ${ACTUALIZADO_MX}. El precio y las condiciones confirmados en tu pedido son los que aplican. `
+      + 'Consulta el aviso de privacidad y los <a href="/pages/terminos/">términos y condiciones</a>. '
+      + `Para ejercer tus derechos ARCO (acceso, rectificación, cancelación u oposición) o cualquier aclaración, escribe a ${contacto}.`,
+    cerrar: 'Entendido',
+  };
 
   const css = `#lm-leyenda{position:fixed;left:16px;bottom:16px;z-index:2147483000;max-width:min(380px,calc(100vw - 32px));
     background:#fff;color:#1d1d1f;border:1px solid #d6d6d6;border-left:4px solid #b8860b;border-radius:10px;
@@ -44,8 +62,15 @@
     @media print{#lm-leyenda{display:none}}`;
 
   function mostrar() {
-    if (document.getElementById('lm-leyenda')) return;
-    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    const viejo = document.getElementById('lm-leyenda');
+    if (viejo) viejo.remove();
+    const mx = modo === 'actualizacion' && !en && pais() === 'MX';
+    const KEY = clave(mx);
+    if (leer(KEY) === '1') return;
+    const T = mx ? textosMX : textos(mx);
+    if (!document.getElementById('lm-leyenda-css')) {
+      const st = document.createElement('style'); st.id = 'lm-leyenda-css'; st.textContent = css; document.head.appendChild(st);
+    }
     const box = document.createElement('aside');
     box.id = 'lm-leyenda'; box.setAttribute('role', 'note'); box.setAttribute('aria-label', T.titulo);
     box.innerHTML = `<strong>${T.titulo}</strong><p>${T.texto}</p><button type="button">${T.cerrar}</button>`;
@@ -56,4 +81,7 @@
     document.body.appendChild(box);
   }
   if (document.body) mostrar(); else document.addEventListener('DOMContentLoaded', mostrar);
+  // Clicking the other flag (or a flag in another tab) switches the notice to that country's text.
+  window.addEventListener('lm-locale', () => setTimeout(mostrar, 0));
+  window.addEventListener('storage', (e) => { if (e.key === 'lm-locale' || e.key === 'lm-geo') mostrar(); });
 })();
