@@ -342,7 +342,10 @@ Solo rellena claves vacías o ausentes, protege `{{var}}`, `{var}` y los nombres
 - **Nuevo artículo: Raspberry Pi Pico 2** (`raspberry-pi-pico-2`, SKU LM-MCU-001, 6,90 €, última unidad en stock) en la nueva
   categoría «Microcontroladores». Es el componente destacado de la portada. Foto de dominio público (CC0) vía Wikimedia Commons.
 - **Nuevo artículo: Pantalla Pico LCD 1,8"** (`pantalla-lcd-1-8-raspberry-pi-pico`, SKU LM-MCU-002, 9,90 €, última unidad en stock,
-  disponible en México) en «Microcontroladores». Se acopla sobre la Raspberry Pi Pico / Pico 2. Sin foto por ahora (icono de la categoría).
+  disponible en México) en «Microcontroladores». Se acopla sobre la Raspberry Pi Pico / Pico 2.
+- **Nueva categoría «Celulares y accesorios»** con tres artículos (1 unidad cada uno): Samsung Galaxy A57 5G 256 GB Telcel (MXN 8,250),
+  protector transparente MOBO Edge para Moto G22 (MXN 199) y vidrio MOBO Glass Premium para Galaxy A57 5G (MXN 179).
+  Precio fijo en pesos con el campo nuevo `price_mxn` de `productos.json`.
 - **«Explorar Soluciones»** (portada) salta la animación del circuito y baja directo a «Ingeniería Ágil y Blindada en el Edge»
   (`#soluciones`, también como enlace compartible `lameyer.net/#soluciones`). Antes llevaba a `/pages/development/`.
 - **Términos y condiciones:** el vendedor figura con **nombre comercial** Lameyer (en lugar de razón social), RFC

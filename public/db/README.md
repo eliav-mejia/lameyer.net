@@ -51,6 +51,7 @@ Secciones del filtro en acordeón de la tienda: `componentes` (Componentes del P
 | `compat`            | string          | línea corta de compatibilidad («Lenovo ThinkPad T480 / T470»)                  |
 | `compatible_models` | string[]        | lista completa en la ficha de producto; también se puede buscar                |
 | `price_eur`         | number          | EUR, IVA incluido, punto como separador decimal (`49.9`). Con la bandera de México se muestra también en MXN (orientativo). |
+| `price_mxn`         | number          | opcional: precio fijo en pesos (`8250`), IVA incluido. La tienda muestra siempre ese importe en MXN y calcula los euros con el tipo del día. Pon también `price_eur` (aproximado): lo usan la ordenación por precio y los datos para buscadores. |
 | `grade`             | string          | `estandar` o `premium`                                                         |
 | `edition`           | string          | `estandar` (cuadrícula de la tienda con foto, 8 por página) o `especial` (unidades limitadas, lista «Edición especial» sin foto) |
 | `stock`             | number          | `0` = Agotado, gris (no se puede añadir al carrito) · `1` = «Última unidad», granate · `2` = «Solo 2 en stock», azul · `3+` = En stock. El carrito nunca guarda más que el stock. |

@@ -86,6 +86,119 @@
       }
     },
     {
+      "id": "cel-a57-256",
+      "slug": "samsung-galaxy-a57-5g-256gb-telcel",
+      "sku": "LM-CEL-001",
+      "category_id": "celulares",
+      "name": "Samsung Galaxy A57 5G 256 GB",
+      "compat": "Telcel",
+      "compatible_models": [
+        "Red Telcel (México)"
+      ],
+      "price_eur": 385.43,
+      "price_mxn": 8250,
+      "grade": "premium",
+      "edition": "estandar",
+      "stock": 1,
+      "active": true,
+      "description": "Celular Samsung Galaxy A57 5G de 256 GB en color Awesome Gray, versión Telcel. Pantalla Super AMOLED+ de 6,7 pulgadas, triple cámara con sensor principal de 50 MP y resistencia al agua y al polvo IP68.",
+      "specs": {
+        "Almacenamiento": "256 GB",
+        "Memoria RAM": "8 GB",
+        "Pantalla": "6,7\" Super AMOLED+ FHD+",
+        "Procesador": "Exynos 1680",
+        "Cámaras traseras": "50 + 12 + 5 MP",
+        "Cámara frontal": "12 MP",
+        "Batería": "5000 mAh",
+        "Resistencia": "IP68",
+        "Color": "Awesome Gray",
+        "Operador": "Telcel",
+        "Estado": "Nuevo"
+      },
+      "image": {
+        "src_400": "/img/productos/cel-a57-256-400.webp",
+        "src_800": "/img/productos/cel-a57-256-800.webp",
+        "author": "Lameyer",
+        "license": "editada con IA",
+        "license_url": null,
+        "source": "https://lameyer.net/pages/components/samsung-galaxy-a57-5g-256gb-telcel/",
+        "via": null,
+        "note": "Imagen aportada por el titular, editada con IA (Google). Imagen ilustrativa."
+      }
+    },
+    {
+      "id": "cel-funda-g22",
+      "slug": "protector-transparente-mobo-edge-moto-g22",
+      "sku": "LM-CEL-002",
+      "category_id": "celulares",
+      "name": "Protector transparente MOBO Edge",
+      "compat": "Moto G22",
+      "compatible_models": [
+        "Motorola Moto G22"
+      ],
+      "price_eur": 9.3,
+      "price_mxn": 199,
+      "grade": "estandar",
+      "edition": "estandar",
+      "stock": 1,
+      "active": true,
+      "description": "Funda protectora transparente MOBO Edge para Motorola Moto G22. Deja ver el color del celular y tiene los recortes para la cámara y los puertos.",
+      "specs": {
+        "Marca": "MOBO",
+        "Modelo": "Edge",
+        "Color": "Transparente",
+        "Compatible con": "Moto G22",
+        "Estado": "Nuevo"
+      },
+      "image": {
+        "src_400": "/img/productos/cel-funda-g22-400.webp",
+        "src_800": "/img/productos/cel-funda-g22-800.webp",
+        "author": "Lameyer",
+        "license": "editada con IA",
+        "license_url": null,
+        "source": "https://lameyer.net/pages/components/protector-transparente-mobo-edge-moto-g22/",
+        "via": null,
+        "note": "Imagen aportada por el titular, editada con IA (Google). Imagen ilustrativa."
+      }
+    },
+    {
+      "id": "cel-vidrio-a57",
+      "slug": "vidrio-protector-mobo-glass-premium-galaxy-a57",
+      "sku": "LM-CEL-003",
+      "category_id": "celulares",
+      "name": "Vidrio protector MOBO Glass Premium",
+      "compat": "Samsung Galaxy A57 5G",
+      "compatible_models": [
+        "Samsung Galaxy A57 5G"
+      ],
+      "price_eur": 8.36,
+      "price_mxn": 179,
+      "grade": "estandar",
+      "edition": "estandar",
+      "stock": 1,
+      "active": true,
+      "description": "Protector de pantalla de cristal templado MOBO Glass Premium para Samsung Galaxy A57 5G. Dureza 9H, repelente al agua y resistente a rayaduras.",
+      "specs": {
+        "Marca": "MOBO",
+        "Modelo": "Glass Premium",
+        "Material": "Cristal templado",
+        "Dureza": "9H",
+        "Acabado": "Repelente al agua",
+        "Compatible con": "Samsung Galaxy A57 5G",
+        "Estado": "Nuevo"
+      },
+      "image": {
+        "src_400": "/img/productos/cel-vidrio-a57-400.webp",
+        "src_800": "/img/productos/cel-vidrio-a57-800.webp",
+        "author": "Lameyer",
+        "license": "editada con IA",
+        "license_url": null,
+        "source": "https://lameyer.net/pages/components/vidrio-protector-mobo-glass-premium-galaxy-a57/",
+        "via": null,
+        "note": "Imagen aportada por el titular, editada con IA (Google). Imagen ilustrativa."
+      }
+    },
+    {
       "id": "of-kb-hp840",
       "slug": "teclado-hp-elitebook-840-g5-g6",
       "sku": "LM-OFI-001",

@@ -108,12 +108,20 @@
       "sort_order": 13
     },
     {
+      "id": "celulares",
+      "group_id": "equipo",
+      "label": "Celulares y accesorios",
+      "icon": "📱",
+      "description": "Celulares, fundas y protectores de pantalla",
+      "sort_order": 14
+    },
+    {
       "id": "herramientas",
       "group_id": "herramientas",
       "label": "Herramientas",
       "icon": "🧰",
       "description": "Herramientas de reparación y montaje",
-      "sort_order": 14
+      "sort_order": 15
     }
   ],
   "groups": [

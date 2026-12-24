@@ -346,7 +346,7 @@
                                     </dl>
                                 )}
                                 <div className="flex flex-wrap items-center gap-4 mb-8">
-                                    <span translate="no" className="text-3xl font-black text-gray-900 tracking-tight">{money.format(product.price_eur)}</span>
+                                    <span translate="no" className="text-3xl font-black text-gray-900 tracking-tight">{money.format(money.priceEur(product))}</span>
                                     <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${stock.className}`}>{stock.label}</span>
                                     {!storeOpen && <span className="text-xs font-bold text-gray-400">Venta y envío solo en México</span>}
                                 </div>

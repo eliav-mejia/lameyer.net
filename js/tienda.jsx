@@ -93,7 +93,7 @@ const SHIPPING = {
 };
 const useShipping = () => SHIPPING[useLocale().country] || SHIPPING.ES;
 
-// Currency of the selected flag + live rates. Returns { currency, locale, format, ratesDate }.
+// Currency of the selected flag + live rates. Returns { currency, locale, format, priceEur, ratesDate }.
 const useCurrency = () => {
     const locale = useLocale();
     const code = CURRENCIES.some(c => c.code === locale.currency) ? locale.currency : 'EUR';
@@ -122,7 +122,10 @@ const useCurrency = () => {
         return new Intl.NumberFormat(c.locale, { style: 'currency', currency: c.code, currencyDisplay: display }).format(eur * rates[c.code]);
     };
 
-    return { currency, locale, format, ratesDate };
+    // Products with price_mxn have a fixed price in pesos: the amount in euros follows the rate of the day.
+    const priceEur = (product) => (product.price_mxn ? product.price_mxn / rates.MXN : product.price_eur);
+
+    return { currency, locale, format, priceEur, ratesDate };
 };
 
 // Shows the active currency with its flag. To change it, the visitor clicks the other flag in the header (or here).
@@ -297,9 +300,9 @@ const ProductCard = ({ product, catalog, money, onAdd, inCart, eager }) => {
                 <p className="text-sm text-gray-500 font-medium mb-6 flex-1">Compatible con {product.compat}</p>
 
                 <div className="mb-5">
-                    <p translate="no" className="text-2xl font-black text-gray-900 tracking-tight">{foreign && '≈ '}{money.format(product.price_eur)}</p>
+                    <p translate="no" className="text-2xl font-black text-gray-900 tracking-tight">{foreign && '≈ '}{money.format(money.priceEur(product))}</p>
                     <p className="text-[11px] text-gray-400 font-semibold">
-                        {foreign ? `Se cobra ${eur(product.price_eur)} · IVA incl.` : 'IVA incluido'}
+                        {foreign ? `Se cobra ${eur(money.priceEur(product))} · IVA incl.` : 'IVA incluido'}
                     </p>
                 </div>
 
@@ -343,7 +346,7 @@ const ProductTile = ({ product, catalog, money, onAdd, inCart, eager }) => {
                 </h3>
                 <p className="text-xs text-gray-500 font-medium mt-1 mb-3 line-clamp-1 flex-1" title={product.compat}>{product.compat}</p>
                 <div className="flex items-end justify-between gap-2 mb-3">
-                    <p translate="no" className="text-lg font-black text-gray-900 tracking-tight leading-none">{foreign && '≈ '}{money.format(product.price_eur)}</p>
+                    <p translate="no" className="text-lg font-black text-gray-900 tracking-tight leading-none">{foreign && '≈ '}{money.format(money.priceEur(product))}</p>
                     <p className="text-[9px] text-gray-400 font-semibold uppercase tracking-wider">IVA incl.</p>
                 </div>
                 <button
@@ -376,7 +379,7 @@ const ProductRow = ({ product, money, onAdd, inCart }) => {
             </h3>
             <span className={`hidden sm:inline-block px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider whitespace-nowrap ${stock.className}`}>{stock.label}</span>
             <span className="sm:hidden w-2.5 h-2.5 flex-none rounded-full" style={{ backgroundColor: stock.accent }} title={stock.label} aria-label={stock.label} role="img" />
-            <p translate="no" className="w-20 sm:w-24 flex-none text-right text-sm font-black text-gray-900 whitespace-nowrap">{foreign && '≈ '}{money.format(product.price_eur)}</p>
+            <p translate="no" className="w-20 sm:w-24 flex-none text-right text-sm font-black text-gray-900 whitespace-nowrap">{foreign && '≈ '}{money.format(money.priceEur(product))}</p>
             <button
                 onClick={() => onAdd(product.id)}
                 disabled={!canAdd}
@@ -408,7 +411,7 @@ const CartDrawer = ({ cartState, catalog, money }) => {
         return () => document.removeEventListener('keydown', onKey);
     }, [open]);
 
-    const total = lines.reduce((sum, l) => sum + l.product.price_eur * l.qty, 0);
+    const total = lines.reduce((sum, l) => sum + money.priceEur(l.product) * l.qty, 0);
     const foreign = money.currency.code !== 'EUR';
     const cp = postal.trim();
     const validPostal = ship.postalOk(cp);
@@ -417,7 +420,7 @@ const CartDrawer = ({ cartState, catalog, money }) => {
     const message = [
         'Hola Lameyer, quiero hacer este pedido:',
         '',
-        ...lines.map(l => `• ${l.qty} × ${l.product.name} (${l.product.compat}) [${l.product.sku}] — ${eur(l.product.price_eur * l.qty)}`),
+        ...lines.map(l => `• ${l.qty} × ${l.product.name} (${l.product.compat}) [${l.product.sku}] — ${eur(money.priceEur(l.product) * l.qty)}`),
         '',
         `Total: ${eur(total)} (IVA incluido)` + (foreign ? ` · ≈ ${money.format(total)}` : ''),
         `Nombre: ${name.trim()}`,
@@ -463,7 +466,7 @@ const CartDrawer = ({ cartState, catalog, money }) => {
                                             <button onClick={() => setQty(product.id, 0)} className="ml-auto text-[11px] font-bold uppercase tracking-widest text-gray-400 hover:text-red-600">Quitar</button>
                                         </div>
                                     </div>
-                                    <p translate="no" className="text-sm font-black text-gray-900 whitespace-nowrap">{money.format(product.price_eur * qty)}</p>
+                                    <p translate="no" className="text-sm font-black text-gray-900 whitespace-nowrap">{money.format(money.priceEur(product) * qty)}</p>
                                 </li>
                             ))}
                         </ul>
@@ -668,9 +671,9 @@ const ProductPage = () => {
                         <div className="p-6 md:p-8 rounded-[2rem] glass shadow-xl mb-6">
                             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
                                 <div>
-                                    <p translate="no" className="text-4xl font-black text-gray-900 tracking-tight">{foreign && '≈ '}{money.format(product.price_eur)}</p>
+                                    <p translate="no" className="text-4xl font-black text-gray-900 tracking-tight">{foreign && '≈ '}{money.format(money.priceEur(product))}</p>
                                     <p className="text-xs text-gray-400 font-semibold mt-1">
-                                        {foreign ? `Se cobra ${eur(product.price_eur)} · IVA incluido` : 'IVA incluido · envío no incluido'}
+                                        {foreign ? `Se cobra ${eur(money.priceEur(product))} · IVA incluido` : 'IVA incluido · envío no incluido'}
                                     </p>
                                 </div>
                                 <CurrencyBadge money={money} />

@@ -28,7 +28,7 @@ def page_title(p):
 
 def page_description(p, price):
     # Frases completas de la descripción que quepan junto al precio y la devolución.
-    tail = f"{price} € IVA incluido. Devolución en 30 días."
+    tail = f"{price} IVA incluido. Devolución en 30 días."
     room = DESCRIPTION_MAX - len(tail) - 1
     text = ''
     for sentence in re.split(r'(?<=\.) ', p['description']):
@@ -107,7 +107,7 @@ def main():
         e = lambda s: html.escape(s, quote=True)
         url = f"{SITE}/pages/components/{p['slug']}/"
         image = p.get('image')
-        price = f"{p['price_eur']:.2f}".replace('.', ',')
+        price = f"MXN ${p['price_mxn']:,}" if p.get('price_mxn') else f"{p['price_eur']:.2f} €".replace('.', ',')
         breadcrumb = json.dumps({
             '@context': 'https://schema.org', '@type': 'BreadcrumbList',
             'itemListElement': [
