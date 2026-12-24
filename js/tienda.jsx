@@ -1,4 +1,4 @@
-// Shop only: /pages/components/ (store) and /pages/terminos/ (terms).
+// Shop: /pages/components/ (store), /pages/terminos/ (terms) and the home page (featured component, FeaturedComponentSection in index.html).
 // Load it after layout.jsx:  <script type="text/babel" src="/js/tienda.jsx"></script>
 
 // --- SELLER & ADDRESSES (shown on the terms page) ---

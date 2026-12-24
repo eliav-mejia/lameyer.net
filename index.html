@@ -65,6 +65,7 @@
 
     <script type="text/babel" src="js/layout.jsx"></script>
     <script type="text/babel" src="js/acceso.jsx"></script>
+    <script type="text/babel" src="js/tienda.jsx"></script>
     <script type="text/babel">
         // Blog teaser: Desarrollo first, then the five Ciberseguridad capas (perimeter → inside, keep in sync with SERIES[].capa in /js/academia.jsx).
         const ACADEMIA_HIGHLIGHTS = [
@@ -262,7 +263,7 @@
                         <div>
                             <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-500 mb-4">Blog · Desarrollo por niveles y Ciberseguridad por capas</p>
                             <h2 className="text-4xl md:text-6xl font-black text-gray-900 tracking-tighter leading-tight">
-                                Aprende a construir<br/><span className="text-blue-600">y a proteger</span>
+                                Construye con método,<br/><span className="text-blue-600">protege por capas</span>
                             </h2>
                         </div>
                         <a
@@ -292,6 +293,77 @@
                 </div>
             </section>
         );
+
+        // --- FEATURED COMPONENT (after the blog, before the form): one product from the shop + link to /pages/components/ ---
+        // Change FEATURED_SLUG to feature another product (slug from public/db/productos.json). If it is missing or inactive,
+        // the first premium product is shown. Price, stock and currency come from js/tienda.jsx, like in the shop.
+        const FEATURED_SLUG = 'raspberry-pi-pico-2';
+
+        const FeaturedComponentSection = () => {
+            const catalog = useCatalog();
+            const money = useCurrency();
+            const storeOpen = useStoreOpen();
+            if (catalog.status !== 'ready') return null;
+            const product = catalog.bySlug(FEATURED_SLUG) || catalog.products.find(p => p.grade === 'premium') || catalog.products[0];
+            if (!product) return null;
+            const cat = catalog.category(product.category_id);
+            const stock = stockInfo(product.stock);
+            const specs = Object.entries(product.specs || {}).slice(0, 4);
+
+            return (
+                <section className="py-24 px-4 md:px-8 relative z-20" aria-labelledby="destacado-title">
+                    <div className="max-w-6xl mx-auto">
+                        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
+                            <div>
+                                <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-500 mb-4">Tienda · Componente destacado</p>
+                                <h2 id="destacado-title" className="text-4xl md:text-6xl font-black text-gray-900 tracking-tighter leading-tight">
+                                    Repuestos y<br/><span className="text-blue-600">componentes</span>
+                                </h2>
+                            </div>
+                            <a href={SHOP_URL} className="self-start md:self-auto inline-flex items-center gap-3 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-full shadow-xl hover:scale-105 transition-all uppercase tracking-widest text-xs">
+                                Ir a la tienda
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                            </a>
+                        </div>
+
+                        <article className="group grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center p-6 md:p-10 rounded-[2.5rem] border border-gray-100 bg-white/90 backdrop-blur-md shadow-2xl shadow-gray-200/50">
+                            <a href={productUrl(product)} className="block rounded-[2rem] border border-gray-100 bg-white p-6 overflow-hidden" aria-label={product.name}>
+                                <ProductImage product={product} catalog={catalog} size="hero" />
+                            </a>
+                            <div>
+                                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-500 mb-3"><span aria-hidden="true">{cat.icon}</span> {cat.label}</p>
+                                <h3 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tighter leading-tight mb-2">{product.name}</h3>
+                                <p className="text-gray-500 font-medium mb-5">Compatible con {product.compat}</p>
+                                <p className="text-gray-600 leading-relaxed mb-6">{product.description}</p>
+                                {specs.length > 0 && (
+                                    <dl className="grid grid-cols-2 gap-3 mb-8">
+                                        {specs.map(([k, v]) => (
+                                            <div key={k} className="p-3 rounded-2xl bg-gray-50">
+                                                <dt className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{k}</dt>
+                                                <dd className="text-sm font-bold text-gray-900">{v}</dd>
+                                            </div>
+                                        ))}
+                                    </dl>
+                                )}
+                                <div className="flex flex-wrap items-center gap-4 mb-8">
+                                    <span translate="no" className="text-3xl font-black text-gray-900 tracking-tight">{money.format(product.price_eur)}</span>
+                                    <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${stock.className}`}>{stock.label}</span>
+                                    {!storeOpen && <span className="text-xs font-bold text-gray-400">Venta y envío solo en México</span>}
+                                </div>
+                                <div className="flex flex-col sm:flex-row gap-3">
+                                    <a href={productUrl(product)} className="text-center px-8 py-4 bg-slate-900 hover:bg-slate-700 text-white font-black rounded-full uppercase tracking-widest text-xs transition-all hover:scale-105">
+                                        Ver el componente
+                                    </a>
+                                    <a href={SHOP_URL} className="text-center px-8 py-4 border border-gray-300 text-gray-700 hover:border-blue-500 hover:text-blue-600 font-black rounded-full uppercase tracking-widest text-xs transition-all">
+                                        Ver todo el catálogo
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            );
+        };
 
         const HomePage = () => {
             useEffect(() => {
@@ -335,6 +407,8 @@
                     <SoftwareSection />
 
                     <AcademiaSection />
+
+                    <FeaturedComponentSection />
 
                     <ContactSection />
                 </>
