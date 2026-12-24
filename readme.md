@@ -341,6 +341,8 @@ Solo rellena claves vacías o ausentes, protege `{{var}}`, `{var}` y los nombres
   El título del blog en la portada pasa a «Construye con método, protege por capas».
 - **Nuevo artículo: Raspberry Pi Pico 2** (`raspberry-pi-pico-2`, SKU LM-MCU-001, 6,90 €, última unidad en stock) en la nueva
   categoría «Microcontroladores». Es el componente destacado de la portada. Foto de dominio público (CC0) vía Wikimedia Commons.
+- **«Explorar Soluciones»** (portada) salta la animación del circuito y baja directo a «Ingeniería Ágil y Blindada en el Edge»
+  (`#soluciones`, también como enlace compartible `lameyer.net/#soluciones`). Antes llevaba a `/pages/development/`.
 - **Términos y condiciones:** el vendedor figura con **nombre comercial** Lameyer (en lugar de razón social), RFC
   MECA960726NF0, domicilio en Prosperidad, Escandón II, Ciudad de México, C.P. 11800, y WhatsApp de México
   +52 55 1929 0531 (también para los pedidos del carrito). La pestaña de España conserva el WhatsApp de España.

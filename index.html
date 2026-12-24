@@ -205,7 +205,7 @@
             }, []);
 
             return (
-                <section className="bg-white py-32 px-6 md:px-32 relative z-20 overflow-hidden">
+                <section id="soluciones" className="scroll-mt-32 bg-white py-32 px-6 md:px-32 relative z-20 overflow-hidden">
                     <div className="max-w-7xl mx-auto">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
                             <div className="order-2 lg:order-1">
@@ -365,6 +365,16 @@
             );
         };
 
+        // «Explorar Soluciones» jumps over the scroll-driven circuit animation (800vh) straight to «Ingeniería Ágil y Blindada».
+        // behavior 'instant' on purpose: a smooth scroll would play the whole animation on the way down.
+        const skipToSolutions = (e) => {
+            const target = document.getElementById('soluciones');
+            if (!target) return;
+            if (e) e.preventDefault();
+            target.scrollIntoView({ behavior: 'instant', block: 'start' });
+            history.replaceState(null, '', '#soluciones');
+        };
+
         const HomePage = () => {
             useEffect(() => {
                 // GSAP comes from a CDN: if it fails to load, skip the animation instead of crashing the whole page.
@@ -378,6 +388,8 @@
                 if (window.location.hash === '#form-section') {
                     setTimeout(() => document.getElementById('form-section')?.scrollIntoView({ behavior: 'smooth' }), 100);
                 }
+                // Shared link to /#soluciones: the section only exists after React renders.
+                if (window.location.hash === '#soluciones') setTimeout(() => skipToSolutions(), 100);
             }, []);
 
             return (
@@ -394,7 +406,7 @@
                                 Conecta tus flujos de trabajo con lógica Serverless: Núcleo Modular + Edge Serverless (MC-SE).
                             </p>
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                                <a href="/pages/development/" className="px-10 py-5 bg-blue-600 text-white font-black rounded-full shadow-2xl hover:scale-105 transition-all uppercase tracking-widest text-xs">Explorar Soluciones</a>
+                                <a href="#soluciones" onClick={skipToSolutions} className="px-10 py-5 bg-blue-600 text-white font-black rounded-full shadow-2xl hover:scale-105 transition-all uppercase tracking-widest text-xs">Explorar Soluciones</a>
                             </div>
                         </div>
                         <div className="absolute bottom-10 animate-bounce opacity-20">
