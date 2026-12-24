@@ -8,13 +8,13 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <title>Términos y Condiciones - Lameyer</title>
-    <meta name="description" content="Términos de compra de la tienda Lameyer en España y México: precios y divisas, envíos, devoluciones en 30 días, garantía legal y residuos electrónicos.">
+    <meta name="description" content="Términos de compra de la tienda Lameyer en España y México: precios y divisas, envíos, devoluciones, garantía legal y residuos electrónicos.">
     <link rel="canonical" href="https://lameyer.net/pages/terminos/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lameyer">
     <meta property="og:locale" content="es_ES">
     <meta property="og:title" content="Términos y Condiciones - Lameyer">
-    <meta property="og:description" content="Términos de compra de la tienda Lameyer en España y México: precios y divisas, envíos, devoluciones en 30 días, garantía legal y residuos electrónicos.">
+    <meta property="og:description" content="Términos de compra de la tienda Lameyer en España y México: precios y divisas, envíos, devoluciones, garantía legal y residuos electrónicos.">
     <meta property="og:url" content="https://lameyer.net/pages/terminos/">
     <meta property="og:image" content="https://lameyer.net/icon-512.png">
     <meta name="twitter:card" content="summary">
@@ -33,7 +33,7 @@
     <div id="root">
         <noscript>
             <h1>Términos y Condiciones</h1>
-            <p>Condiciones de compra de la tienda de componentes Lameyer para España y México. Devolución en 30 días y garantía de 3 años.</p>
+            <p>Condiciones de compra de la tienda de componentes Lameyer para España y México. Devolución de artículos sin uso en 30 días y garantía de 90 días.</p>
             <nav aria-label="Principal">
                 <ul>
                     <li><a href="/pages/development/">Desarrollo</a></li>
@@ -66,8 +66,8 @@
             { id: 'precios', title: 'Precios y divisas' },
             { id: 'pedidos', title: 'Pedidos y pago' },
             { id: 'envios', title: { ES: 'Envíos a domicilio', MX: 'Envíos a México y aduanas' } },
-            { id: 'devoluciones', title: { ES: 'Devoluciones (30 días)', MX: 'Revocación y devoluciones (30 días)' } },
-            { id: 'garantia', title: 'Garantía legal' },
+            { id: 'devoluciones', title: { ES: `Devoluciones (${RETURN_DAYS} días)`, MX: `Revocación y devoluciones (${RETURN_DAYS} días)` } },
+            { id: 'garantia', title: 'Garantía (90 días)' },
             { id: 'raee', title: 'Residuos electrónicos y pilas', regions: ['ES'] },
             { id: 'datos', title: 'Protección de datos' },
             { id: 'ley', title: 'Ley aplicable y reclamaciones' },
@@ -239,6 +239,7 @@
 
         const ExtendedConditions = () => (
             <ul className="list-disc pl-5 space-y-2">
+                <li>no ha sido usado, activado ni vinculado a una cuenta o línea;</li>
                 <li>no ha sido instalado de forma permanente, soldado, cortado ni modificado;</li>
                 <li>no presenta golpes, arañazos, humedad ni daños causados por una instalación incorrecta;</li>
                 <li>conserva sus accesorios, protectores, precintos y, en lo posible, su embalaje original.</li>
@@ -247,13 +248,13 @@
 
         const DevolucionesES = ({ n }) => (
             <Section id="devoluciones" n={n} title={`Devoluciones: ${RETURN_DAYS} días`}>
-                <Note>Dispones de <strong>{RETURN_DAYS} días naturales desde la entrega</strong> para devolver tu compra. Cada devolución queda sujeta a la revisión del producto una vez lo recibamos en una de nuestras direcciones.</Note>
+                <Note>Dispones de <strong>{RETURN_DAYS} días naturales desde la entrega</strong> para devolver artículos <strong>sin uso</strong>. Cada devolución queda sujeta a la revisión del producto una vez lo recibamos en una de nuestras direcciones.</Note>
 
                 <H3>Derecho legal de desistimiento (14 días)</H3>
                 <p>Conforme al Real Decreto Legislativo 1/2007 (TRLGDCU), el consumidor puede desistir del contrato durante los <strong className="text-gray-900">14 días naturales</strong> siguientes a la entrega, sin necesidad de justificación. Este derecho no se limita en ningún caso por la revisión descrita más abajo; la revisión solo sirve para determinar si el producto ha sufrido una depreciación por una manipulación distinta a la necesaria para comprobar su naturaleza, características o funcionamiento, en cuyo caso el cliente responde de esa disminución de valor.</p>
 
                 <H3>Ampliación comercial hasta {RETURN_DAYS} días</H3>
-                <p>Lameyer amplía voluntariamente el plazo de devolución hasta los <strong className="text-gray-900">{RETURN_DAYS} días naturales</strong> desde la entrega. Entre el día 15 y el día {RETURN_DAYS}, la devolución se acepta si, tras la revisión, el producto:</p>
+                <p>Lameyer amplía voluntariamente el plazo de devolución hasta los <strong className="text-gray-900">{RETURN_DAYS} días naturales</strong> desde la entrega. Entre el día 15 y el día {RETURN_DAYS}, la devolución se acepta solo en <strong className="text-gray-900">artículos sin uso</strong>, es decir, si tras la revisión el producto:</p>
                 <ExtendedConditions />
 
                 <H3>Cómo devolver un producto</H3>
@@ -273,8 +274,9 @@
         );
 
         const GarantiaES = ({ n }) => (
-            <Section id="garantia" n={n} title="Garantía legal">
-                <p>Todos los productos nuevos cuentan con la <strong className="text-gray-900">garantía legal de conformidad de 3 años</strong> desde la entrega, conforme al TRLGDCU. Si un producto no es conforme, el cliente puede exigir su reparación o sustitución y, si no son posibles o no se realizan en un plazo razonable, una reducción del precio o la resolución del contrato.</p>
+            <Section id="garantia" n={n} title={`Garantía: ${WARRANTY}`}>
+                <p>Todos los productos nuevos cuentan con una <strong className="text-gray-900">garantía de Lameyer de {WARRANTY}</strong> naturales desde la entrega, que cubre los defectos del producto aunque ya se haya usado.</p>
+                <p>Esta garantía no limita los derechos que la ley reconoce a los consumidores en España: la garantía legal de conformidad del TRLGDCU (3 años para productos nuevos) se aplica en todo caso. Si un producto no es conforme, el cliente puede exigir su reparación o sustitución y, si no son posibles o no se realizan en un plazo razonable, una reducción del precio o la resolución del contrato.</p>
                 <p>Las faltas de conformidad que se manifiesten en los 2 años siguientes a la entrega se presumen existentes en el momento de la entrega, salvo prueba en contrario. Para tramitar una garantía, contacta con nosotros; el envío del producto seguirá el procedimiento y las direcciones del apartado de devoluciones, sin coste para el cliente.</p>
                 <p>No constituyen falta de conformidad los daños causados por una instalación incorrecta, golpes, líquidos, sobretensiones o el uso del repuesto en un dispositivo distinto de los indicados como compatibles.</p>
             </Section>
@@ -342,14 +344,15 @@ Por la presente le comunico que desisto de mi contrato de venta del siguiente bi
 
         const DevolucionesMX = ({ n }) => (
             <Section id="devoluciones" n={n} title={`Revocación y devoluciones: ${RETURN_DAYS} días`}>
-                <Note>Dispones de <strong>{RETURN_DAYS} días naturales desde la entrega</strong> para devolver tu compra. Cada devolución queda sujeta a la revisión del producto una vez lo recibamos en una de nuestras direcciones.</Note>
+                <Note>Dispones de <strong>{RETURN_DAYS} días naturales desde la entrega</strong> para devolver artículos <strong>sin uso</strong>. Cada devolución queda sujeta a la revisión del producto una vez lo recibamos en una de nuestras direcciones.</Note>
 
                 <H3>Derecho de revocación (5 días hábiles)</H3>
                 <p>Conforme al artículo 56 de la Ley Federal de Protección al Consumidor, en las ventas a distancia el consumidor puede <strong className="text-gray-900">revocar su consentimiento sin responsabilidad alguna durante 5 días hábiles</strong> contados a partir de la entrega del producto. La revocación debe comunicarse por correo, WhatsApp u otro medio fehaciente (puedes usar el <a href="#formulario" className="text-blue-600 font-bold hover:underline">aviso de revocación</a>). Tras ella, Lameyer reintegrará las cantidades pagadas en un plazo máximo de 10 días y el cliente devolverá el producto en el estado en que lo recibió; los gastos de envío de la devolución corren a cargo del cliente.</p>
 
                 <H3>Ampliación comercial hasta {RETURN_DAYS} días</H3>
-                <p>Lameyer amplía voluntariamente el plazo de devolución hasta los <strong className="text-gray-900">{RETURN_DAYS} días naturales</strong> desde la entrega. Pasado el plazo de revocación, la devolución se acepta si, tras la revisión, el producto:</p>
+                <p>Lameyer amplía voluntariamente el plazo de devolución hasta los <strong className="text-gray-900">{RETURN_DAYS} días naturales</strong> desde la entrega. Pasado el plazo de revocación, la devolución se acepta solo en <strong className="text-gray-900">artículos sin uso</strong>, es decir, si tras la revisión el producto:</p>
                 <ExtendedConditions />
+                <p>Si el producto tiene un defecto, no se aplica esta condición: aunque lo hayas usado, está cubierto por la <a href="#garantia" className="text-blue-600 font-bold hover:underline">garantía</a>.</p>
 
                 <H3>Cómo devolver un producto</H3>
                 <ReturnSteps />
@@ -366,8 +369,8 @@ Por la presente le comunico que desisto de mi contrato de venta del siguiente bi
         );
 
         const GarantiaMX = ({ n }) => (
-            <Section id="garantia" n={n} title="Garantía legal">
-                <p>Todos los productos nuevos cuentan con <strong className="text-gray-900">garantía de 3 años</strong> desde la entrega, superior al mínimo de 90 días que exige el artículo 77 de la LFPC. La garantía se hace efectiva escribiendo a <Mail /> o por <WhatsApp />; Lameyer cubre el envío del producto defectuoso y el de su reparación o reemplazo.</p>
+            <Section id="garantia" n={n} title={`Garantía: ${WARRANTY}`}>
+                <p>Todos los productos nuevos cuentan con <strong className="text-gray-900">garantía de {WARRANTY}</strong> naturales desde la entrega, conforme al artículo 77 de la LFPC. Cubre los defectos del producto aunque ya se haya usado. La garantía se hace efectiva escribiendo a <Mail /> o por <WhatsApp />; Lameyer cubre el envío del producto defectuoso y el de su reparación o reemplazo.</p>
                 <p>Si el producto presenta defectos o no corresponde con lo pedido, el cliente puede elegir entre su reparación, su reemplazo o la devolución de la cantidad pagada, conforme a los artículos 82 y 92 de la LFPC. El tiempo que dure la reparación no se computa dentro del plazo de la garantía.</p>
                 <p>No están cubiertos los daños causados por una instalación incorrecta, golpes, líquidos, sobretensiones o el uso del repuesto en un dispositivo distinto de los indicados como compatibles.</p>
             </Section>
@@ -430,7 +433,7 @@ Por medio del presente aviso revoco mi consentimiento a la compra del siguiente 
                         eyebrow="TIENDA · LEGAL"
                         title="Términos y"
                         accent="Condiciones"
-                        intro={`Condiciones de compra de la tienda de componentes Lameyer para España y México. Devolución en ${RETURN_DAYS} días y garantía de 3 años.`}
+                        intro={`Condiciones de compra de la tienda de componentes Lameyer para España y México. Devolución de artículos sin uso en ${RETURN_DAYS} días y garantía de ${WARRANTY}.`}
                     />
 
                     <section className="pb-32 relative z-20">

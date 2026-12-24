@@ -195,8 +195,8 @@
                         <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                             {[
                                 ['📦', 'Envío a domicilio', ship.strip],
-                                ['↩️', `Devolución ${RETURN_DAYS} días`, 'Sujeta a revisión'],
-                                ['🛡️', 'Garantía legal 3 años', 'Productos nuevos'],
+                                ['↩️', `Devolución ${RETURN_DAYS} días`, 'Artículos sin uso'],
+                                ['🛡️', `Garantía ${WARRANTY}`, 'Productos nuevos'],
                                 ['💱', 'Precios en EUR o MXN', 'Según la bandera'],
                             ].map(([icon, title, text]) => (
                                 <div key={title} className="bg-white p-4 md:p-5 rounded-3xl shadow-xl border border-gray-50 flex items-center gap-3 md:gap-4">
@@ -315,7 +315,7 @@
                                     </a>
                                     <a href={`${TERMS_URL}#garantia`} className="p-6 rounded-3xl bg-white/80 border border-gray-100 hover:border-blue-500 transition-colors">
                                         <p className="font-black text-gray-900 mb-1">Garantía</p>
-                                        <p className="text-gray-500 font-medium">3 años de garantía legal de conformidad para productos nuevos.</p>
+                                        <p className="text-gray-500 font-medium">{WARRANTY} de garantía por defectos para productos nuevos.</p>
                                     </a>
                                 </div>
                                 <p className="mt-6 text-[11px] text-gray-400 font-medium text-center max-w-3xl mx-auto">

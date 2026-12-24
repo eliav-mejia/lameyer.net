@@ -12,7 +12,7 @@ activa de este proyecto, y lo que construimos responde a lo que tú necesitas.
 En Lameyer.net puedes:
 
 - **Encontrar la mejor oferta en componentes.** La [tienda](https://lameyer.net/pages/components/) reúne componentes del PC, redes,
-  equipo básico y herramientas, con precios en euros o pesos mexicanos según tu país, devolución en 30 días y garantía de 3 años.
+  equipo básico y herramientas, con precios en euros o pesos mexicanos según tu país, devolución de artículos sin uso en 30 días y garantía de 90 días.
 - **Aprender a diseñar, programar, desplegar y mantener tu propio software.** La [academia](https://lameyer.net/blog/) se divide en dos
   categorías: Desarrollo, en ocho niveles, y Ciberseguridad, en tres niveles más cinco capas de defensa. Cada módulo tiene su artículo.
 - **Construir con el respaldo de la infraestructura de Lameyer.** En [Desarrollo](https://lameyer.net/pages/development/) te contamos

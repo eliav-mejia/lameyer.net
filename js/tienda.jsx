@@ -30,9 +30,13 @@ const RETURN_ADDRESSES = [
     },
 ];
 
+// Same in Spain and Mexico: return window (natural days; unused items) and Lameyer's warranty for defects.
+// 90 days is the legal minimum in Mexico (LFPC art. 77). In Spain the 3-year legal guarantee still applies by law
+// (see GarantiaES in /pages/terminos/). Keep the text in tools/generar-paginas-producto.py and page descriptions in sync.
 const RETURN_DAYS = 30;
+const WARRANTY = '90 días';
 const TERMS_URL = '/pages/terminos/';
-const TERMS_UPDATED = '23 de diciembre de 2026';
+const TERMS_UPDATED = '24 de diciembre de 2026';
 
 // --- WHERE THE STORE SELLS ---
 // Components are sold only with the Mexico flag. With the Spain flag the catalog is replaced by <StoreUnavailable>.
@@ -708,7 +712,7 @@ const ProductPage = () => {
                         <ul className="grid sm:grid-cols-3 gap-3 text-xs">
                             {[
                                 ['↩️', `Devolución ${RETURN_DAYS} días`, `${TERMS_URL}#devoluciones`],
-                                ['🛡️', 'Garantía legal 3 años', `${TERMS_URL}#garantia`],
+                                ['🛡️', `Garantía ${WARRANTY}`, `${TERMS_URL}#garantia`],
                                 ['📦', ship.chip, `${TERMS_URL}#envios`],
                             ].map(([icon, label, href]) => (
                                 <li key={label}>
