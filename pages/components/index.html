@@ -142,7 +142,7 @@
             const [category, setCategory] = useState(categoryFromUrl);
             const [query, setQuery] = useState('');
             const [sort, setSort] = useState('featured');
-            const [inStock, setInStock] = useState(false);
+            const [inStock, setInStock] = useState(true);   // «Solo productos en stock» checked on load
             const [page, setPage] = useState(1);
             const [filtersOpen, setFiltersOpen] = useState(false);
             const gridRef = useRef(null);
@@ -263,12 +263,22 @@
                                 {catalog.status !== 'ready' ? (
                                     <CatalogStatus status={catalog.status} />
                                 ) : visible.length === 0 ? (
+                                    inStock && !q && !catalog.products.some(p => p.stock > 0) ? (
+                                    <div className="text-center py-20 rounded-[2.5rem] border border-dashed border-gray-200 bg-white/70">
+                                        <p className="text-gray-700 font-bold mb-2">Ahora mismo no hay productos en stock.</p>
+                                        <p className="text-gray-500 font-medium mb-6">Puedes ver todo el catálogo y pedir aviso por WhatsApp cuando vuelva una pieza.</p>
+                                        <button type="button" onClick={() => setInStock(false)} className="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black uppercase tracking-widest rounded-full shadow-md transition-colors">
+                                            Ver todo el catálogo
+                                        </button>
+                                    </div>
+                                    ) : (
                                     <div className="text-center py-20 rounded-[2.5rem] border border-dashed border-gray-200 bg-white/70">
                                         <p className="text-gray-500 font-medium mb-4">No encontramos esa pieza en el catálogo.</p>
                                         <a href={`https://wa.me/${SELLER.whatsapp}?text=${encodeURIComponent(`Hola Lameyer, busco: ${query}`)}`} target="_blank" rel="noopener noreferrer" className="inline-block px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black uppercase tracking-widest rounded-full shadow-md transition-colors">
                                             Pedir por WhatsApp
                                         </a>
                                     </div>
+                                    )
                                 ) : (
                                     <>
                                         {/* Standard products: 2 columns on mobile, 4 on desktop, PAGE_SIZE per page */}
