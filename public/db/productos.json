@@ -1,8 +1,49 @@
 {
   "_schema": "lameyer.shop/v1",
   "_note": "Base de datos simulada (MVP pre-lanzamiento). Editar a mano; ver public/db/README.md.",
-  "updated_at": "2026-11-08",
+  "updated_at": "2026-12-24",
   "products": [
+    {
+      "id": "dev-pico2",
+      "slug": "raspberry-pi-pico-2",
+      "sku": "LM-MCU-001",
+      "category_id": "microcontroladores",
+      "name": "Raspberry Pi Pico 2",
+      "compat": "MicroPython, C/C++ y Arduino",
+      "compatible_models": [
+        "MicroPython",
+        "CircuitPython",
+        "C/C++ con el Pico SDK",
+        "Arduino IDE (núcleo arduino-pico)",
+        "Rust (rp-hal / Embassy)"
+      ],
+      "price_eur": 6.9,
+      "grade": "premium",
+      "edition": "estandar",
+      "stock": 1,
+      "active": true,
+      "description": "Placa de desarrollo original de Raspberry Pi con el microcontrolador RP2350. Dos núcleos Arm Cortex-M33 o RISC-V a 150 MHz, 520 KB de SRAM y 4 MB de flash. Para prototipos, automatización, robótica y proyectos IoT.",
+      "specs": {
+        "Microcontrolador": "RP2350 (Raspberry Pi)",
+        "Procesador": "2× Arm Cortex-M33 o 2× RISC-V Hazard3, 150 MHz",
+        "Memoria": "520 KB SRAM · 4 MB flash",
+        "GPIO": "26 pines (3 entradas analógicas)",
+        "PIO": "12 máquinas de estado",
+        "Seguridad": "Arranque seguro y Arm TrustZone",
+        "Conexión": "Micro-USB (alimentación y datos)",
+        "Pines": "Sin soldar (bordes almenados)",
+        "Estado": "Nuevo, original"
+      },
+      "image": {
+        "src_400": "/img/productos/dev-pico2-400.webp",
+        "src_800": "/img/productos/dev-pico2-800.webp",
+        "author": "Profpcde",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Top_view_of_a_Raspberry_Pi_Pico_2_microcontroller_board.jpg",
+        "note": "Vía Wikimedia Commons (dominio público), recortada y con fondo blanco. Imagen ilustrativa."
+      }
+    },
     {
       "id": "of-kb-hp840",
       "slug": "teclado-hp-elitebook-840-g5-g6",

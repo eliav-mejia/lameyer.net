@@ -1,7 +1,7 @@
 {
   "_schema": "lameyer.shop/v1",
   "_note": "Base de datos simulada (MVP pre-lanzamiento). Editar a mano; ver public/db/README.md.",
-  "updated_at": "2026-10-04",
+  "updated_at": "2026-12-24",
   "categories": [
     {
       "id": "memoria",
@@ -52,12 +52,20 @@
       "sort_order": 6
     },
     {
+      "id": "microcontroladores",
+      "group_id": "componentes",
+      "label": "Microcontroladores",
+      "icon": "🔌",
+      "description": "Placas de desarrollo para prototipos, automatización, robótica e IoT",
+      "sort_order": 7
+    },
+    {
       "id": "wifi",
       "group_id": "redes",
       "label": "Wi-Fi y Bluetooth",
       "icon": "📶",
       "description": "Tarjetas inalámbricas y routers",
-      "sort_order": 7
+      "sort_order": 8
     },
     {
       "id": "cableado",
@@ -65,7 +73,7 @@
       "label": "Cableado y switches",
       "icon": "🔌",
       "description": "Cables, conectores, módulos SFP+ y switches",
-      "sort_order": 8
+      "sort_order": 9
     },
     {
       "id": "monitores",
@@ -73,7 +81,7 @@
       "label": "Monitores",
       "icon": "🖥️",
       "description": "Monitores para oficina, estudio y juego",
-      "sort_order": 9
+      "sort_order": 10
     },
     {
       "id": "teclados",
@@ -81,7 +89,7 @@
       "label": "Teclados y ratones",
       "icon": "⌨️",
       "description": "Teclados de portátil, mecánicos, switches y ratones",
-      "sort_order": 10
+      "sort_order": 11
     },
     {
       "id": "auriculares",
@@ -89,7 +97,7 @@
       "label": "Auriculares y audio",
       "icon": "🎧",
       "description": "Auriculares para juego, estudio y videollamadas",
-      "sort_order": 11
+      "sort_order": 12
     },
     {
       "id": "mandos",
@@ -97,7 +105,7 @@
       "label": "Mandos y gaming",
       "icon": "🎮",
       "description": "Joysticks y baterías para mandos de consola",
-      "sort_order": 12
+      "sort_order": 13
     },
     {
       "id": "herramientas",
@@ -105,7 +113,7 @@
       "label": "Herramientas",
       "icon": "🧰",
       "description": "Herramientas de reparación y montaje",
-      "sort_order": 13
+      "sort_order": 14
     }
   ],
   "groups": [

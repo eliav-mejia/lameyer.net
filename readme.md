@@ -336,6 +336,11 @@ Solo rellena claves vacías o ausentes, protege `{{var}}`, `{var}` y los nombres
   (logos y fondo azul); queda el enlace «Ver stack tecnológico» a `/pages/stack/`.
 - **Formularios por correo a contacto@lameyer.net:** el formulario de contacto (portada, Desarrollo y Cotizar), el de novedades
   de Comunidad y la cotización abren un correo listo para enviar con todos los datos. Botón «Enviar correo» con avión de papel blanco.
+- **Portada: componente destacado.** Entre el blog y el formulario, una sección muestra un componente de la tienda (foto, precio en
+  la divisa de la bandera, stock y características) y lleva a la ficha y a la tienda. Se elige con `FEATURED_SLUG` en `index.html`.
+  El título del blog en la portada pasa a «Construye con método, protege por capas».
+- **Nuevo artículo: Raspberry Pi Pico 2** (`raspberry-pi-pico-2`, SKU LM-MCU-001, 6,90 €, última unidad en stock) en la nueva
+  categoría «Microcontroladores». Es el componente destacado de la portada. Foto de dominio público (CC0) vía Wikimedia Commons.
 - **Términos y condiciones:** el vendedor figura con **nombre comercial** Lameyer (en lugar de razón social), RFC
   MECA960726NF0, domicilio en Prosperidad, Escandón II, Ciudad de México, C.P. 11800, y WhatsApp de México
   +52 55 1929 0531 (también para los pedidos del carrito). La pestaña de España conserva el WhatsApp de España.
