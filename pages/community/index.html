@@ -8,13 +8,13 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <title>Comunidad de developers y código abierto - Lameyer</title>
-    <meta name="description" content="Comunidad Lameyer para developers: código abierto, talleres y tecnología con impacto social y ambiental. Conoce nuestros canales y colabora con nosotros.">
+    <meta name="description" content="Comunidad Lameyer para developers: código abierto, talleres y mentoría. Conoce nuestros canales y colabora con nosotros.">
     <link rel="canonical" href="https://lameyer.net/pages/community/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lameyer">
     <meta property="og:locale" content="es_ES">
     <meta property="og:title" content="Comunidad de developers y código abierto - Lameyer">
-    <meta property="og:description" content="Comunidad Lameyer para developers: código abierto, talleres y tecnología con impacto social y ambiental. Conoce nuestros canales y colabora con nosotros.">
+    <meta property="og:description" content="Comunidad Lameyer para developers: código abierto, talleres y mentoría. Conoce nuestros canales y colabora con nosotros.">
     <meta property="og:url" content="https://lameyer.net/pages/community/">
     <meta property="og:image" content="https://lameyer.net/icon-512.png">
     <meta name="twitter:card" content="summary">
@@ -33,7 +33,7 @@
     <div id="root">
         <noscript>
             <h1>Construimos en Colaboración</h1>
-            <p>Compartimos lo que aprendemos construyendo software: código abierto, talleres y tecnología con impacto social y ambiental.</p>
+            <p>Compartimos lo que aprendemos construyendo software: código abierto, talleres y mentoría.</p>
             <nav aria-label="Principal">
                 <ul>
                     <li><a href="/pages/development/">Desarrollo</a></li>
@@ -93,11 +93,6 @@
                 title: 'Conocimiento compartido',
                 desc: 'Guías técnicas y casos de estudio sobre la estrategia MC-SE y la evolución hacia modelos As-a-Service.',
             },
-            {
-                icon: '🌱',
-                title: 'Tecnología con impacto',
-                desc: 'Proyectos alineados con la Agenda 2030 y los ODS: agua, ciudades sostenibles y acción climática.',
-            },
         ];
 
         const ChannelIcon = ({ channel }) => channel.slug ? (
@@ -111,9 +106,10 @@
 
             const handleSubmit = (e) => {
                 e.preventDefault();
-                const subject = encodeURIComponent('Suscripción a novedades');
-                const body = encodeURIComponent(`Quiero recibir novedades de la comunidad Lameyer.\n\n${email}`);
-                window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+                // Email to CONTACT_EMAIL with every answer, ready to send (mailBody / mailtoHref in js/layout.jsx).
+                openMail(mailtoHref(`Suscripción a novedades · ${email}`, mailBody('Hola Lameyer, quiero recibir las novedades de la comunidad: talleres, lanzamientos open source y nuevas guías.', [
+                    ['Email para las novedades', email],
+                ])));
             };
 
             return (
@@ -134,9 +130,7 @@
                                 placeholder="nombre@empresa.com"
                                 className="flex-1 px-6 py-4 rounded-full bg-slate-800 border border-slate-700 text-white placeholder-slate-500 font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                             />
-                            <button type="submit" className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-full transition-all hover:scale-105">
-                                Suscribirme
-                            </button>
+                            <SendMailButton className="px-8 py-4 bg-blue-600 hover:bg-blue-700 rounded-full hover:scale-105" />
                         </form>
                     </div>
                 </section>
@@ -149,14 +143,14 @@
                     eyebrow="COMUNIDAD"
                     title="Construimos"
                     accent="en Colaboración"
-                    intro="Compartimos lo que aprendemos construyendo software: código abierto, talleres y tecnología con impacto social y ambiental."
+                    intro="Compartimos lo que aprendemos construyendo software: código abierto, talleres y mentoría."
                 />
 
                 {/* Pillars */}
                 <section className="py-24 relative z-20">
                     <div className="max-w-7xl mx-auto">
                         <SectionTitle kicker="Un espacio">Para developers</SectionTitle>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {PILLARS.map(pillar => (
                                 <div key={pillar.title} className="group p-8 rounded-[2.5rem] border border-gray-100 bg-white/90 backdrop-blur-md shadow-xl shadow-gray-200/40 hover:border-blue-500 transition-all duration-300">
                                     <div className="mb-6 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl bg-gray-100 group-hover:bg-blue-600 transition-colors">

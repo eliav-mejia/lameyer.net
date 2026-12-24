@@ -208,7 +208,7 @@
             const total = lista.reduce((t, m) => t + m.eur, 0);
             const texto = mensaje(lista, total, $);
             const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
-            const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Cotización de desarrollo · anticipo')}&body=${encodeURIComponent(texto)}`;
+            const mail = mailtoHref('Cotización de desarrollo · anticipo', mailBody(texto, []));
             const reservar = (m) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje([m], m.eur, $))}`;
 
             return (
@@ -344,8 +344,9 @@
                                         Empezar con anticipo · WhatsApp
                                     </a>
                                     <a href={n ? mail : undefined} aria-disabled={!n}
-                                        className={`text-center px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs border transition-all ${n ? 'border-gray-300 text-gray-700 hover:border-blue-500 hover:text-blue-600' : 'border-gray-100 text-gray-300 pointer-events-none'}`}>
-                                        Enviar por correo
+                                        className={`inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-black uppercase tracking-widest text-xs transition-all ${n ? 'bg-slate-900 hover:bg-slate-700 text-white shadow-xl hover:scale-105' : 'bg-gray-100 text-gray-400 pointer-events-none'}`}>
+                                        {n ? <PaperPlaneIcon /> : null}
+                                        Enviar correo
                                     </a>
                                 </div>
                             </div>

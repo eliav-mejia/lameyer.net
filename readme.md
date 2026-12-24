@@ -39,7 +39,7 @@ Historial de versiones:
 | 1.1.2 | Envío a domicilio a toda España con la bandera de España |
 | 1.1.3 | «Registro» abre la ventana de Crear cuenta; encuesta de WhatsApp de una pregunta a la vez |
 | 1.1.4 | Academia en dos categorías: Desarrollo (8 niveles) y Ciberseguridad (3 niveles + capas); 21 artículos nuevos con los instructivos en PDF que resumen |
-| 1.1.5 | Blog, tienda y Comunidad públicos y sin pop-ups; sin botones de Registro ni de acceso; Componentes solo en México; datos del vendedor (nombre comercial, RFC, domicilio y WhatsApp de México) |
+| 1.1.5 | Marco legal por país en la cabecera (sin ESG); blog, tienda y Comunidad públicos y sin pop-ups; sin botones de Registro ni de acceso; Componentes solo en México; datos del vendedor (nombre comercial, RFC, domicilio y WhatsApp de México) |
 
 Los documentos de cada versión están disponibles bajo petición en contacto@lameyer.net.
 
@@ -200,6 +200,9 @@ No vuelvas a declarar en otro archivo nada de `layout.jsx`: la copia posterior l
 - **Canales de Comunidad**: `CHANNELS` en `pages/community/index.html`. Un `href` que empieza por `http` se abre en pestaña nueva.
   La URL de Skool es provisional (`https://www.skool.com/`).
 - **Campos del formulario de contacto / URL de Google Apps Script**: `ContactForm` y `FORM_ENDPOINT` en `js/layout.jsx`.
+- **Formularios por correo**: todos los formularios (contacto, novedades de Comunidad, cotización) abren el correo del visitante
+  con un mensaje a `CONTACT_EMAIL` (contacto@lameyer.net) que detalla todas las respuestas, la página y la fecha, listo para enviar.
+  Ayudantes en `js/layout.jsx`: `mailBody`, `mailtoHref`, `openMail` y el botón `SendMailButton` («Enviar correo» con avión de papel blanco).
   Los nombres de campo (`NOMBRE`, `ORGANIZACIÓN`, `TELÉFONO`, `EMAIL`, `TECNOLOGÍA`) deben coincidir con las columnas de la hoja de Google.
 - **Dirección de email**: `CONTACT_EMAIL` en `js/layout.jsx`.
 - **Banderas de la cabecera (país y divisa)**: `LOCALES` en `js/layout.jsx`. Solo España y México, ambas en español:
@@ -319,6 +322,20 @@ Solo rellena claves vacías o ausentes, protege `{{var}}`, `{var}` y los nombres
   rehaciendo con Supabase y volverán cuando estén listos.
 - **Componentes solo en México:** con la bandera de España, la tienda y las fichas muestran «Componentes no disponibles»
   y un botón para cambiar a México. Con la bandera de México todo sigue igual (precios en MXN, envío a toda la República).
+- **«Solo productos en stock» marcado al cargar Componentes.** Si no hay ninguno en stock, la tienda lo dice y ofrece
+  «Ver todo el catálogo», que desmarca el filtro.
+- **Aviso legal por país** (`leyenda-legal.js`): con la bandera de México dice «Avisos legales actualizados · 23/12/2026 —
+  Hemos actualizado nuestras políticas…» y enlaza a los términos; con la de España sigue «Próximamente». Cambia al pulsar la bandera.
+- **Banda superior con el marco legal por país** (`LEGAL_BANNER` en `js/layout.jsx`), en lugar de «Sustentabilidad corporativa & ESG»
+  y los ODS. Solo leyes obligatorias para desarrollo de software y venta en línea; el nombre completo aparece al pasar el ratón.
+  México: LFPC, LFPDPPP, CCOM, NOM-151, CFDI 4.0. España: RGPD, LOPDGDD, LSSI-CE, TRLGDCU. Cambia con la bandera.
+- **Sin referencias a sostenibilidad, ESG, ODS ni Agenda 2030** en el sitio (cabecera y Comunidad).
+- **Política de cookies:** última actualización 23 de diciembre de 2026 (los términos ya tenían esa fecha).
+- **Portada:** la sección «Software que escala realidades» pasa a «Ingeniería Ágil y Blindada en el Edge» (IA, Edge Serverless,
+  Zero Trust y protección con Cloudflare: WAF, escaneo de malware y control de bots). Se quita el bloque «Stack Tecnológico»
+  (logos y fondo azul); queda el enlace «Ver stack tecnológico» a `/pages/stack/`.
+- **Formularios por correo a contacto@lameyer.net:** el formulario de contacto (portada, Desarrollo y Cotizar), el de novedades
+  de Comunidad y la cotización abren un correo listo para enviar con todos los datos. Botón «Enviar correo» con avión de papel blanco.
 - **Términos y condiciones:** el vendedor figura con **nombre comercial** Lameyer (en lugar de razón social), RFC
   MECA960726NF0, domicilio en Prosperidad, Escandón II, Ciudad de México, C.P. 11800, y WhatsApp de México
   +52 55 1929 0531 (también para los pedidos del carrito). La pestaña de España conserva el WhatsApp de España.

@@ -587,6 +587,31 @@ const Particles = () => (
 );
 
 // --- LAYOUT: top banner, header, mobile menu, footer ---
+// --- TOP BANNER: laws the site must comply with, per flag ---
+// Only legal requirements for software development and online sales in each country (no voluntary labels or certifications).
+// Keep in sync with the clauses in /pages/terminos/ and /politica-de-cookies.html.
+const LEGAL_BANNER = {
+    MX: {
+        label: 'Marco legal · México',
+        laws: [
+            ['LFPC', 'Ley Federal de Protección al Consumidor (art. 76 bis: comercio electrónico)'],
+            ['LFPDPPP', 'Ley Federal de Protección de Datos Personales en Posesión de los Particulares'],
+            ['CCOM', 'Código de Comercio: comercio electrónico, mensajes de datos y firma electrónica'],
+            ['NOM-151', 'NOM-151-SCFI-2016: conservación de mensajes de datos (Código de Comercio, art. 49)'],
+            ['CFDI 4.0', 'Comprobante Fiscal Digital por Internet (Código Fiscal de la Federación, art. 29)'],
+        ],
+    },
+    ES: {
+        label: 'Marco legal · España',
+        laws: [
+            ['RGPD', 'Reglamento (UE) 2016/679 General de Protección de Datos'],
+            ['LOPDGDD', 'Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales'],
+            ['LSSI-CE', 'Ley 34/2002 de servicios de la sociedad de la información y de comercio electrónico'],
+            ['TRLGDCU', 'Real Decreto Legislativo 1/2007: Ley General para la Defensa de los Consumidores y Usuarios'],
+        ],
+    },
+};
+
 // --- ACCOUNTS (Supabase Auth): local development only ---
 // Login / REGISTRO buttons and the access pop-ups (js/acceso.jsx) are off on lameyer.net. They switch on only on this
 // machine: on localhost the page loads /js/cuentas.local.js, which is git-ignored (never committed, never deployed)
@@ -607,6 +632,7 @@ const useCuentasActivas = () => {
 };
 
 const Layout = ({ children }) => {
+    const legal = LEGAL_BANNER[useLocale().country] || LEGAL_BANNER.ES;   // top banner follows the flag
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [user, setUser] = useState(auth.current);
     // Confirm the stored session with the Auth server and follow logins/logouts (also from other tabs).
@@ -641,17 +667,17 @@ const Layout = ({ children }) => {
             <header>
             {/* Top Banner */}
             <div className="fixed top-0 w-full h-10 bg-[#0a192f] border-b border-white/5 z-[60] flex items-center justify-between px-8 overflow-hidden">
-                <span className="text-[9px] md:text-[10px] font-bold text-blue-400 uppercase tracking-[0.2em] whitespace-nowrap flex items-center gap-2">
-                    SUSTENTABILIDAD CORPORATIVA & ESG
-                </span>
-                <div className="flex items-center space-x-4 md:space-x-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500 overflow-x-auto no-scrollbar">
-                    {['ODS 6', 'ODS 11', 'ODS 13', 'AGENDA 2030', 'CUMPLIMIENTO ESG'].map((cert, index) => (
-                        <div key={index} className="flex items-center space-x-1 flex-shrink-0">
-                            <div className="w-1 h-3 bg-blue-500"></div>
-                            <span className="text-[9px] font-bold text-white tracking-widest uppercase">{cert}</span>
-                        </div>
+                <a href="/pages/terminos/" className="text-[9px] md:text-[10px] font-bold text-blue-400 hover:text-blue-300 uppercase tracking-[0.2em] whitespace-nowrap flex items-center gap-2 mr-4">
+                    {legal.label}
+                </a>
+                <ul className="flex items-center space-x-4 md:space-x-8 opacity-60 hover:opacity-100 transition-all duration-500 overflow-x-auto no-scrollbar" aria-label={legal.label}>
+                    {legal.laws.map(([abbr, name]) => (
+                        <li key={abbr} className="flex items-center space-x-1 flex-shrink-0">
+                            <div className="w-1 h-3 bg-blue-500" aria-hidden="true"></div>
+                            <abbr title={name} className="no-underline text-[9px] font-bold text-white tracking-widest uppercase">{abbr}</abbr>
+                        </li>
                     ))}
-                </div>
+                </ul>
             </div>
 
             {/* Navigation */}
@@ -759,11 +785,40 @@ const Layout = ({ children }) => {
     );
 };
 
-// --- CONTACT FORM (Google Sheets via Apps Script, with a honeypot against bots) ---
-const ContactForm = () => {
-    const [status, setStatus] = useState({ loading: false, submitted: false, error: false });
+// --- FORMS BY EMAIL ---
+// Every form on the site opens the visitor's email app with a message to CONTACT_EMAIL that lists all the answers,
+// ready to send: the visitor only presses Send. mailBody() adds the page and the date so each email is self-explanatory.
+const PaperPlaneIcon = ({ className = 'w-4 h-4' }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M22 2 11 13" />
+        <path d="M22 2 15 22l-4-9-9-4 20-7z" />
+    </svg>
+);
+const mailBody = (intro, rows) => [
+    intro,
+    '',
+    ...rows.filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== '').map(([k, v]) => `${k}: ${String(v).trim()}`),
+    '',
+    '—',
+    `Página: ${window.location.href.split('#')[0]}`,
+    `Fecha: ${new Date().toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' })}`,
+].join('\n');
+const mailtoHref = (subject, body) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const openMail = (href) => { window.location.href = href; };
 
-    const handleSubmit = async (e) => {
+// "Enviar correo" button with the white paper plane, shared by every form.
+const SendMailButton = ({ className = '', children = 'Enviar correo', ...props }) => (
+    <button type="submit" {...props} className={`inline-flex items-center justify-center gap-3 text-white font-black transition-all ${className}`}>
+        <PaperPlaneIcon />
+        {children}
+    </button>
+);
+
+// --- CONTACT FORM: email to CONTACT_EMAIL (copy kept in Google Sheets via Apps Script), with a honeypot against bots ---
+const ContactForm = () => {
+    const [status, setStatus] = useState({ loading: false, submitted: false, error: false, href: '' });
+
+    const handleSubmit = (e) => {
         e.preventDefault();
         const formData = new FormData(e.target);
 
@@ -773,14 +828,22 @@ const ContactForm = () => {
             return;
         }
 
-        setStatus({ loading: true, submitted: false, error: false });
-        try {
-            await fetch(FORM_ENDPOINT, { method: 'POST', body: new URLSearchParams(formData), mode: 'no-cors' });
-            setStatus({ loading: false, submitted: true, error: false });
-            e.target.reset();
-        } catch (error) {
-            setStatus({ loading: false, submitted: false, error: true });
-        }
+        const val = (name) => formData.get(name);
+        const subject = `Solicitud de información · ${val('NOMBRE')}${val('ORGANIZACIÓN') ? ` (${val('ORGANIZACIÓN')})` : ''}`;
+        const body = mailBody('Hola Lameyer, quiero información sobre sus servicios. Estos son mis datos:', [
+            ['Nombre', val('NOMBRE')],
+            ['Organización', val('ORGANIZACIÓN')],
+            ['Teléfono', val('TELÉFONO')],
+            ['Email', val('EMAIL')],
+            ['Tecnología de interés', val('TECNOLOGÍA')],
+        ]);
+        const href = mailtoHref(subject, body);
+
+        // Copy in the Google Sheet (best effort: the email is what counts).
+        fetch(FORM_ENDPOINT, { method: 'POST', body: new URLSearchParams(formData), mode: 'no-cors', keepalive: true }).catch(() => {});
+        openMail(href);
+        setStatus({ loading: false, submitted: true, error: false, href });
+        e.target.reset();
     };
 
     if (status.submitted) {
@@ -791,8 +854,9 @@ const ContactForm = () => {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
-                <h3 className="text-2xl font-black text-gray-900 mb-2">¡RECIBIDO!</h3>
-                <p className="text-gray-500 font-medium">Nos pondremos en contacto con usted a la brevedad.</p>
+                <h3 className="text-2xl font-black text-gray-900 mb-2">TU CORREO ESTÁ LISTO</h3>
+                <p className="text-gray-500 font-medium">Abrimos tu aplicación de correo con un mensaje para {CONTACT_EMAIL} con todos tus datos. Solo pulsa «Enviar».</p>
+                <p className="text-gray-400 text-sm font-medium mt-3">¿No se abrió? <a href={status.href} className="text-blue-600 font-bold hover:underline">Abrir el correo de nuevo</a> o escríbenos a <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-600 font-bold hover:underline">{CONTACT_EMAIL}</a>.</p>
                 <button onClick={() => setStatus({ ...status, submitted: false })} className="mt-8 text-blue-600 font-bold hover:underline">Enviar otro mensaje</button>
             </div>
         );
@@ -843,13 +907,8 @@ const ContactForm = () => {
             )}
 
             <div className="md:col-span-2 mt-2">
-                <button
-                    type="submit"
-                    disabled={status.loading}
-                    className={`w-full py-5 text-white font-black rounded-full shadow-xl transition-all ${status.loading ? 'bg-blue-400' : 'bg-blue-600 hover:bg-blue-700 hover:scale-[1.01]'}`}
-                >
-                    {status.loading ? 'PROCESANDO...' : 'SOLICITAR INFORMACIÓN'}
-                </button>
+                <SendMailButton className="w-full py-5 rounded-full shadow-xl bg-blue-600 hover:bg-blue-700 hover:scale-[1.01] uppercase tracking-widest text-sm" />
+                <p className="mt-3 text-center text-xs text-gray-400 font-medium">Se abrirá tu correo con un mensaje para {CONTACT_EMAIL} con todos tus datos, listo para enviar.</p>
             </div>
         </form>
     );
@@ -970,20 +1029,6 @@ const TechTile = ({ tech }) => (
             {tech.name}
         </span>
     </div>
-);
-
-const StackSection = () => (
-    <section className="py-40 bg-slate-900 px-4 relative z-20">
-        <div className="max-w-7xl mx-auto text-center">
-            <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-20">
-                Stack Tecnológico
-            </h2>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
-                {TECH_STACK.map((tech) => <TechTile key={tech.name} tech={tech} />)}
-            </div>
-        </div>
-    </section>
 );
 
 // Catches a crash in one page's content (e.g. a CDN library that failed to load) so React
