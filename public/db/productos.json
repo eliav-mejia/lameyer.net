@@ -45,6 +45,38 @@
       }
     },
     {
+      "id": "dev-pico-lcd18",
+      "slug": "pantalla-lcd-1-8-raspberry-pi-pico",
+      "sku": "LM-MCU-002",
+      "category_id": "microcontroladores",
+      "name": "Pantalla Pico LCD 1,8\"",
+      "compat": "Raspberry Pi Pico / Pico 2",
+      "compatible_models": [
+        "Raspberry Pi Pico 2",
+        "Raspberry Pi Pico",
+        "Raspberry Pi Pico H / Pico 2 H (pines soldados)",
+        "Raspberry Pi Pico W / Pico 2 W"
+      ],
+      "price_eur": 9.9,
+      "grade": "estandar",
+      "edition": "estandar",
+      "stock": 1,
+      "active": true,
+      "description": "Módulo de pantalla LCD a color de 1,8 pulgadas que se acopla directamente sobre la Raspberry Pi Pico, sin cables. 160 × 128 píxeles y 65 000 colores por SPI, con controlador ST7735S y ejemplos para MicroPython y C/C++.",
+      "specs": {
+        "Tamaño": "1,8 pulgadas",
+        "Resolución": "160 × 128 píxeles",
+        "Colores": "65 000 (RGB 565)",
+        "Controlador": "ST7735S",
+        "Interfaz": "SPI",
+        "Alimentación": "3,3 V (desde la Pico)",
+        "Montaje": "Conector hembra directo sobre la Pico",
+        "Requiere": "Pico con pines soldados",
+        "Estado": "Nuevo"
+      },
+      "image": null
+    },
+    {
       "id": "of-kb-hp840",
       "slug": "teclado-hp-elitebook-840-g5-g6",
       "sku": "LM-OFI-001",
