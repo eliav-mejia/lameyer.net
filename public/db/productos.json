@@ -62,7 +62,7 @@
       "edition": "estandar",
       "stock": 1,
       "active": true,
-      "description": "Módulo de pantalla LCD a color de 1,8 pulgadas que se acopla directamente sobre la Raspberry Pi Pico, sin cables. 160 × 128 píxeles y 65 000 colores por SPI, con controlador ST7735S y ejemplos para MicroPython y C/C++.",
+      "description": "Módulo de pantalla Waveshare Pico-LCD-1.8 que se acopla directamente sobre la Raspberry Pi Pico, sin cables. Pantalla a color de 1,8 pulgadas, 160 × 128 píxeles y 65 000 colores por SPI, con controlador ST7735S y ejemplos para MicroPython y C/C++.",
       "specs": {
         "Tamaño": "1,8 pulgadas",
         "Resolución": "160 × 128 píxeles",
@@ -74,7 +74,16 @@
         "Requiere": "Pico con pines soldados",
         "Estado": "Nuevo"
       },
-      "image": null
+      "image": {
+        "src_400": "/img/productos/dev-pico-lcd18-400.webp",
+        "src_800": "/img/productos/dev-pico-lcd18-800.webp",
+        "author": "Waveshare",
+        "license": "Imagen del fabricante",
+        "license_url": null,
+        "source": "https://www.waveshare.com/pico-lcd-1.8.htm",
+        "via": null,
+        "note": "Foto de producto del fabricante (Waveshare), usada para identificar el modelo. Imagen ilustrativa."
+      }
     },
     {
       "id": "of-kb-hp840",

@@ -332,7 +332,7 @@
                                             {catalog.products.filter(p => p.image).map(p => (
                                                 <li key={p.id}>
                                                     <span className="text-gray-500">{p.name} ({p.compat})</span>: <a href={p.image.source} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 underline">{p.image.author}</a>,{' '}
-                                                    {p.image.license_url ? <a href={p.image.license_url} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 underline">{p.image.license}</a> : p.image.license}, vía Wikimedia Commons (recortada y con fondo blanco)
+                                                    {p.image.license_url ? <a href={p.image.license_url} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 underline">{p.image.license}</a> : p.image.license}{imageVia(p.image)}{p.image.via === undefined ? ' (recortada y con fondo blanco)' : ''}
                                                 </li>
                                             ))}
                                         </ul>

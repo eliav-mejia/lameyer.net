@@ -185,6 +185,8 @@ const useCatalog = () => {
 };
 
 const productUrl = (product) => `${SHOP_URL}${product.slug}/`;
+// Where a product photo comes from, for the credit line: image.via (e.g. null for a manufacturer photo); default Wikimedia Commons.
+const imageVia = (img) => (img.via === undefined ? ', vía Wikimedia Commons' : img.via ? `, vía ${img.via}` : '');
 const eur = (n) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(n);
 
 // Grades: 'estandar' = compatible part, tested; 'premium' = OEM-grade components.
@@ -644,7 +646,7 @@ const ProductPage = () => {
                         {img && (
                             <p className="mt-3 text-[11px] text-gray-400 font-medium">
                                 Imagen ilustrativa: <a href={img.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-600">{img.author}</a>,{' '}
-                                {img.license_url ? <a href={img.license_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-600">{img.license}</a> : img.license}, vía Wikimedia Commons.
+                                {img.license_url ? <a href={img.license_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-600">{img.license}</a> : img.license}{imageVia(img)}.
                             </p>
                         )}
                     </div>

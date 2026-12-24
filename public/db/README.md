@@ -61,6 +61,7 @@ Secciones del filtro en acordeón de la tienda: `componentes` (Componentes del P
 | `image.src_400`     | string          | `/img/productos/<id>-400.webp` (cuadrada, fondo blanco)                        |
 | `image.src_800`     | string          | `/img/productos/<id>-800.webp`                                                 |
 | `image.author`, `image.license`, `image.license_url`, `image.source` | string | crédito; obligatorio en fotos CC BY / CC BY-SA. Para fotos propias usa autor `Lameyer`, licencia `Todos los derechos reservados`, `license_url: null` y `source` = la ficha de producto. |
+| `image.via`         | string \| null | opcional: origen para el crédito («vía …»). Sin el campo: «vía Wikimedia Commons». `null` para fotos del fabricante o propias. |
 
 ## Prueba de entrada manual: añadir o editar un producto
 
