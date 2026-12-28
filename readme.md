@@ -477,5 +477,5 @@ divisas USD, GBP e ILS) ya no forman parte del sitio. Detalle en `_docs/src/v1.0
 ### 1.0.1 — 2026-10-03 · Widget de chat de WhatsApp
 - Caja de chat flotante antes de `</body>` en `index.html` (copia independiente en `whatsapp-chat-snippet.html`); «Iniciar chat» abre un enlace `wa.me`
   en una pestaña nueva con `rel="noopener noreferrer"`.
-- Números en formato internacional solo con dígitos: MX `525610074750`, ES `34602557685`. Los huecos de EE. UU. e IL existen pero siguen ocultos hasta que se configure un número.
+- Números en formato internacional solo con dígitos: ES `34602557685`. Los huecos de EE. UU. e IL existen pero siguen ocultos hasta que se configure un número.
 - Región preseleccionada según la zona horaria del visitante; z-index 90 (por encima de la página, por debajo del menú móvil).
